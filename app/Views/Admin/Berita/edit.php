@@ -9,361 +9,215 @@
 
     <?= $this->include('admin/layout/sidebar') ?>
 
-
     <div class="content flex-grow-1 p-4 bg-light">
 
         <div class="container-fluid">
 
-
-            <!-- Judul.header dan tombol kembali -->
-
+            <!-- HEADER HALAMAN -->
             <div class="berita-form-header">
-
-                <div>
-
-                    <h1>
-                        Form Edit Berita
-                    </h1>
-
-                    <p>
-                        Perbarui berita yang sudah ada di dalam website.
-                    </p>
-
+                <div class="berita-form-header-text">
+                    <h1>Form Edit Berita</h1>
+                    <p>Perbarui berita yang sudah ada di dalam website.</p>
                 </div>
-
 
                 <a
                     href="<?= base_url('admin/berita') ?>"
                     class="btn-kembali-berita"
                 >
-
                     <i class="bi bi-arrow-left"></i>
-
                     Kembali
-
                 </a>
+            </div>
 
+            <!-- CARD FORM EDIT BERITA -->
+            <div class="berita-form-card">
+
+                <form
+                    action="<?= base_url('admin/berita/update/' . $berita['id']) ?>"
+                    method="post"
+                    enctype="multipart/form-data"
+                >
+                    <?= csrf_field() ?>
+
+                    <!-- GRID UTAMA: HANYA SATU CONTAINER -->
+                    <div class="berita-form-container">
+
+                        <!-- KOLOM KIRI -->
+                        <div class="berita-form-left">
+
+                            <div class="form-group-berita">
+                                <label for="judul">Judul Berita</label>
+                                <input
+                                    type="text"
+                                    id="judul"
+                                    name="judul"
+                                    class="form-control"
+                                    placeholder="Masukkan judul berita"
+                                    value="<?= esc($berita['judul']) ?>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group-berita">
+                                <label for="slug">Slug</label>
+                                <input
+                                    type="text"
+                                    id="slug"
+                                    name="slug"
+                                    class="form-control"
+                                    placeholder="contoh-judul-berita"
+                                    value="<?= esc($berita['slug']) ?>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group-berita">
+                                <label for="publikator">Penulis</label>
+                                <input
+                                    type="text"
+                                    id="publikator"
+                                    name="publikator"
+                                    class="form-control"
+                                    placeholder="Nama penulis"
+                                    value="<?= esc($berita['publikator']) ?>"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group-berita">
+                                <label for="tanggal">Tanggal</label>
+                                <div class="input-icon">
+                                    <input
+                                        type="text"
+                                        id="tanggal"
+                                        name="tanggal"
+                                        class="form-control"
+                                        placeholder="DD/MM/YYYY"
+                                        maxlength="10"
+                                        autocomplete="off"
+                                        inputmode="numeric"
+                                        value="<?= !empty($berita['tanggal']) ? date('d/m/Y', strtotime($berita['tanggal'])) : '' ?>"
+                                        required
+                                    >
+                                </div>
+                                <small
+                                    id="tanggalError"
+                                    class="tanggal-error"
+                                ></small>
+                            </div>
+
+                            <!-- UPLOAD THUMBNAIL -->
+                            <div class="form-group-berita">
+                                <label for="gambar">Upload Thumbnail</label>
+
+                                <div
+                                    class="upload-box-berita"
+                                    id="uploadBox"
+                                    style="<?= !empty($berita['gambar']) ? 'display:none;' : '' ?>"
+                                >
+                                    <i class="bi bi-cloud-arrow-up"></i>
+                                    <p>Pilih thumbnail berita</p>
+                                    <small>JPEG, PNG, JPG, maksimal 2MB</small>
+
+                                    <label class="browse-button">
+                                        Browse File
+                                        <input
+                                            type="file"
+                                            id="gambar"
+                                            name="gambar"
+                                            accept=".jpg,.jpeg,.png"
+                                        >
+                                    </label>
+                                </div>
+
+                                <!-- PREVIEW THUMBNAIL SAAT INI / BARU -->
+                                <div
+                                    class="uploaded-preview"
+                                    id="uploadedPreview"
+                                    style="<?= !empty($berita['gambar']) ? 'display:block;' : 'display:none;' ?>"
+                                >
+                                    <h3>Thumbnail terpilih</h3>
+
+                                    <div class="uploaded-item" id="uploadedItem">
+                                        <div class="uploaded-thumbnail">
+                                            <img
+                                                id="previewImage"
+                                                src="<?= !empty($berita['gambar']) ? base_url('uploads/berita/' . $berita['gambar']) : '' ?>"
+                                                alt="Preview thumbnail berita"
+                                            >
+                                        </div>
+
+                                        <div class="uploaded-name">
+                                            <span id="fileName"><?= !empty($berita['gambar']) ? esc($berita['gambar']) : '' ?></span>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            class="delete-upload"
+                                            id="deleteUpload"
+                                            aria-label="Hapus thumbnail terpilih"
+                                            title="Hapus thumbnail terpilih"
+                                        >
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <small class="upload-error" id="uploadError"></small>
+                                <small class="text-muted d-block mt-2">
+                                    Kosongkan jika tidak ingin mengganti thumbnail.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <!-- KOLOM KANAN -->
+                        <div class="berita-form-right">
+
+                            <div class="form-group-berita isi-berita-group">
+                                <label for="isi">Isi Berita</label>
+                                <textarea
+                                    id="isi"
+                                    name="isi"
+                                    class="form-control berita-textarea"
+                                    placeholder="Tuliskan isi berita..."
+                                    required
+                                ><?= esc($berita['isi']) ?></textarea>
+                            </div>
+
+                            <!-- TOMBOL AKSI -->
+                            <div class="berita-form-actions">
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="draft"
+                                    class="btn-draft-berita"
+                                >
+                                    <i class="bi bi-file-earmark"></i>
+                                    Simpan Draf
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="publik"
+                                    class="btn-publikasi-berita"
+                                >
+                                    <i class="bi bi-save"></i>
+                                    Simpan &amp; Publikasi
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </form>
 
             </div>
 
-
         </div>
-
-
-        <div class="container-fluid">
-
-            <!-- FORM -->
-
-            <form
-                action="<?= base_url('admin/berita/update/' . $berita['id']) ?>"
-                method="post"
-                enctype="multipart/form-data"
-            >
-
-                <?= csrf_field() ?>
-
-
-                <div class="berita-form-container">
-
-
-                    <!-- =================================================
-                         KOLOM KIRI
-                    ================================================== -->
-
-                    <div class="berita-form-left">
-
-
-                        <!-- JUDUL BERITA -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Judul Berita
-                            </label>
-
-                            <input
-                                type="text"
-                                name="judul"
-                                placeholder="Masukkan judul berita"
-                                value="<?= esc($berita['judul']) ?>"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- SLUG -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Slug
-                            </label>
-
-                            <input
-                                type="text"
-                                name="slug"
-                                placeholder="contoh-judul-berita"
-                                value="<?= esc($berita['slug']) ?>"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- PENULIS -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Penulis
-                            </label>
-
-                            <input
-                                type="text"
-                                name="publikator"
-                                placeholder="Nama penulis"
-                                value="<?= esc($berita['publikator']) ?>"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- TANGGAL -->
-
-                        <div class="form-group-berita">
-
-                            <label for="tanggal">
-                                Tanggal
-                            </label>
-
-                            <div class="input-icon">
-
-                                <input
-                                    type="text"
-                                    id="tanggal"
-                                    name="tanggal"
-                                    class="form-control"
-                                    placeholder="DD/MM/YYYY"
-                                    maxlength="10"
-                                    autocomplete="off"
-                                    inputmode="numeric"
-                                    value="<?= !empty($berita['tanggal']) ? date('d/m/Y', strtotime($berita['tanggal'])) : '' ?>"
-                                    required
-                                >
-
-                            </div>
-
-                            <small
-                                id="tanggalError"
-                                class="tanggal-error"
-                            ></small>
-
-                        </div>
-
-
-                        <!-- =================================================
-                             UPLOAD THUMBNAIL
-                        ================================================== -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Upload Thumbnail
-                            </label>
-
-
-                            <!-- UPLOAD BOX -->
-
-                            <div
-                                class="upload-box-berita"
-                                id="uploadBox"
-                                style="<?= !empty($berita['gambar']) ? 'display:none;' : '' ?>"
-                            >
-
-                                <i class="bi bi-cloud-arrow-up"></i>
-
-                                <p>
-                                    Choose a file or drag & drop it here
-                                </p>
-
-                                <small>
-                                    JPEG, PNG, JPG, maksimal 2MB
-                                </small>
-
-                                <label class="browse-button">
-
-                                    Browse File
-
-                                    <input
-                                        type="file"
-                                        id="gambar"
-                                        name="gambar"
-                                        accept=".jpg,.jpeg,.png"
-                                    >
-
-                                </label>
-
-                            </div>
-
-
-                            <!-- =================================================
-                                 PREVIEW THUMBNAIL
-                            ================================================== -->
-
-                            <div
-                                class="uploaded-preview"
-                                id="uploadedPreview"
-                                style="<?= !empty($berita['gambar']) ? 'display:block;' : 'display:none;' ?>"
-                            >
-
-                                <h3>
-                                    Uploaded
-                                </h3>
-
-
-                                <div
-                                    class="uploaded-item"
-                                    id="uploadedItem"
-                                >
-
-
-                                    <div class="uploaded-thumbnail">
-
-                                        <img
-                                            id="previewImage"
-                                            src="<?= !empty($berita['gambar']) ? base_url('uploads/berita/' . $berita['gambar']) : '' ?>"
-                                            alt="Preview Thumbnail"
-                                        >
-
-                                    </div>
-
-
-                                    <div class="uploaded-name">
-
-                                        <span id="fileName">
-
-                                            <?= !empty($berita['gambar'])
-                                                ? esc($berita['gambar'])
-                                                : ''
-                                            ?>
-
-                                        </span>
-
-                                    </div>
-
-
-                                    <button
-                                        type="button"
-                                        class="delete-upload"
-                                        id="deleteUpload"
-                                    >
-
-                                        <i class="bi bi-trash3"></i>
-
-                                    </button>
-
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- ERROR -->
-
-                            <small
-                                class="upload-error"
-                                id="uploadError"
-                            ></small>
-
-
-                            <small class="text-muted">
-
-                                Kosongkan jika tidak ingin mengganti thumbnail.
-
-                            </small>
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- =================================================
-                         KOLOM KANAN
-                    ================================================== -->
-
-                    <div class="berita-form-right">
-
-
-                        <!-- ISI BERITA -->
-
-                        <div class="form-group-berita isi-berita-group">
-
-                            <label>
-                                Isi Berita
-                            </label>
-
-                            <textarea
-                                name="isi"
-                                placeholder="Tuliskan isi berita..."
-                                required
-                            ><?= esc($berita['isi']) ?></textarea>
-
-                        </div>
-
-
-                        <!-- TOMBOL -->
-
-                        <div class="berita-form-actions">
-
-
-                            <!-- DRAF -->
-
-                            <button
-                                type="submit"
-                                name="status"
-                                value="draft"
-                                class="btn-draft-berita"
-                            >
-
-                                Draf
-
-                            </button>
-
-
-                            <!-- PUBLIKASI -->
-
-                            <button
-                                type="submit"
-                                name="status"
-                                value="publik"
-                                class="btn-publikasi-berita"
-                            >
-
-                                Simpan &amp; Publikasi
-
-                            </button>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </form>
-
-        </div>
-
     </div>
-
 </div>
-
 
 <script>
 

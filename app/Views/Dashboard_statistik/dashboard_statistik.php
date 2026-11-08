@@ -9,72 +9,65 @@
 ====================================================== -->
 
 <section class="statistik-hero">
+ <!-- =====================================================
+             HEADER
+        ====================================================== -->
+        <div class="statistik-header">
 
-    <div class="statistik-hero-overlay"></div>
+            <div>
+                <h2>Dashboard Statistik</h2>
 
-    <div class="statistik-hero-container">
-
-        <h1>
-            Dashboard Statistik
-        </h1>
-
-        <div class="statistik-hero-line"></div>
-
-
-        <div class="statistik-hero-bottom">
-
-            <h2>
-                Grafik Persentase Pencapaian Dinas Sosial
-                <br>
-                Dan Pemberdayaan Perempuan dan KB
-            </h2>
-
+                <p>
+                    Statistik pelayanan Dinas Sosial
+                    Kabupaten Banyuwangi
+                </p>
+            </div>
 
             <!-- FILTER TAHUN -->
-
             <form
-    method="get"
-    action="<?= current_url() ?>"
-    class="statistik-year"
->
-    <i class="bi bi-calendar3"></i>
-
-    <select
-        name="tahun"
-        onchange="this.form.submit()"
-        aria-label="Pilih tahun statistik"
-    >
-        <?php foreach (($tahunTersedia ?? []) as $tahunItem): ?>
-
-            <option
-                value="<?= esc($tahunItem) ?>"
-                <?= (int) $tahunItem === (int) ($tahun ?? date('Y'))
-                    ? 'selected'
-                    : '' ?>
+                method="get"
+                action="<?= base_url('statistik') ?>"
+                class="statistik-filter-form"
             >
-                Tahun <?= esc($tahunItem) ?>
-            </option>
+                <div class="statistik-filter">
 
-        <?php endforeach; ?>
-    </select>
+                    <i class="bi bi-calendar3"></i>
 
-    <i class="bi bi-chevron-down"></i>
-</form>
+                    <select
+                        name="tahun"
+                        onchange="this.form.submit()"
+                        aria-label="Pilih tahun statistik"
+                    >
+                        <?php foreach (($tahunTersedia ?? []) as $tahunItem): ?>
+
+                            <option
+                                value="<?= esc($tahunItem) ?>"
+                                <?= (int) $tahunItem === (int) ($tahun ?? date('Y'))
+                                    ? 'selected'
+                                    : '' ?>
+                            >
+                                Tahun <?= esc($tahunItem) ?>
+                            </option>
+
+                        <?php endforeach; ?>
+                    </select>
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </div>
+            </form>
 
         </div>
-
-    </div>
 
 </section>
 
 
+<div class="d-flex min-vh-100 dashboard-page">
 
-<!-- =====================================================
-     MAIN STATISTIK
-====================================================== -->
+    <div class="content flex-grow-1 d-flex flex-column bg-light statistik-dashboard-content">
 
-<main class="statistik-main">
-<!-- =====================================================
+
+        <!-- =====================================================
              ROW 1
         ====================================================== -->
         <div class="statistik-grid statistik-grid-top">
@@ -409,7 +402,7 @@
                                     <div>
                                         <strong>
                                             <?= number_format(
-                                                $item['jumlah'] ?? 0,
+                                                $item['selesai'] ?? 0,
                                                 0,
                                                 ',',
                                                 '.'
@@ -417,9 +410,9 @@
                                         </strong>
 
                                         <small>
-                                            Jumlah
-                                            <br>
                                             Permohonan
+                                            <br>
+                                            Selesai
                                         </small>
                                     </div>
 
@@ -492,8 +485,6 @@
                 <div class="penerima-grid">
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
-
                         <strong>
                             <?= number_format(
                                 $totalPenerima ?? 0,
@@ -507,7 +498,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -524,7 +514,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -539,7 +528,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -554,7 +542,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -749,16 +736,10 @@
             </div>
 
         </div>
-</main>
 
+    </div>
 
-
-<!-- =====================================================
-     FOOTER
-====================================================== -->
-
-<?= $this->include('layout/footer') ?>
-
+</div>
 
 
 <!-- =========================================================
@@ -812,7 +793,7 @@
 
                             data: dataPermohonan,
 
-                            backgroundColor: '#650719',
+                            backgroundColor: '#650019',
 
                             borderRadius: 5,
 
@@ -824,7 +805,7 @@
 
                             data: dataSelesai,
 
-                            backgroundColor: '#f3a0ae',
+                            backgroundColor: '#FFD2DA',
 
                             borderRadius: 5,
 
@@ -841,7 +822,13 @@
                     plugins: {
                         legend: {
                             display: true,
-                            position: 'bottom'
+                            position: 'bottom',
+                            labels: {
+                                color: '#64748b',
+                                font: {
+                                    family: 'Poppins'
+                                }
+                            }
                         },
 
                         tooltip: {
@@ -865,6 +852,7 @@
                             beginAtZero: true,
 
                             ticks: {
+                                color: '#64748b',
                                 callback: function(value) {
                                     return new Intl.NumberFormat(
                                         'id-ID'
@@ -882,7 +870,8 @@
                                 display: false
                             },
 
-8                            ticks: {
+                            ticks: {
+                                color: '#64748b',
                                 maxRotation: 45,
                                 minRotation: 0
                             }
@@ -949,14 +938,15 @@
                             data: kategoriValues,
 
                             backgroundColor: [
-                                '#650719',
-                                '#a50e28',
-                                '#e83152',
-                                '#f08da0',
-                                '#f7cbd2'
+                                '#4a0012',
+                                '#650019',
+                                '#8b1e3f',
+                                '#b8536d',
+                                '#e3a0b0'
                             ],
 
-                            borderWidth: 0
+                            borderColor: '#ffffff',
+                            borderWidth: 2
                         }
                     ]
                 },
@@ -976,3 +966,6 @@
         );
     }
 </script>
+
+<?= $this->include('layout/footer') ?>
+

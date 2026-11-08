@@ -1,7 +1,7 @@
 /* =========================================================
    DASHBOARD STATISTIK ADMIN
    File:
-   assets/css/admin/dashboard-statistik.css
+   assets/css/admin/dashboard_statistik.css
 
    CSS KHUSUS HALAMAN DASHBOARD STATISTIK
 ========================================================= */
@@ -34,14 +34,14 @@ textarea,
 
 .statistik-header h2 {
     margin: 0;
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-2xl);
     font-weight: 700;
 }
 
 .statistik-header p {
     margin: 4px 0 0;
-    color: var(--text-muted);
+    color: #B5949B;
     font-size: var(--fs-sm);
 }
 
@@ -102,7 +102,7 @@ textarea,
 .statistik-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-top: 3.5px solid var(--primary-color);
+    border-top: 3.5px solid #650019;
     border-radius: 12px;
     padding: 22px 24px;
     min-width: 0;
@@ -113,7 +113,7 @@ textarea,
 body .statistik-grid > .statistik-card {
     background-color: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
-    border-top: 3.5px solid var(--primary-color) !important;
+    border-top: 3.5px solid #650019 !important;
     border-radius: 12px !important;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
 }
@@ -130,50 +130,65 @@ body .statistik-grid > .statistik-card {
 .statistik-card-title h5 {
     margin: 0;
 
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-sm);
     font-weight: 700;
 }
 
 
-/* =========================================================
-   CAPAIAN LAYANAN
-========================================================= */
-
-.layanan-stat-list {
-    margin-top: 4px;
-}
+/* =========================================
+   CAPAIAN LAYANAN DINAS
+========================================= */
 
 .layanan-stat-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-
     padding: 10px 2px;
-
-    border-bottom: 1px solid var(--primary-light);
-
-    color: var(--primary-color);
-    font-size: var(--fs-sm);
+    border-bottom: 1px solid #FFD2DA;
+    color: #650019;
+    font-size: 0.875rem;
 }
 
-.layanan-stat-item div {
+.layanan-stat-item > div {
     display: flex;
     align-items: center;
     gap: 9px;
     min-width: 0;
 }
 
-.layanan-stat-item i {
-    color: var(--primary-color);
-    font-size: var(--fs-sm);
+.layanan-stat-item > div i {
+    flex-shrink: 0;
+    font-size: 1rem;
 }
 
+/* Ikon Jumlah Permohonan - Maroon */
+.layanan-stat-item:nth-child(1) > div i {
+    color: #650019;
+}
+
+/* Ikon Jumlah Selesai - Hijau */
+.layanan-stat-item:nth-child(2) > div i {
+    color: #198754;
+}
+
+/* Ikon Jumlah Proses - Kuning */
+.layanan-stat-item:nth-child(3) > div i {
+    color: #FFC107;
+}
+
+/* Ikon Belum Selesai - Merah */
+.layanan-stat-item:nth-child(4) > div i {
+    color: #DC3545;
+}
+
+/* Angka statistik */
 .layanan-stat-item strong {
     flex-shrink: 0;
-    color: var(--primary-color);
-    font-size: var(--fs-sm);
+    color: #650019;
+    font-size: 0.875rem;
+    font-weight: 700;
 }
 
 
@@ -194,8 +209,8 @@ body .statistik-grid > .statistik-card {
     justify-content: space-between;
     align-items: center;
 
-    background: #faeef0;
-    border-radius: var(--radius-sm);
+    background: #FFD2DA;
+    border-radius: 8px;
 }
 
 .capaian-overall div {
@@ -207,13 +222,13 @@ body .statistik-grid > .statistik-card {
 }
 
 .capaian-overall small {
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-sm);
     font-weight: 600;
 }
 
 .capaian-overall strong {
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-lg);
     font-weight: 700;
     white-space: nowrap;
@@ -222,7 +237,7 @@ body .statistik-grid > .statistik-card {
 .capaian-overall i {
     flex-shrink: 0;
     margin-left: 12px;
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-lg);
 }
 
@@ -235,7 +250,7 @@ body .statistik-grid > .statistik-card {
     position: relative;
 
     width: 100%;
-    height: 176px;
+    height: 250px;
 }
 
 .statistik-chart canvas {
@@ -259,16 +274,16 @@ body .statistik-grid > .statistik-card {
 
     gap: 13px;
 
-    margin-top: 22px;
+    margin-top: 35px;
 }
 
 .survey-score i {
-    color: #dc9219;
+    color: #FFC107;
     font-size: var(--fs-4xl);
 }
 
 .survey-score strong {
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-3xl);
     font-weight: 700;
 }
@@ -276,7 +291,7 @@ body .statistik-grid > .statistik-card {
 .survey-label {
     margin: 4px 0 25px;
 
-    color: var(--primary-color);
+    color: #650019;
 
     text-align: center;
 
@@ -290,66 +305,60 @@ body .statistik-grid > .statistik-card {
 
 .survey-info {
     display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 7px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 35px;
 }
 
 .survey-info > div {
-    min-height: 51px;
+    min-width: 0;
+    min-height: 80px;
 
-    padding: 7px 3px;
+    padding: 12px 8px;
 
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
 
     text-align: center;
-
     box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .survey-info span {
     display: block;
-
-    color: var(--primary-color);
-
-    font-size: 0.6rem;
-    line-height: 1.2;
+    color: #650019;
+    font-size: 0.7rem;
+    line-height: 1.3;
     font-weight: 600;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .survey-info strong {
     display: block;
-
-    margin-top: 3px;
-
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
+    margin-top: 5px;
+    color: #650019;
+    font-size: 1rem;
+    line-height: 1.3;
 }
 
 .survey-info small {
     display: block;
-
-    margin-top: 2px;
-
-    color: var(--text-muted);
-
-    font-size: 0.62rem;
-    line-height: 1.2;
+    margin-top: 4px;
+    color: #B5949B;
+    font-size: 0.7rem;
+    line-height: 1.3;
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .survey-good {
-    color: var(--success-color) !important;
-
-    font-size: var(--fs-xs) !important;
-
-    line-height: 1.2;
+    color: #198754 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.3;
 }
 
 
@@ -362,69 +371,61 @@ body .statistik-grid > .statistik-card {
 }
 
 .bidang-stat-list {
-    margin-top: 4px;
+    margin-top: 10px;
 }
 
 .bidang-stat-item {
     display: grid;
-
-    grid-template-columns:
-        24px
-        100px
-        minmax(60px, 1fr)
-        32px;
-
-    gap: 7px;
-
+    grid-template-columns: 26px minmax(130px, 0.9fr) minmax(80px, 1.5fr) 64px;
+    gap: 12px;
     align-items: center;
 
-    min-height: 43px;
+    min-height: 54px;
+    padding: 10px 0;
 
-    border-bottom: 1px solid var(--primary-light);
+    border-bottom: 1px solid #FFD2DA;
+    box-sizing: border-box;
 }
 
 .bidang-stat-item > i {
-    color: var(--primary-color);
-    font-size: var(--fs-lg);
+    color: #650019;
+    font-size: 1.1rem;
+    text-align: center;
 }
 
 .bidang-name {
-    color: var(--primary-color);
-
-    font-size: var(--fs-xs);
-
-    line-height: 1.25;
-
+    color: #650019;
+    font-size: 0.8rem;
+    line-height: 1.4;
     font-weight: 600;
+
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .bidang-progress {
     width: 100%;
-    height: 5px;
+    height: 6px;
 
     overflow: hidden;
+    border-radius: 10px;
 
-    border-radius: var(--radius-md);
-
-    background: var(--primary-light);
+    background: #FFD2DA;
 }
 
 .bidang-progress span {
     display: block;
-
     height: 100%;
 
-    border-radius: var(--radius-md);
-
-    background: var(--primary-color);
+    border-radius: 10px;
+    background: #650019;
 }
 
 .bidang-stat-item > strong {
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
-
+    color: #650019;
+    font-size: 0.875rem;
     text-align: right;
+    white-space: nowrap;
 }
 
 
@@ -434,116 +435,137 @@ body .statistik-grid > .statistik-card {
 
 .layanan-unggulan-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
 }
 
 .layanan-unggulan-item {
-    min-height: 150px;
+    min-width: 0;
+    min-height: 170px;
+    padding: 10px 12px;
 
-    padding: 8px 7px 10px;
-
-    border: 1px solid var(--border-color);
-
-    border-radius: var(--radius-md);
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background-color: #FFFFFF;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
     gap: 6px;
 
     text-align: center;
-
     box-sizing: border-box;
 }
 
+/* JUDUL LAYANAN */
 .layanan-unggulan-item h6 {
-    min-height: 10em;
-
+    width: 100%;
+    min-height: 42px;
     margin: 0;
 
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
 
-    color: var(--primary-color);
+    color: #650019;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.35;
 
-    font-size: 0.68rem;
-    line-height: 1.25;
-
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
     hyphens: auto;
 }
 
-
-/* ICON */
-
+/* IKON */
 .unggulan-icon {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 2px;
 
-    margin: 4px auto;
-
-    flex: 0 0 auto;
-
+    flex: 0 0 40px;
     border-radius: 50%;
-
-    background: var(--primary-light);
+    background-color: #FFD2DA;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
 .unggulan-icon i {
-    color: var(--primary-color);
-    font-size: var(--fs-2xl);
+    color: #650019;
+    font-size: 1.15rem;
 }
 
-
-/* BOTTOM */
-
+/* INFORMASI BAWAH */
 .unggulan-bottom {
+    width: 100%;
+    margin-top: auto;
+
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
-}
-
-.unggulan-bottom > div:first-child {
-    border-right: 1px solid var(--border-color);
 }
 
 .unggulan-bottom > div {
     min-width: 0;
-    padding: 0 6px;
+    padding: 0 5px;
+}
+
+.unggulan-bottom > div:first-child {
+    border-right: 1px solid #E2E8F0;
 }
 
 .unggulan-bottom strong {
     display: block;
-
-    color: var(--primary-color);
-
-    font-size: 0.76rem;
-    line-height: 1.1;
+    color: #650019;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 .unggulan-bottom small {
     display: block;
-
     margin-top: 3px;
 
-    color: var(--primary-color);
+    color: #650019;
+    font-size: 0.6rem;
+    line-height: 1.3;
 
-    font-size: 0.52rem;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
 
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    .layanan-unggulan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .layanan-unggulan-item {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .layanan-unggulan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .layanan-unggulan-item {
+        min-height: 200px;
+    }
+
+    .layanan-unggulan-item h6 {
+        min-height: auto;
+        font-size: 0.8rem;
+    }
 }
 
 
@@ -553,10 +575,12 @@ body .statistik-grid > .statistik-card {
 
 .penerima-card {
     min-width: 0;
+    
 }
 
 .penerima-grid {
     display: grid;
+
 
     grid-template-columns:
         repeat(5, minmax(0, 1fr));
@@ -565,13 +589,14 @@ body .statistik-grid > .statistik-card {
 }
 
 .penerima-item {
-    min-height: 62px;
+    min-height: 80px;
 
     padding: 5px 3px;
+    margin-top: 20px;
 
-    border: 1px solid var(--border-color);
+    border: 1px solid #E2E8F0;
 
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
 
     display: flex;
     flex-direction: column;
@@ -584,7 +609,7 @@ body .statistik-grid > .statistik-card {
 }
 
 .penerima-item i {
-    color: var(--primary-color);
+    color: #FFD2DA;
 
     font-size: var(--fs-base);
 }
@@ -592,17 +617,17 @@ body .statistik-grid > .statistik-card {
 .penerima-item strong {
     margin-top: 1px;
 
-    color: var(--primary-color);
+    color: #650019;
 
-    font-size: var(--fs-sm);
+    font-size: 1.5rem;
 }
 
 .penerima-item small {
     margin-top: 2px;
 
-    color: var(--primary-color);
+    color: #650019;
 
-    font-size: var(--fs-xs);
+    font-size: 0.6rem;
 
     line-height: 1.5;
 }
@@ -615,12 +640,12 @@ body .statistik-grid > .statistik-card {
 .kategori-title {
     width: max-content;
 
-    margin-top: 17px;
+    margin-top: 35px;
     padding-bottom: 6px;
 
     border-bottom: 1px solid #8d3040;
 
-    color: var(--primary-color);
+    color: #650019;
 
     font-size: var(--fs-sm);
 
@@ -707,14 +732,14 @@ body .statistik-grid > .statistik-card {
 }
 
 .kategori-legend strong {
-    color: var(--primary-color);
+    color: #650019;
 
     font-size: var(--fs-sm);
     white-space: nowrap;
 }
 
 .kategori-legend small {
-    color: #64748b;
+    color: #B5949B;
 
     font-size: var(--fs-xs);
     line-height: 1.35;
@@ -776,7 +801,7 @@ body .statistik-grid > .statistik-card {
 
     border-radius: 40%;
 
-    background: var(--primary-color);
+    background: #650019;
 }
 
 .map-1 {
@@ -862,7 +887,7 @@ body .statistik-grid > .statistik-card {
 .top-kecamatan h6 {
     margin: 0 0 11px;
 
-    color: var(--primary-color);
+    color: #650019;
 
     font-size: var(--fs-sm);
 
@@ -891,7 +916,7 @@ body .statistik-grid > .statistik-card {
 
     border-radius: 50%;
 
-    background: var(--primary-color);
+    background: #650019;
 
     color: #fff;
 
@@ -911,7 +936,7 @@ body .statistik-grid > .statistik-card {
 .top-item p {
     margin: 0;
 
-    color: var(--primary-color);
+    color: #650019;
 
     font-size: var(--fs-base);
     font-weight: 600;
@@ -921,14 +946,14 @@ body .statistik-grid > .statistik-card {
 .top-item small {
     display: block;
     margin-top: 3px;
-    color: var(--text-muted);
+    color: #B5949B;
     font-size: var(--fs-xs);
     line-height: 1.4;
 }
 
 .top-item > strong {
     min-width: 76px;
-    color: var(--primary-color);
+    color: #650019;
     font-size: var(--fs-base);
     font-weight: 700;
     text-align: right;
@@ -961,7 +986,7 @@ body .statistik-grid > .statistik-card {
 
     gap: 8px;
 
-    color: var(--primary-color);
+    color: #650019;
 
     font-size: var(--fs-xs);
 }
@@ -974,7 +999,7 @@ body .statistik-grid > .statistik-card {
 }
 
 .legend-high {
-    background: var(--primary-color);
+    background: #650019;
 }
 
 .legend-medium {
@@ -1185,5 +1210,5 @@ body .statistik-grid > .statistik-card {
 
 .statistik-year select option {
     background: #fff;
-    color: var(--text-main);
+    color: #333333;
 }

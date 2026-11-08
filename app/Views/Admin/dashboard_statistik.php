@@ -478,8 +478,6 @@
                 <div class="penerima-grid">
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
-
                         <strong>
                             <?= number_format(
                                 $totalPenerima ?? 0,
@@ -493,7 +491,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -510,7 +507,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -525,7 +521,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -540,7 +535,6 @@
                     </div>
 
                     <div class="penerima-item">
-                        <i class="bi bi-people"></i>
 
                         <strong>
                             <?= number_format(
@@ -806,7 +800,7 @@
 
                             data: dataSelesai,
 
-                            backgroundColor: '#b8536d',
+                            backgroundColor: '#FFD2DA',
 
                             borderRadius: 5,
 

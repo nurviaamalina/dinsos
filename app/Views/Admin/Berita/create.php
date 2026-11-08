@@ -50,260 +50,187 @@
         </div>
 
         <div class ="container-fluid">
-            <!-- FORM -->
-                 
-
-            <form
-                action="<?= base_url('admin/berita/store') ?>"
-                method="post"
-                enctype="multipart/form-data"
-            >
-
-                <?= csrf_field() ?>
-
-
-                <div class="berita-form-container">
-
-
-                    <!-- KOLOM KIRI -->
-
-                    <div class="berita-form-left">
-
-
-                        <!-- JUDUL BERITA -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Judul Berita
-                            </label>
-
-                            <input
-                                type="text"
-                                name="judul"
-                                placeholder="Masukkan judul berita"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- SLUG -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Slug
-                            </label>
-
-                            <input
-                                type="text"
-                                name="slug"
-                                placeholder="contoh-judul-berita"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- PENULIS -->
-
-                        <div class="form-group-berita">
-
-                            <label>
-                                Penulis
-                            </label>
-
-                            <input
-                                type="text"
-                                name="publikator"
-                                placeholder="Nama penulis"
-                                required
-                            >
-
-                        </div>
-
-
-                        <!-- TANGGAL -->
-
-                        <div class="form-group-berita">
-
-                           <label for="tanggal">
-                                    Tanggal
-                                </label>
-
-                                <div class="input-icon">
-
-                                    <input
-                                        type="text"
-                                        id="tanggal"
-                                        name="tanggal"
-                                        class="form-control"
-                                        placeholder="DD/MM/YYYY"
-                                        maxlength="10"
-                                        autocomplete="off"
-                                        inputmode="numeric"
-                                    >
-
-
-                                </div>
-
-                                <small id="tanggalError" class="tanggal-error"></small>
-
-                        </div>
-
-
-                        <!-- UPLOAD THUMBNAIL -->
-
-                        <div class="form-group-berita">
-                            <label>
-                                    Upload Thumbnail
-                                </label>
-
-                                <!-- UPLOAD BOX -->
-                                <div
-                                    class="upload-box-berita"
-                                    id="uploadBox"
-                                >
-
-                                    <i class="bi bi-cloud-arrow-up"></i>
-
-                                    <p>
-                                        Choose a file or drag & drop it here
-                                    </p>
-
-                                    <small>
-                                        JPEG, PNG, JPG, maksimal 2MB
-                                    </small>
-
-                                    <label class="browse-button">
-
-                                        Browse File
-
-                                        <input
-                                            type="file"
-                                            id="gambar"
-                                            name="gambar"
-                                            accept=".jpg,.jpeg,.png"
-                                            required
-                                        >
-
-                                    </label>
-
-                                </div>
-
-
-                                <!-- PREVIEW -->
-                                <div
-                                    class="uploaded-preview"
-                                    id="uploadedPreview"
-                                >
-
-                                    <h3>
-                                        Uploaded
-                                    </h3>
-
-                                    <div
-                                        class="uploaded-item"
-                                        id="uploadedItem"
-                                    >
-
-                                        <div class="uploaded-thumbnail">
-
-                                            <img
-                                                id="previewImage"
-                                                src=""
-                                                alt="Preview Thumbnail"
-                                            >
-
-                                        </div>
-
-                                        <div class="uploaded-name">
-                                            <span id="fileName"></span>
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            class="delete-upload"
-                                            id="deleteUpload"
-                                        >
-                                            <i class="bi bi-trash3"></i>
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                                <!-- ERROR -->
-                                <small
-                                    class="upload-error"
-                                    id="uploadError"
-                                ></small>
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- KOLOM KANAN -->
-
-                    <div class="berita-form-right">
-
-
-                        <!-- ISI BERITA -->
-
-                        <div class="form-group-berita isi-berita-group">
-
-                            <label>
-                                Isi Berita
-                            </label>
-
-                            <textarea
-                                name="isi"
-                                placeholder="Tuliskan isi berita..."
-                                required
-                            ></textarea>
-
-                        </div>
-
-
-                        <!-- TOMBOL -->
-
-                        <div class="berita-form-actions">
-
-                            <button
-                                type="submit"
-                                name="status"
-                                value="draft"
-                                class="btn-draft-berita"
-                            >
-
-                                Draf
-
-                            </button>
-
-
-                            <button
-                                type="submit"
-                                name="status"
-                                value="publik"
-                                class="btn-publikasi-berita"
-                            >
-
-                                Simpan &amp; Publikasi
-
-                            </button>
-
-                        </div>
-
-
-                    </div>
-
-
+            
+<!-- FORM TAMBAH BERITA -->
+<form
+    action="<?= base_url('admin/berita/store') ?>"
+    method="post"
+    enctype="multipart/form-data"
+>
+    <?= csrf_field() ?>
+
+    <div class="berita-form-card">
+        <div class="berita-form-container">
+
+            <!-- KOLOM KIRI -->
+            <div class="berita-form-left">
+
+                <div class="form-group-berita">
+                    <label for="judul">Judul Berita</label>
+                    <input
+                        type="text"
+                        id="judul"
+                        name="judul"
+                        value="<?= old('judul') ?>"
+                        placeholder="Masukkan judul berita"
+                        required
+                    >
                 </div>
 
-            </form>
+                <div class="form-group-berita">
+                    <label for="slug">Slug</label>
+                    <input
+                        type="text"
+                        id="slug"
+                        name="slug"
+                        value="<?= old('slug') ?>"
+                        placeholder="contoh-judul-berita"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-berita">
+                    <label for="publikator">Penulis</label>
+                    <input
+                        type="text"
+                        id="publikator"
+                        name="publikator"
+                        value="<?= old('publikator') ?>"
+                        placeholder="Nama penulis"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-berita">
+                    <label for="tanggal">Tanggal</label>
+                    <input
+                        type="text"
+                        id="tanggal"
+                        name="tanggal"
+                        value="<?= old('tanggal') ?>"
+                        placeholder="DD/MM/YYYY"
+                        maxlength="10"
+                        autocomplete="off"
+                        inputmode="numeric"
+                        required
+                    >
+                    <small
+                        id="tanggalError"
+                        class="tanggal-error"
+                    ></small>
+                </div>
+
+                <!-- THUMBNAIL -->
+                <div class="form-group-berita">
+                    <label for="gambar">Thumbnail Berita</label>
+
+                    <div
+                        class="upload-box-berita"
+                        id="uploadBox"
+                    >
+                        <i class="bi bi-cloud-arrow-up"></i>
+
+                        <p>Pilih thumbnail berita</p>
+
+                        <small>JPG, JPEG, PNG · Maksimal 2 MB</small>
+
+                        <label class="browse-button">
+                            Browse File
+                            <input
+                                type="file"
+                                id="gambar"
+                                name="gambar"
+                                accept=".jpg,.jpeg,.png"
+                                required
+                            >
+                        </label>
+                    </div>
+
+                    <!-- PREVIEW THUMBNAIL -->
+                    <div
+                        class="uploaded-preview"
+                        id="uploadedPreview"
+                    >
+                        <h3>Gambar dipilih</h3>
+
+                        <div
+                            class="uploaded-item"
+                            id="uploadedItem"
+                        >
+                            <div class="uploaded-thumbnail">
+                                <img
+                                    id="previewImage"
+                                    src=""
+                                    alt="Preview thumbnail berita"
+                                >
+                            </div>
+
+                            <div class="uploaded-name">
+                                <span id="fileName"></span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="delete-upload"
+                                id="deleteUpload"
+                                aria-label="Hapus thumbnail"
+                            >
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <small
+                        class="upload-error"
+                        id="uploadError"
+                    ></small>
+                </div>
+
+            </div>
+
+            <!-- KOLOM KANAN -->
+            <div class="berita-form-right">
+
+                <div class="form-group-berita isi-berita-group">
+                    <label for="isi">Isi Berita</label>
+
+                    <textarea
+                        id="isi"
+                        name="isi"
+                        placeholder="Tuliskan isi berita..."
+                        required
+                    ><?= old('isi') ?></textarea>
+                </div>
+
+                <!-- TOMBOL AKSI -->
+                <div class="berita-form-actions">
+                    <button
+                        type="submit"
+                        name="status"
+                        value="draft"
+                        class="btn-draft-berita"
+                    >
+                        <i class="bi bi-file-earmark"></i>
+                        Simpan Draf
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="status"
+                        value="publik"
+                        class="btn-publikasi-berita"
+                    >
+                        <i class="bi bi-save"></i>
+                        Simpan &amp; Publikasi
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</form>
+
 
         </div>
 
