@@ -76,110 +76,35 @@
                     </div>
 
                 </div>
+                <!-- STATISTIK PER KATEGORI -->
 
+<?php foreach ($kategori as $namaKategori => $jumlahKategori): ?>
 
-                <!-- PENYANDANG DISABILITAS -->
+    <div class="penerima-stat-card">
 
-                <div class="penerima-stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-people"></i>
+        </div>
 
-                    <div class="stat-icon">
-                        <i class="bi bi-universal-access"></i>
-                    </div>
+        <div class="stat-number">
 
-                    <div class="stat-number">
+            <?= number_format(
+                $jumlahKategori,
+                0,
+                ',',
+                '.'
+            ) ?>
 
-                        <?= number_format(
-                            $kategori['Penyandang Disabilitas'] ?? 0,
-                            0,
-                            ',',
-                            '.'
-                        ) ?>
+        </div>
 
-                    </div>
+        <div class="stat-label">
+            <?= esc($namaKategori) ?>
+        </div>
 
-                    <div class="stat-label">
-                        Penyandang Disabilitas
-                    </div>
+    </div>
 
-                </div>
+<?php endforeach; ?>
 
-
-                <!-- LANSIA -->
-
-                <div class="penerima-stat-card">
-
-                    <div class="stat-icon">
-                        <i class="bi bi-person-walking"></i>
-                    </div>
-
-                    <div class="stat-number">
-
-                        <?= number_format(
-                            $kategori['Lansia'] ?? 0,
-                            0,
-                            ',',
-                            '.'
-                        ) ?>
-
-                    </div>
-
-                    <div class="stat-label">
-                        Lansia
-                    </div>
-
-                </div>
-
-
-                <!-- ANAK -->
-
-                <div class="penerima-stat-card">
-
-                    <div class="stat-icon">
-                        <i class="bi bi-emoji-smile"></i>
-                    </div>
-
-                    <div class="stat-number">
-
-                        <?= number_format(
-                            $kategori['Anak'] ?? 0,
-                            0,
-                            ',',
-                            '.'
-                        ) ?>
-
-                    </div>
-
-                    <div class="stat-label">
-                        Anak
-                    </div>
-
-                </div>
-
-
-                <!-- KELUARGA PENERIMA MANFAAT -->
-
-                <div class="penerima-stat-card">
-
-                    <div class="stat-icon">
-                        <i class="bi bi-people"></i>
-                    </div>
-
-                    <div class="stat-number">
-
-                        <?= number_format(
-                            $kategori['Keluarga Penerima Manfaat'] ?? 0,
-                            0,
-                            ',',
-                            '.'
-                        ) ?>
-
-                    </div>
-
-                    <div class="stat-label">
-                        Keluarga Penerima Manfaat
-                    </div>
-
-                </div>
 
 
             </div>
@@ -215,21 +140,6 @@
                 <!-- BUTTON -->
 
                 <div class="penerima-toolbar-actions">
-
-                    <a
-                        href="<?= base_url(
-                            'admin/penerima-manfaat/import'
-                        ) ?>"
-                        class="btn-import-kategori"
-                    >
-
-                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
-
-                        Import Data
-
-                    </a>
-
-
                     <a
                         href="<?= base_url(
                             'admin/penerima-manfaat/create'
@@ -240,6 +150,20 @@
                         <i class="bi bi-plus-circle-fill"></i>
 
                         Tambah Data
+
+                    </a>
+
+                    
+                    <a
+                        href="<?= base_url(
+                            'admin/penerima-manfaat/import'
+                        ) ?>"
+                        class="btn-import-kategori"
+                    >
+
+                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
+
+                        Import Data
 
                     </a>
 

@@ -242,6 +242,32 @@ class Bidang extends BaseController
     }
 
 
+
+    // =====================================================
+    // UPDATE STATUS DARI HALAMAN INDEX
+    // =====================================================
+    public function updateStatus($id)
+    {
+        $bidang = $this->bidangModel->find($id);
+
+        if (!$bidang) {
+            return redirect()->to(base_url('admin/bidang'))
+                ->with('error', 'Data bidang tidak ditemukan.');
+        }
+
+        $status = $this->request->getPost('status');
+
+        if (!in_array($status, ['aktif', 'tidak_aktif'], true)) {
+            return redirect()->to(base_url('admin/bidang'))
+                ->with('error', 'Status yang dipilih tidak valid.');
+        }
+
+        $this->bidangModel->update($id, ['status' => $status]);
+
+        return redirect()->to(base_url('admin/bidang'))
+            ->with('success', 'Status bidang berhasil diperbarui.');
+    }
+
     // =====================================================
     // DELETE
     // =====================================================

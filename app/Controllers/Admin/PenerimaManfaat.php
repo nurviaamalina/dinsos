@@ -3,1294 +3,1150 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+
 use App\Models\PenerimaManfaatModel;
+
 use PhpOffice\PhpSpreadsheet\IOFactory;
+
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 
+use App\Models\KategoriPenerimaModel;
+
+use App\Services\DataProcessing\PythonProcessingService;
+
+use App\Services\ImportPersistenceService;
 class PenerimaManfaat extends BaseController
+
 {
+
     protected $penerimaModel;
 
+    protected $kategoriPenerimaModel;
 
     // =====================================================
+
     // CONSTRUCTOR
+
     // =====================================================
 
     public function __construct()
+
     {
+
         $this->penerimaModel = new PenerimaManfaatModel();
+
+        $this->kategoriPenerimaModel = new KategoriPenerimaModel();
+
     }
 
-
     // =====================================================
+
     // INDEX
+
     // =====================================================
 
     public function index()
+
     {
+
         // =================================================
+
         // SEARCH
+
         // =================================================
 
         $keyword = trim(
+
             $this->request->getGet('keyword') ?? ''
+
         );
 
-
         // =================================================
+
         // TOTAL SELURUH PENERIMA
+
         // =================================================
 
         $totalQuery = $this->penerimaModel
+
             ->selectSum('jumlah');
 
         if ($keyword !== '') {
+
             $totalQuery->groupStart()
+
                 ->like('kategori', $keyword)
+
                 ->orLike('periode_tahun', $keyword)
+
                 ->groupEnd();
+
         }
 
         $total = $totalQuery->first();
 
         $totalPenerima = (int) (
+
             $total['jumlah'] ?? 0
+
         );
 
-
         // =================================================
+
         // TOTAL PER KATEGORI
-        // =================================================
-
-        $kategori = [
-
-            'Penyandang Disabilitas' => 0,
-
-            'Lansia' => 0,
-
-            'Anak' => 0,
-
-            'Keluarga Penerima Manfaat' => 0,
-
-        ];
-
-
-        $kategoriQuery = $this->penerimaModel
-            ->select('kategori')
-            ->selectSum('jumlah')
-            ->groupBy('kategori');
-
-
-        if ($keyword !== '') {
-
-            $kategoriQuery
-                ->groupStart()
-                ->like('kategori', $keyword)
-                ->orLike('periode_tahun', $keyword)
-                ->groupEnd();
-
-        }
-
-
-        $kategoriData =
-            $kategoriQuery->findAll();
-
-
-        foreach ($kategoriData as $item) {
-
-            $namaKategori = trim(
-                $item['kategori'] ?? ''
-            );
-
-
-            // ---------------------------------------------
-            // NORMALISASI NAMA KATEGORI
-            // ---------------------------------------------
-
-            $namaKategoriNormal =
-                strtolower($namaKategori);
-
-
-            if (
-                $namaKategoriNormal ===
-                'penyandang disabilitas'
-            ) {
-
-                $kategori['Penyandang Disabilitas'] +=
-                    (int) $item['jumlah'];
-
-            } elseif (
-                $namaKategoriNormal === 'lansia'
-            ) {
-
-                $kategori['Lansia'] +=
-                    (int) $item['jumlah'];
-
-            } elseif (
-                $namaKategoriNormal === 'anak'
-            ) {
-
-                $kategori['Anak'] +=
-                    (int) $item['jumlah'];
-
-            } elseif (
-                $namaKategoriNormal ===
-                'keluarga penerima manfaat'
-            ) {
-
-                $kategori['Keluarga Penerima Manfaat'] +=
-                    (int) $item['jumlah'];
-
-            }
-        }
-
 
         // =================================================
+
+// =================================================
+
+// TOTAL PER KATEGORI
+
+// =================================================
+
+// Ambil seluruh kategori dari master
+
+$daftarKategori = $this->kategoriPenerimaModel
+
+    ->where('status', 'aktif')
+
+    ->orderBy('nama_kategori', 'ASC')
+
+    ->findAll();
+
+// Ambil total jumlah berdasarkan kategori
+
+$kategoriQuery = $this->penerimaModel
+
+    ->select('kategori')
+
+    ->selectSum('jumlah')
+
+    ->groupBy('kategori');
+
+if ($keyword !== '') {
+
+    $kategoriQuery
+
+        ->groupStart()
+
+            ->like('kategori', $keyword)
+
+            ->orLike('periode_tahun', $keyword)
+
+        ->groupEnd();
+
+}
+
+$kategoriData = $kategoriQuery->findAll();
+
+// Siapkan statistik kategori
+
+$kategori = [];
+
+foreach ($daftarKategori as $item) {
+
+    $kategori[$item['nama_kategori']] = 0;
+
+}
+
+// Masukkan hasil penjumlahan ke kategori
+
+foreach ($kategoriData as $item) {
+
+    $namaKategori = trim($item['kategori'] ?? '');
+
+    if (array_key_exists($namaKategori, $kategori)) {
+
+        $kategori[$namaKategori] += (int) $item['jumlah'];
+
+    }
+
+}
+
+        // =================================================
+
         // DATA TABEL
+
         // =================================================
 
         $penerimaQuery = $this->penerimaModel
-            ->orderBy('periode_tahun', 'DESC')
-            ->orderBy('periode_bulan', 'DESC')
-            ->orderBy('id', 'DESC');
 
+            ->orderBy('periode_tahun', 'DESC')
+
+            ->orderBy('periode_bulan', 'DESC')
+
+            ->orderBy('id', 'DESC');
 
         // SEARCH TABEL
 
         if ($keyword !== '') {
 
             $penerimaQuery
+
                 ->groupStart()
+
                 ->like('kategori', $keyword)
+
                 ->orLike('periode_tahun', $keyword)
+
                 ->groupEnd();
 
         }
 
-
         $penerima =
+
             $penerimaQuery->paginate(10);
 
-
         // =================================================
+
         // DATA VIEW
+
         // =================================================
 
         $data = [
 
             'title' =>
+
                 'Data Penerima Manfaat',
 
             'penerima' =>
+
                 $penerima,
 
             'pager' =>
+
                 $this->penerimaModel->pager,
 
             'totalPenerima' =>
+
                 $totalPenerima,
 
             'kategori' =>
+
                 $kategori,
 
             'keyword' =>
+
                 $keyword,
 
         ];
 
-
         return view(
+
             'admin/PenerimaManfaat/index',
+
             $data
+
         );
+
     }
 
-
     // =====================================================
+
     // CREATE
+
     // =====================================================
 
     public function create()
-    {
-        return view(
-            'admin/PenerimaManfaat/create',
-            [
-                'title' =>
-                    'Tambah Data Penerima Manfaat'
-            ]
-        );
-    }
 
+{
+
+    $kategori = $this->kategoriPenerimaModel
+
+        ->where('status', 'aktif')
+
+        ->orderBy('nama_kategori', 'ASC')
+
+        ->findAll();
+
+    return view(
+
+        'admin/PenerimaManfaat/create',
+
+        [
+
+            'title' => 'Tambah Data Penerima Manfaat',
+
+            'kategori' => $kategori,
+
+        ]
+
+    );
+
+}
 
     // =====================================================
+
     // STORE
+
     // =====================================================
 
     public function store()
+
     {
+
         $periodeBulan =
+
             $this->request->getPost('periode_bulan');
 
         $periodeTahun =
+
             $this->request->getPost('periode_tahun');
 
         $kategori =
+
             trim(
+
                 $this->request->getPost('kategori') ?? ''
+
             );
 
         $jumlah =
+
             $this->request->getPost('jumlah');
 
-
         // =================================================
+
         // VALIDASI BULAN
+
         // =================================================
 
         if (
+
             $periodeBulan === null ||
+
             $periodeBulan === ''
+
         ) {
 
             return redirect()
+
                 ->back()
+
                 ->withInput()
+
                 ->with(
+
                     'error',
+
                     'Bulan wajib dipilih.'
+
                 );
+
         }
 
-
         if (
+
             !is_numeric($periodeBulan) ||
+
             (int) $periodeBulan < 1 ||
+
             (int) $periodeBulan > 12
+
         ) {
 
             return redirect()
+
                 ->back()
+
                 ->withInput()
+
                 ->with(
+
                     'error',
+
                     'Bulan tidak valid.'
+
                 );
+
         }
 
-
         // =================================================
+
         // VALIDASI TAHUN
+
         // =================================================
 
         if (
+
             $periodeTahun === null ||
+
             $periodeTahun === ''
+
         ) {
 
             return redirect()
+
                 ->back()
+
                 ->withInput()
+
                 ->with(
+
                     'error',
+
                     'Tahun wajib diisi.'
+
                 );
+
         }
 
-
         if (
+
             !is_numeric($periodeTahun) ||
+
             (int) $periodeTahun < 2000 ||
+
             (int) $periodeTahun > 2100
+
         ) {
 
             return redirect()
+
                 ->back()
+
                 ->withInput()
+
                 ->with(
+
                     'error',
+
                     'Tahun tidak valid.'
+
                 );
+
         }
 
-
         // =================================================
+
         // VALIDASI KATEGORI
-        // =================================================
-
-        $kategoriValid = [
-
-            'Penyandang Disabilitas',
-
-            'Lansia',
-
-            'Anak',
-
-            'Keluarga Penerima Manfaat',
-
-        ];
-
-
-        if (
-            !in_array(
-                $kategori,
-                $kategoriValid,
-                true
-            )
-        ) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Kategori tidak valid.'
-                );
-        }
-
 
         // =================================================
+
+       $kategoriValid = $this->kategoriPenerimaModel
+
+    ->where('nama_kategori', $kategori)
+
+    ->where('status', 'aktif')
+
+    ->first();
+
+if (!$kategoriValid) {
+
+    return redirect()
+
+        ->back()
+
+        ->withInput()
+
+        ->with('error', 'Kategori tidak valid atau sudah tidak aktif.');
+
+}
+
+        // =================================================
+
         // VALIDASI JUMLAH
+
         // =================================================
 
         if (
+
             $jumlah === null ||
+
             $jumlah === '' ||
+
             !is_numeric($jumlah)
+
         ) {
 
             return redirect()
+
                 ->back()
+
                 ->withInput()
+
                 ->with(
+
                     'error',
+
                     'Jumlah wajib diisi dengan angka.'
-                );
-        }
 
+                );
+
+        }
 
         if ((int) $jumlah < 0) {
 
             return redirect()
+
                 ->back()
+
                 ->withInput()
+
                 ->with(
+
                     'error',
+
                     'Jumlah tidak boleh kurang dari 0.'
-                );
-        }
 
-
-        // =================================================
-        // SIMPAN
-        // =================================================
-
-        $this->penerimaModel->insert([
-
-            'periode_bulan' =>
-                (int) $periodeBulan,
-
-            'periode_tahun' =>
-                (int) $periodeTahun,
-
-            'kategori' =>
-                $kategori,
-
-            'jumlah' =>
-                (int) $jumlah,
-
-        ]);
-
-
-        return redirect()
-            ->to(
-                base_url(
-                    'admin/penerima-manfaat'
-                )
-            )
-            ->with(
-                'success',
-                'Data penerima manfaat berhasil ditambahkan.'
-            );
-    }
-
-
-    // =====================================================
-    // EDIT
-    // =====================================================
-
-    public function edit($id)
-    {
-        $penerima =
-            $this->penerimaModel->find($id);
-
-
-        if (!$penerima) {
-
-            return redirect()
-                ->to(
-                    base_url(
-                        'admin/penerima-manfaat'
-                    )
-                )
-                ->with(
-                    'error',
-                    'Data penerima manfaat tidak ditemukan.'
-                );
-        }
-
-
-        return view(
-            'admin/PenerimaManfaat/edit',
-            [
-                'title' =>
-                    'Perbarui Data Penerima Manfaat',
-
-                'penerima' =>
-                    $penerima,
-            ]
-        );
-    }
-
-
-    // =====================================================
-    // UPDATE
-    // =====================================================
-
-    public function update($id)
-    {
-        $penerima =
-            $this->penerimaModel->find($id);
-
-
-        if (!$penerima) {
-
-            return redirect()
-                ->to(
-                    base_url(
-                        'admin/penerima-manfaat'
-                    )
-                )
-                ->with(
-                    'error',
-                    'Data penerima manfaat tidak ditemukan.'
-                );
-        }
-
-
-        $periodeBulan =
-            $this->request->getPost('periode_bulan');
-
-        $periodeTahun =
-            $this->request->getPost('periode_tahun');
-
-        $kategori =
-            trim(
-                $this->request->getPost('kategori') ?? ''
-            );
-
-        $jumlah =
-            $this->request->getPost('jumlah');
-
-
-        // =================================================
-        // VALIDASI BULAN
-        // =================================================
-
-        if (
-            $periodeBulan === null ||
-            $periodeBulan === '' ||
-            !is_numeric($periodeBulan) ||
-            (int) $periodeBulan < 1 ||
-            (int) $periodeBulan > 12
-        ) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Bulan tidak valid.'
-                );
-        }
-
-
-        // =================================================
-        // VALIDASI TAHUN
-        // =================================================
-
-        if (
-            $periodeTahun === null ||
-            $periodeTahun === '' ||
-            !is_numeric($periodeTahun) ||
-            (int) $periodeTahun < 2000 ||
-            (int) $periodeTahun > 2100
-        ) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Tahun tidak valid.'
-                );
-        }
-
-
-        // =================================================
-        // VALIDASI KATEGORI
-        // =================================================
-
-        $kategoriValid = [
-
-            'Penyandang Disabilitas',
-
-            'Lansia',
-
-            'Anak',
-
-            'Keluarga Penerima Manfaat',
-
-        ];
-
-
-        if (
-            !in_array(
-                $kategori,
-                $kategoriValid,
-                true
-            )
-        ) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Kategori tidak valid.'
-                );
-        }
-
-
-        // =================================================
-        // VALIDASI JUMLAH
-        // =================================================
-
-        if (
-            $jumlah === null ||
-            $jumlah === '' ||
-            !is_numeric($jumlah)
-        ) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Jumlah wajib berupa angka.'
-                );
-        }
-
-
-        if ((int) $jumlah < 0) {
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Jumlah tidak boleh kurang dari 0.'
-                );
-        }
-
-
-        // =================================================
-        // UPDATE
-        // =================================================
-
-        $this->penerimaModel->update(
-            $id,
-            [
-
-                'periode_bulan' =>
-                    (int) $periodeBulan,
-
-                'periode_tahun' =>
-                    (int) $periodeTahun,
-
-                'kategori' =>
-                    $kategori,
-
-                'jumlah' =>
-                    (int) $jumlah,
-
-            ]
-        );
-
-
-        return redirect()
-            ->to(
-                base_url(
-                    'admin/penerima-manfaat'
-                )
-            )
-            ->with(
-                'success',
-                'Data penerima manfaat berhasil diperbarui.'
-            );
-    }
-
-
-    // =====================================================
-    // DELETE
-    // =====================================================
-
-    public function delete($id)
-    {
-        $penerima =
-            $this->penerimaModel->find($id);
-
-
-        if (!$penerima) {
-
-            return redirect()
-                ->to(
-                    base_url(
-                        'admin/penerima-manfaat'
-                    )
-                )
-                ->with(
-                    'error',
-                    'Data penerima manfaat tidak ditemukan.'
-                );
-        }
-
-
-        $this->penerimaModel->delete($id);
-
-
-        return redirect()
-            ->to(
-                base_url(
-                    'admin/penerima-manfaat'
-                )
-            )
-            ->with(
-                'success',
-                'Data penerima manfaat berhasil dihapus.'
-            );
-    }
-
-
-    // =====================================================
-    // IMPORT PAGE
-    // =====================================================
-
-    public function import()
-    {
-        return view(
-            'admin/PenerimaManfaat/import',
-            [
-                'title' =>
-                    'Import Data Penerima Manfaat'
-            ]
-        );
-    }
-
-
-    // =====================================================
-    // IMPORT PROCESS
-    // =====================================================
-
-    // =====================================================
-// IMPORT PROCESS
-// =====================================================
-
-public function importProcess()
-{
-    // =================================================
-    // AMBIL FILE
-    // =================================================
-
-    $file = $this->request->getFile('file_excel');
-
-
-    // =================================================
-    // CEK FILE
-    // =================================================
-
-    if (!$file || !$file->isValid()) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'Silakan pilih file Excel terlebih dahulu.'
-            );
-    }
-
-
-    // =================================================
-    // CEK EXTENSION
-    // =================================================
-
-    $extension = strtolower(
-        $file->getClientExtension()
-    );
-
-    $allowedExtensions = [
-        'xlsx',
-        'xls'
-    ];
-
-
-    if (!in_array(
-        $extension,
-        $allowedExtensions,
-        true
-    )) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'Format file harus Excel (.xlsx atau .xls).'
-            );
-    }
-
-
-    // =================================================
-    // CEK UKURAN
-    // Maksimal 50 MB
-    // =================================================
-
-    if ($file->getSize() > 50 * 1024 * 1024) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'Ukuran file maksimal 50 MB.'
-            );
-    }
-
-
-    // =================================================
-    // BACA EXCEL
-    // =================================================
-
-    try {
-
-        $spreadsheet = IOFactory::load(
-            $file->getTempName()
-        );
-
-        $sheet = $spreadsheet->getActiveSheet();
-
-        $rows = $sheet->toArray(
-            null,
-            true,
-            true,
-            false
-        );
-
-    } catch (\Throwable $e) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'File Excel tidak dapat dibaca.'
-            );
-    }
-
-
-    // =================================================
-    // CEK DATA
-    // =================================================
-
-    if (count($rows) <= 1) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'File Excel tidak memiliki data.'
-            );
-    }
-
-
-    // =================================================
-    // HEADER
-    // =================================================
-
-    $header = array_map(
-        function ($value) {
-
-            return strtolower(
-                trim(
-                    preg_replace(
-                        '/\s+/',
-                        ' ',
-                        (string) $value
-                    )
-                )
-            );
-
-        },
-        $rows[0]
-    );
-
-
-    // =================================================
-    // HEADER YANG WAJIB
-    // =================================================
-
-    $requiredHeaders = [
-        'periode',
-        'kategori',
-        'jumlah'
-    ];
-
-
-    foreach ($requiredHeaders as $required) {
-
-        if (!in_array(
-            $required,
-            $header,
-            true
-        )) {
-
-            return redirect()
-                ->back()
-                ->with(
-                    'error',
-                    'Kolom "' . $required . '" tidak ditemukan.'
-                );
-        }
-    }
-
-
-    // =================================================
-    // CARI POSISI KOLOM
-    // =================================================
-
-    $colPeriode = array_search(
-        'periode',
-        $header,
-        true
-    );
-
-    $colKategori = array_search(
-        'kategori',
-        $header,
-        true
-    );
-
-    $colJumlah = array_search(
-        'jumlah',
-        $header,
-        true
-    );
-
-
-    // =================================================
-    // KATEGORI VALID
-    // =================================================
-
-    $kategoriValid = [
-
-        'Penyandang Disabilitas',
-
-        'Lansia',
-
-        'Anak',
-
-        'Keluarga Penerima Manfaat',
-
-    ];
-
-
-    // =================================================
-    // SIAPKAN DATA
-    // =================================================
-
-    $dataImport = [];
-
-    $errors = [];
-
-
-    foreach (
-        array_slice($rows, 1)
-        as $index => $row
-    ) {
-
-        $baris = $index + 2;
-
-
-        // =============================================
-        // AMBIL NILAI
-        // =============================================
-
-        $periodeValue = $row[$colPeriode] ?? '';
-
-        $kategori = trim(
-            (string) (
-                $row[$colKategori] ?? ''
-            )
-        );
-
-        $jumlah = trim(
-            (string) (
-                $row[$colJumlah] ?? ''
-            )
-        );
-
-
-        // =============================================
-        // LEWATI BARIS KOSONG
-        // =============================================
-
-        if (
-            trim((string) $periodeValue) === '' &&
-            $kategori === '' &&
-            $jumlah === ''
-        ) {
-
-            continue;
-        }
-
-
-        // =============================================
-        // VALIDASI PERIODE
-        // =============================================
-
-        if (
-            $periodeValue === null ||
-            trim((string) $periodeValue) === ''
-        ) {
-
-            $errors[] =
-                "Baris {$baris}: Periode wajib diisi.";
-
-            continue;
-        }
-
-
-        // =============================================
-        // KONVERSI PERIODE
-        // =============================================
-
-        try {
-
-            if (
-                is_numeric($periodeValue) &&
-                (float) $periodeValue > 30000
-            ) {
-
-                // Excel serial date
-
-                $date = Date::excelToDateTimeObject(
-                    $periodeValue
                 );
 
-                $periodeBulan =
-                    (int) $date->format('m');
+        }
 
-                $periodeTahun =
-                    (int) $date->format('Y');
+                // SIMPAN / UPDATE DATA BERDASARKAN PERIODE DAN KATEGORI
 
-            } else {
+                $dataLama = $this->penerimaModel
 
-                // Contoh:
-                // Juli 2026
-                // July 2026
-                // 07/2026
-                // 7-2026
+                    ->where('periode_bulan', (int) $periodeBulan)
 
-                $periodeText = trim(
-                    (string) $periodeValue
-                );
+                    ->where('periode_tahun', (int) $periodeTahun)
 
-                $bulanMap = [
+                    ->where('kategori', $kategori)
 
-                    'januari' => 1,
-                    'februari' => 2,
-                    'maret' => 3,
-                    'april' => 4,
-                    'mei' => 5,
-                    'juni' => 6,
-                    'juli' => 7,
-                    'agustus' => 8,
-                    'september' => 9,
-                    'oktober' => 10,
-                    'november' => 11,
-                    'desember' => 12,
+                    ->first();
 
-                    'january' => 1,
-                    'february' => 2,
-                    'march' => 3,
-                    'may' => 5,
-                    'june' => 6,
-                    'july' => 7,
-                    'august' => 8,
-                    'october' => 10,
-                    'december' => 12,
+                $dataBaru = [
+
+                    'periode_bulan' => (int) $periodeBulan,
+
+                    'periode_tahun' => (int) $periodeTahun,
+
+                    'kategori'      => $kategori,
+
+                    'jumlah'        => (int) $jumlah,
 
                 ];
 
+                if ($dataLama) {
 
-                $periodeLower = strtolower(
-                    $periodeText
+                    $this->penerimaModel->update($dataLama['id'], $dataBaru);
+
+                    $pesan = 'Data penerima manfaat berhasil diperbarui karena periode dan kategori sudah tersedia.';
+
+                } else {
+
+                    $this->penerimaModel->insert($dataBaru);
+
+                    $pesan = 'Data penerima manfaat berhasil ditambahkan.';
+
+                }
+
+                return redirect()
+
+    ->to(base_url('admin/penerima-manfaat'))
+
+    ->with('success', $pesan);
+
+    }
+
+    // =====================================================
+
+    // EDIT
+
+    // =====================================================
+
+    public function edit($id)
+
+{
+
+    $penerima = $this->penerimaModel->find($id);
+
+    if (!$penerima) {
+
+        return redirect()
+
+            ->to(base_url('admin/penerima-manfaat'))
+
+            ->with('error', 'Data penerima manfaat tidak ditemukan.');
+
+    }
+
+    $kategori = $this->kategoriPenerimaModel
+
+        ->groupStart()
+
+            ->where('status', 'aktif')
+
+            ->orWhere('nama_kategori', $penerima['kategori'])
+
+        ->groupEnd()
+
+        ->orderBy('nama_kategori', 'ASC')
+
+        ->findAll();
+
+    return view(
+
+        'admin/PenerimaManfaat/edit',
+
+        [
+
+            'title' => 'Perbarui Data Penerima Manfaat',
+
+            'penerima' => $penerima,
+
+            'kategori' => $kategori,
+
+        ]
+
+    );
+
+}
+
+    // =====================================================
+
+    // UPDATE
+
+    // =====================================================
+
+    public function update($id)
+
+    {
+
+        $penerima =
+
+            $this->penerimaModel->find($id);
+
+        if (!$penerima) {
+
+            return redirect()
+
+                ->to(
+
+                    base_url(
+
+                        'admin/penerima-manfaat'
+
+                    )
+
+                )
+
+                ->with(
+
+                    'error',
+
+                    'Data penerima manfaat tidak ditemukan.'
+
                 );
 
-
-                $periodeBulan = null;
-                $periodeTahun = null;
-
-
-                foreach (
-                    $bulanMap as $namaBulan => $nomorBulan
-                ) {
-
-                    if (
-                        str_contains(
-                            $periodeLower,
-                            $namaBulan
-                        )
-                    ) {
-
-                        $periodeBulan =
-                            $nomorBulan;
-
-                        break;
-                    }
-                }
-
-
-                if (
-                    preg_match(
-                        '/(20\d{2})/',
-                        $periodeText,
-                        $match
-                    )
-                ) {
-
-                    $periodeTahun =
-                        (int) $match[1];
-                }
-
-
-                // Jika format 07/2026 atau 07-2026
-
-                if (
-                    $periodeBulan === null &&
-                    preg_match(
-                        '/^(\d{1,2})[\/\-](20\d{2})$/',
-                        $periodeText,
-                        $match
-                    )
-                ) {
-
-                    $periodeBulan =
-                        (int) $match[1];
-
-                    $periodeTahun =
-                        (int) $match[2];
-                }
-
-
-                if (
-                    $periodeBulan === null ||
-                    $periodeTahun === null
-                ) {
-
-                    throw new \Exception(
-                        'Format periode tidak dikenali.'
-                    );
-                }
-            }
-
-        } catch (\Throwable $e) {
-
-            $errors[] =
-                "Baris {$baris}: Format periode tidak valid.";
-
-            continue;
         }
 
+        $periodeBulan =
 
-        // =============================================
+            $this->request->getPost('periode_bulan');
+
+        $periodeTahun =
+
+            $this->request->getPost('periode_tahun');
+
+        $kategori =
+
+            trim(
+
+                $this->request->getPost('kategori') ?? ''
+
+            );
+
+        $jumlah =
+
+            $this->request->getPost('jumlah');
+
+        // =================================================
+
+        // VALIDASI BULAN
+
+        // =================================================
+
+        if (
+
+            $periodeBulan === null ||
+
+            $periodeBulan === '' ||
+
+            !is_numeric($periodeBulan) ||
+
+            (int) $periodeBulan < 1 ||
+
+            (int) $periodeBulan > 12
+
+        ) {
+
+            return redirect()
+
+                ->back()
+
+                ->withInput()
+
+                ->with(
+
+                    'error',
+
+                    'Bulan tidak valid.'
+
+                );
+
+        }
+
+        // =================================================
+
         // VALIDASI TAHUN
-        // =============================================
+
+        // =================================================
 
         if (
-            $periodeTahun < 2000 ||
-            $periodeTahun > 2100
+
+            $periodeTahun === null ||
+
+            $periodeTahun === '' ||
+
+            !is_numeric($periodeTahun) ||
+
+            (int) $periodeTahun < 2000 ||
+
+            (int) $periodeTahun > 2100
+
         ) {
 
-            $errors[] =
-                "Baris {$baris}: Tahun tidak valid.";
+            return redirect()
 
-            continue;
+                ->back()
+
+                ->withInput()
+
+                ->with(
+
+                    'error',
+
+                    'Tahun tidak valid.'
+
+                );
+
         }
 
+        // =================================================
 
-        // =============================================
         // VALIDASI KATEGORI
-        // =============================================
 
-        if (
-            !in_array(
-                $kategori,
-                $kategoriValid,
-                true
-            )
-        ) {
+        // =================================================
 
-            $errors[] =
-                "Baris {$baris}: Kategori tidak valid.";
+        $kategoriValid = $this->kategoriPenerimaModel
 
-            continue;
-        }
+    ->where('nama_kategori', $kategori)
 
+    ->first();
 
-        // =============================================
+if (
+
+    !$kategoriValid ||
+
+    (
+
+        $kategoriValid['status'] !== 'aktif' &&
+
+        $kategori !== $penerima['kategori']
+
+    )
+
+) {
+
+    return redirect()
+
+        ->back()
+
+        ->withInput()
+
+        ->with('error', 'Kategori tidak valid atau tidak tersedia.');
+
+}
+
+        // =================================================
+
         // VALIDASI JUMLAH
-        // =============================================
+
+        // =================================================
 
         if (
+
+            $jumlah === null ||
+
             $jumlah === '' ||
+
             !is_numeric($jumlah)
+
         ) {
 
-            $errors[] =
-                "Baris {$baris}: Jumlah harus berupa angka.";
+            return redirect()
 
-            continue;
+                ->back()
+
+                ->withInput()
+
+                ->with(
+
+                    'error',
+
+                    'Jumlah wajib berupa angka.'
+
+                );
+
         }
-
 
         if ((int) $jumlah < 0) {
 
-            $errors[] =
-                "Baris {$baris}: Jumlah tidak boleh negatif.";
+            return redirect()
 
-            continue;
+                ->back()
+
+                ->withInput()
+
+                ->with(
+
+                    'error',
+
+                    'Jumlah tidak boleh kurang dari 0.'
+
+                );
+
         }
 
+        // =================================================
 
-        // =============================================
-        // MASUKKAN KE DATA IMPORT
-        // =============================================
+        // UPDATE
 
-        $dataImport[] = [
+        // =================================================
 
-            'periode_bulan' =>
-                $periodeBulan,
+// CEK APAKAH KOMBINASI PERIODE DAN KATEGORI SUDAH DIMILIKI DATA LAIN
 
-            'periode_tahun' =>
-                $periodeTahun,
+$dataDuplikat = $this->penerimaModel
 
-            'kategori' =>
-                $kategori,
+    ->where('periode_bulan', (int) $periodeBulan)
 
-            'jumlah' =>
-                (int) $jumlah,
+    ->where('periode_tahun', (int) $periodeTahun)
 
-        ];
-    }
+    ->where('kategori', $kategori)
 
+    ->where('id !=', $id)
 
-    // =================================================
-    // TIDAK ADA DATA VALID
-    // =================================================
+    ->first();
 
-    if (empty($dataImport)) {
+if ($dataDuplikat) {
 
-        $pesan =
-            'Tidak ada data valid yang dapat diimport.';
+    return redirect()
 
-        if (!empty($errors)) {
+        ->back()
 
-            $pesan .= ' ' . $errors[0];
-        }
+        ->withInput()
 
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                $pesan
-            );
-    }
+        ->with(
 
+            'error',
 
-    // =================================================
-    // SIMPAN KE DATABASE
-    // =================================================
+            'Data dengan periode dan kategori tersebut sudah tersedia. Silakan perbarui data yang sudah ada.'
 
-    try {
-
-        $db = \Config\Database::connect();
-
-        $db->transStart();
-
-        $this->penerimaModel->insertBatch(
-            $dataImport
         );
 
-        $db->transComplete();
+}
 
+// UPDATE DATA
 
-        if ($db->transStatus() === false) {
+$this->penerimaModel->update($id, [
+    'periode_bulan' => (int) $periodeBulan,
+    'periode_tahun' => (int) $periodeTahun,
+    'kategori'      => $kategori,
+    'jumlah'        => (int) $jumlah,
+]);
+
+return redirect()
+    ->to(base_url('admin/penerima-manfaat'))
+    ->with('success', 'Data penerima manfaat berhasil diperbarui.');
+
+}
+
+    // =====================================================
+
+    // DELETE
+
+    // =====================================================
+
+    public function delete($id)
+
+    {
+
+        $penerima =
+
+            $this->penerimaModel->find($id);
+
+        if (!$penerima) {
 
             return redirect()
-                ->back()
+
+                ->to(
+
+                    base_url(
+
+                        'admin/penerima-manfaat'
+
+                    )
+
+                )
+
                 ->with(
+
                     'error',
-                    'Data gagal disimpan ke database.'
+
+                    'Data penerima manfaat tidak ditemukan.'
+
                 );
+
         }
+
+        $this->penerimaModel->delete($id);
+
+        return redirect()
+
+            ->to(
+
+                base_url(
+
+                    'admin/penerima-manfaat'
+
+                )
+
+            )
+
+            ->with(
+
+                'success',
+
+                'Data penerima manfaat berhasil dihapus.'
+
+            );
+
+    }
+
+    // =====================================================
+
+    // IMPORT PAGE
+
+    // =====================================================
+
+    public function import()
+
+    {
+
+        return view(
+
+            'admin/PenerimaManfaat/import',
+
+            [
+
+                'title' =>
+
+                    'Import Data Penerima Manfaat'
+
+            ]
+
+        );
+
+    }
+
+    // =====================================================
+
+    // IMPORT PROCESS
+
+    // =====================================================
+
+
+public function importProcess()
+{
+    // Ambil file dari form
+    $file = $this->request->getFile('file_excel');
+
+    if (!$file || !$file->isValid()) {
+        return redirect()->back()
+            ->with('error', 'Silakan pilih file Excel terlebih dahulu.');
+    }
+
+    // Validasi ukuran file
+    if ($file->getSize() > 50 * 1024 * 1024) {
+        return redirect()->back()
+            ->with('error', 'Ukuran file maksimal 50 MB.');
+    }
+
+    // Validasi format file sesuai dukungan runner Python
+    $extension = strtolower($file->getClientExtension());
+
+    if (!in_array($extension, ['xlsx', 'xlsm'], true)) {
+        return redirect()->back()
+            ->with('error', 'Format file harus .xlsx atau .xlsm.');
+    }
+
+    $db = \Config\Database::connect();
+    $batchId = null;
+    $batchBaru = false;
+    $pythonInputPath = null;
+
+    try {
+        $temporaryPath = $file->getTempName();
+        $fileHash = hash_file('sha256', $temporaryPath);
+
+        if ($fileHash === false) {
+            throw new \RuntimeException(
+                'File unggahan tidak dapat dihitung hash-nya.'
+            );
+        }
+
+        // Gunakan batch yang sama untuk workbook yang sama
+        $batch = $db->table('skm_import_batches')
+            ->where('file_hash', $fileHash)
+            ->get()
+            ->getRowArray();
+
+        if ($batch) {
+            $batchId = (int) $batch['id'];
+        } else {
+            $db->table('skm_import_batches')->insert([
+                'nama_file' => $file->getClientName(),
+                'file_hash' => $fileHash,
+                'format_file' => $extension,
+                'status' => 'processing',
+                'jumlah_baris' => 0,
+                'jumlah_diterima' => 0,
+                'jumlah_review' => 0,
+                'jumlah_duplikat' => 0,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+
+            $batchId = (int) $db->insertID();
+            $batchBaru = true;
+        }
+
+        // Siapkan direktori sementara Python
+        $pythonInputDir = WRITEPATH
+            . 'python'
+            . DIRECTORY_SEPARATOR
+            . 'uploads';
+
+        if (
+            !is_dir($pythonInputDir)
+            && !mkdir($pythonInputDir, 0775, true)
+            && !is_dir($pythonInputDir)
+        ) {
+            throw new \RuntimeException(
+                'Direktori sementara Python tidak dapat dibuat.'
+            );
+        }
+
+        // Salin file dengan ekstensi Excel asli
+        $pythonInputPath = $pythonInputDir
+            . DIRECTORY_SEPARATOR
+            . bin2hex(random_bytes(8))
+            . '.' . $extension;
+
+        if (!copy($temporaryPath, $pythonInputPath)) {
+            throw new \RuntimeException(
+                'File Excel gagal disiapkan untuk proses Python.'
+            );
+        }
+
+        // Jalankan notebook untuk modul Penerima Manfaat
+        try {
+            $pythonService = new PythonProcessingService();
+
+            $hasilPython = $pythonService->processWorkbook(
+                $pythonInputPath,
+                'penerima'
+            );
+
+            log_message(
+                'error',
+                'HASIL DATASET PYTHON PENERIMA: '
+                . json_encode(
+                    array_keys($hasilPython['datasets'] ?? []),
+                    JSON_UNESCAPED_UNICODE
+                )
+            );
+
+        } finally {
+            if (is_file($pythonInputPath)) {
+                @unlink($pythonInputPath);
+            }
+        }
+
+        // Pastikan dataset Penerima Manfaat tersedia
+        $datasets = $hasilPython['datasets'] ?? [];
+
+        $rowsPenerima =
+            $datasets['Penerima Manfaat']
+            ?? $datasets['penerima']
+            ?? $datasets['penerima manfaat']
+            ?? null;
+
+        if (!is_array($rowsPenerima) || $rowsPenerima === []) {
+            throw new \RuntimeException(
+                'Hasil Python tidak berisi dataset Penerima Manfaat atau tidak memiliki baris data.'
+            );
+        }
+
+        // Simpan hasil pengolahan ke database
+        $persistenceService = new ImportPersistenceService();
+
+        $ringkasan = $persistenceService->persist(
+            $batchId,
+            $hasilPython
+        );
+
+        $diterima = (int) ($ringkasan['jumlah_diterima'] ?? 0);
+        $ditolak = (int) ($ringkasan['jumlah_review'] ?? 0);
+        $duplikat = (int) ($ringkasan['jumlah_duplikat'] ?? 0);
+
+        return redirect()
+            ->to(base_url('admin/penerima-manfaat'))
+            ->with(
+                'success',
+                'Pengolahan dan import Penerima Manfaat selesai. '
+                . 'Baris diproses: '
+                . (int) ($ringkasan['jumlah_baris'] ?? count($rowsPenerima))
+                . ", diterima: {$diterima}, ditolak: {$ditolak}, "
+                . "duplikat: {$duplikat}."
+            );
 
     } catch (\Throwable $e) {
 
-        return redirect()
-            ->back()
+        if ($batchBaru && $batchId !== null) {
+            $db->table('skm_import_batches')
+                ->where('id', $batchId)
+                ->update([
+                    'status' => 'failed',
+                    'ringkasan_error' => mb_substr(
+                        $e->getMessage(),
+                        0,
+                        60000
+                    ),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
+        }
+
+        log_message(
+            'error',
+            'Import Python Penerima Manfaat gagal: '
+            . $e->getMessage()
+        );
+
+        return redirect()->back()
             ->with(
                 'error',
-                'Import gagal: ' . $e->getMessage()
+                'Import Penerima Manfaat gagal: '
+                . $e->getMessage()
             );
+
+    } finally {
+        if ($pythonInputPath && is_file($pythonInputPath)) {
+            @unlink($pythonInputPath);
+        }
     }
-
-
-    // =================================================
-    // HASIL IMPORT
-    // =================================================
-
-    $jumlahBerhasil =
-        count($dataImport);
-
-    $pesan =
-        "Berhasil mengimport {$jumlahBerhasil} data penerima manfaat.";
-
-
-    if (!empty($errors)) {
-
-        $pesan .=
-            ' ' .
-            count($errors) .
-            ' baris dilewati karena tidak valid.';
-    }
-
-
-    return redirect()
-        ->to(
-            base_url(
-                'admin/penerima-manfaat'
-            )
-        )
-        ->with(
-            'success',
-            $pesan
-        );
 }
+
+
 }

@@ -122,21 +122,6 @@
                         </strong>
                     </div>
 
-                    <div class="layanan-stat-item">
-                        <div>
-                            <i class="bi bi-hourglass-split"></i>
-                            <span>Belum Selesai</span>
-                        </div>
-
-                        <strong>
-                            <?= number_format(
-                                $layananBelum ?? 0,
-                                0,
-                                ',',
-                                '.'
-                            ) ?>
-                        </strong>
-                    </div>
 
                 </div>
 
@@ -465,6 +450,7 @@
         ====================================================== -->
         <div class="statistik-grid statistik-grid-bottom">
 
+            
             <!-- PENERIMA MANFAAT -->
             <div class="statistik-card penerima-card">
 
@@ -475,6 +461,7 @@
                     </h5>
                 </div>
 
+                <!-- STATISTIK KATEGORI -->
                 <div class="penerima-grid">
 
                     <div class="penerima-item">
@@ -486,28 +473,22 @@
                                 '.'
                             ) ?>
                         </strong>
-
                         <small>Total Penerima Manfaat</small>
                     </div>
 
                     <div class="penerima-item">
-
                         <strong>
                             <?= number_format(
-                                $kategoriPenerima[
-                                    'Penyandang Disabilitas'
-                                ] ?? 0,
+                                $kategoriPenerima['Penyandang Disabilitas'] ?? 0,
                                 0,
                                 ',',
                                 '.'
                             ) ?>
                         </strong>
-
                         <small>Penyandang Disabilitas</small>
                     </div>
 
                     <div class="penerima-item">
-
                         <strong>
                             <?= number_format(
                                 $kategoriPenerima['Lansia'] ?? 0,
@@ -516,12 +497,10 @@
                                 '.'
                             ) ?>
                         </strong>
-
                         <small>Lansia</small>
                     </div>
 
                     <div class="penerima-item">
-
                         <strong>
                             <?= number_format(
                                 $kategoriPenerima['Anak'] ?? 0,
@@ -530,33 +509,30 @@
                                 '.'
                             ) ?>
                         </strong>
-
                         <small>Anak</small>
                     </div>
 
                     <div class="penerima-item">
-
                         <strong>
                             <?= number_format(
-                                $kategoriPenerima[
-                                    'Keluarga Penerima Manfaat'
-                                ] ?? 0,
+                                $kategoriPenerima['Keluarga Penerima Manfaat'] ?? 0,
                                 0,
                                 ',',
                                 '.'
                             ) ?>
                         </strong>
-
                         <small>Keluarga Penerima Manfaat</small>
                     </div>
 
                 </div>
 
+                <!-- JUDUL GRAFIK KATEGORI -->
                 <div class="kategori-title">
                     Persentase Penerima Manfaat
                     Berdasarkan Kategori
                 </div>
 
+                <!-- GRAFIK PIE DAN LEGENDA -->
                 <div class="kategori-wrapper">
 
                     <div class="kategori-chart">
@@ -602,27 +578,18 @@
                         <?php foreach ($kategoriLegend as $legend): ?>
 
                             <?php
-                            $nilaiKategori =
-                                (int) (
-                                    $kategoriPenerima[
-                                        $legend['key']
-                                    ] ?? 0
-                                );
+                            $nilaiKategori = (int) (
+                                $kategoriPenerima[$legend['key']] ?? 0
+                            );
 
-                            $persentaseKategori =
-                                $totalKategori > 0
-                                    ? (
-                                        $nilaiKategori
-                                        / $totalKategori
-                                    ) * 100
-                                    : 0;
+                            $persentaseKategori = $totalKategori > 0
+                                ? ($nilaiKategori / $totalKategori) * 100
+                                : 0;
                             ?>
 
                             <div>
                                 <span
-                                    class="legend <?= esc(
-                                        $legend['class']
-                                    ) ?>"
+                                    class="legend <?= esc($legend['class']) ?>"
                                 ></span>
 
                                 <strong>
@@ -635,9 +602,7 @@
                                 </strong>
 
                                 <small>
-                                    <?= esc(
-                                        $legend['label']
-                                    ) ?>
+                                    <?= esc($legend['label']) ?>
                                 </small>
                             </div>
 
@@ -646,8 +611,11 @@
                     </div>
 
                 </div>
+                <!-- AKHIR GRAFIK PIE DAN LEGENDA -->>
 
             </div>
+
+
 
 
             <!-- TOP 5 KECAMATAN - TANPA MAP -->
@@ -752,6 +720,11 @@
         $kategoriPenerima ?? [],
         JSON_UNESCAPED_UNICODE
     ) ?>;
+
+    const grafikPenerimaBulanan = <?= json_encode(
+    $grafikPenerimaBulanan ?? [],
+    JSON_UNESCAPED_UNICODE
+) ?>;
 
 
     /* =========================================================
@@ -960,4 +933,117 @@
             }
         );
     }
+
+
+    /* =========================================================
+   LINE CHART TREN PENERIMA MANFAAT
+========================================================= */
+
+const grafikPenerimaElement = document.getElementById(
+    'grafikPenerimaBulanan'
+);
+
+if (
+    grafikPenerimaElement &&
+    Array.isArray(grafikPenerimaBulanan)
+) {
+
+    const labelBulan = grafikPenerimaBulanan.map(
+        item => item.bulan
+    );
+
+    const dataJumlahPenerima = grafikPenerimaBulanan.map(
+        item => item.jumlah === null
+            ? null
+            : Number(item.jumlah)
+    );
+
+    new Chart(
+        grafikPenerimaElement,
+        {
+            type: 'line',
+
+            data: {
+                labels: labelBulan,
+
+                datasets: [
+                    {
+                        label: 'Jumlah Penerima Manfaat',
+
+                        data: dataJumlahPenerima,
+
+                        borderColor: '#650019',
+
+                        backgroundColor: 'rgba(101, 0, 25, 0.10)',
+
+                        borderWidth: 3,
+
+                        fill: true,
+
+                        tension: 0.35,
+
+                        pointRadius: 4,
+
+                        pointHoverRadius: 6,
+
+                        pointBackgroundColor: '#650019',
+
+                        spanGaps: false
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: true,
+
+                        position: 'bottom'
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+
+                                if (context.raw === null) {
+                                    return 'Tidak ada data';
+                                }
+
+                                return 'Jumlah: ' +
+                                    new Intl.NumberFormat(
+                                        'id-ID'
+                                    ).format(context.raw);
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            callback: function(value) {
+
+                                return new Intl.NumberFormat(
+                                    'id-ID'
+                                ).format(value);
+                            }
+                        }
+                    },
+
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
 </script>

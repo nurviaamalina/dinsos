@@ -1082,10 +1082,7 @@ public function importProcess()
 
 public function store()
 {
-    // =================================================
-    // 1. AMBIL DATA
-    // =================================================
-
+    
     $judul = trim(
         $this->request->getPost('judul')
     );
@@ -1099,10 +1096,6 @@ public function store()
     );
 
 
-    // =================================================
-    // 2. VALIDASI JUDUL
-    // =================================================
-
     if ($judul === '') {
 
         return redirect()
@@ -1115,10 +1108,6 @@ public function store()
     }
 
 
-    // =================================================
-    // 3. VALIDASI TANGGAL
-    // =================================================
-
     if ($tanggalInput === '') {
 
         return redirect()
@@ -1129,13 +1118,6 @@ public function store()
                 'Tanggal kegiatan wajib diisi.'
             );
     }
-
-
-    // =================================================
-    // 4. KONVERSI TANGGAL
-    // FORMAT INPUT : DD/MM/YYYY
-    // DATABASE      : YYYY-MM-DD
-    // =================================================
 
     $date = \DateTime::createFromFormat(
         'd/m/Y',
@@ -1166,30 +1148,15 @@ public function store()
             );
     }
 
-
-    // =================================================
-    // HASIL KONVERSI
-    // =================================================
-
     $tanggal = $date->format('Y-m-d');
 
     $tahun = $date->format('Y');
-
-
-    // =================================================
-    // 5. SLUG
-    // =================================================
 
     $slug = url_title(
         $judul,
         '-',
         true
     );
-
-
-    // =================================================
-    // 6. CEK DUPLIKAT
-    // =================================================
 
     $existing = $this->kegiatanModel
         ->where('slug', $slug)
@@ -1206,11 +1173,6 @@ public function store()
             );
     }
 
-
-    // =================================================
-    // 7. PASTIKAN FOLDER THUMBNAIL
-    // =================================================
-
     $thumbnailPath =
         FCPATH . 'uploads/kegiatan/thumbnail/';
 
@@ -1222,12 +1184,6 @@ public function store()
             true
         );
     }
-
-
-    // =================================================
-    // 8. THUMBNAIL
-    // =================================================
-
     $thumbnail =
         $this->request->getFile('thumbnail');
 
@@ -1248,11 +1204,6 @@ public function store()
             $namaThumbnail
         );
     }
-
-
-    // =================================================
-    // 9. SIMPAN KEGIATAN
-    // =================================================
 
     $inserted = $this->kegiatanModel->insert([
 
@@ -1289,17 +1240,10 @@ public function store()
     }
 
 
-    // =================================================
-    // 10. AMBIL ID KEGIATAN
-    // =================================================
-
     $kegiatanId =
         $this->kegiatanModel->getInsertID();
 
 
-    // =================================================
-    // 11. PASTIKAN FOLDER DOKUMENTASI
-    // =================================================
 
     $dokumentasiPath =
         FCPATH . 'uploads/kegiatan/dokumentasi/';
@@ -1313,10 +1257,6 @@ public function store()
         );
     }
 
-
-    // =================================================
-    // 12. DOKUMENTASI MULTIPLE
-    // =================================================
 
     $dokumentasi =
         $this->request->getFiles();
@@ -1363,10 +1303,6 @@ public function store()
         }
     }
 
-
-    // =================================================
-    // 13. SELESAI
-    // =================================================
 
     return redirect()
         ->to(

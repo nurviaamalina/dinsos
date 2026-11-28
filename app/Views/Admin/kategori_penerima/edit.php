@@ -1,223 +1,152 @@
+
 <?= $this->include('admin/layout/header') ?>
 
 <link
     rel="stylesheet"
-    href="<?= base_url('assets/css/admin/bidang.css') ?>"
+    href="<?= base_url('assets/css/admin/kategori-penerima.css') ?>"
 >
 
 <div class="d-flex">
 
     <?= $this->include('admin/layout/sidebar') ?>
 
-
-    <div class="content flex-grow-1 p-4 bg-light">
-
-
-        <!-- =====================================================
-             HEADER
-        ====================================================== -->
-
+    <div class="content flex-grow-1 p-4 bg-light kategori-penerima-admin">
+        <!-- HEADER -->
         <div class="bidang-page-header">
-
             <div>
-
-                <h2>
-                    Tambah Data Bidang
-                </h2>
-
+                <h2>Edit Data Kategori Penerima</h2>
                 <p>
-                    Tambahkan data master bidang baru.
+                    Perbarui informasi data master kategori penerima.
                 </p>
-
             </div>
-
         </div>
 
-
-
-        <!-- =====================================================
-             ERROR
-        ====================================================== -->
-
-        <?php if (session()->getFlashdata('errors')): ?>
+        <!-- ERROR -->
+        <?php if (session()->getFlashdata('error')): ?>
 
             <div class="bidang-alert-error">
-
-                <div class="error-title">
-
-                    <i class="bi bi-exclamation-circle"></i>
-
-                    Periksa kembali data yang dimasukkan.
-
-                </div>
-
-
-                <ul>
-
-                    <?php foreach (
-                        session()->getFlashdata('errors')
-                        as $error
-                    ): ?>
-
-                        <li>
-                            <?= esc($error) ?>
-                        </li>
-
-                    <?php endforeach; ?>
-
-                </ul>
-
+                <i class="bi bi-exclamation-circle"></i>
+                <?= esc(session()->getFlashdata('error')) ?>
             </div>
 
         <?php endif; ?>
 
-
-
-        <!-- =====================================================
-             FORM
-        ====================================================== -->
-
+        <!-- FORM -->
         <div class="bidang-form-card">
 
             <form
-                action="<?= base_url('admin/bidang/store') ?>"
+                action="<?= base_url(
+                    'admin/kategori-penerima/update/' .
+                    $kategori['id']
+                ) ?>"
                 method="post"
             >
 
                 <?= csrf_field() ?>
 
-
-                <!-- NAMA BIDANG -->
-
+                <!-- NAMA KATEGORI -->
                 <div class="bidang-form-group">
 
                     <label>
-
-                        Nama Bidang
-
-                        <span>
-                            *
-                        </span>
-
+                        Nama Kategori
+                        <span>*</span>
                     </label>
-
 
                     <input
                         type="text"
-                        name="nama_bidang"
-                        value="<?= old('nama_bidang') ?>"
-                        placeholder="Masukkan nama bidang"
+                        name="nama_kategori"
+                        value="<?= old(
+                            'nama_kategori',
+                            $kategori['nama_kategori']
+                        ) ?>"
+                        placeholder="Masukkan nama kategori"
+                        maxlength="150"
                         required
                     >
 
-
                     <small>
-                        Masukkan nama bidang sesuai struktur organisasi.
+                        Perbarui nama kategori sesuai kebutuhan.
                     </small>
 
                 </div>
 
-
-
                 <!-- STATUS -->
-
                 <div class="bidang-form-group">
 
                     <label>
-
                         Status
-
-                        <span>
-                            *
-                        </span>
-
+                        <span>*</span>
                     </label>
-
 
                     <div class="bidang-radio-group">
 
-
                         <label>
-
                             <input
                                 type="radio"
                                 name="status"
                                 value="aktif"
-                                <?= old('status') === 'aktif'
+                                <?= old(
+                                    'status',
+                                    $kategori['status']
+                                ) === 'aktif'
                                     ? 'checked'
                                     : '' ?>
                                 required
                             >
-
-                            <span>
-                                Aktif
-                            </span>
-
+                            <span>Aktif</span>
                         </label>
 
-
                         <label>
-
                             <input
                                 type="radio"
                                 name="status"
                                 value="tidak_aktif"
-                                <?= old('status') === 'tidak_aktif'
+                                <?= old(
+                                    'status',
+                                    $kategori['status']
+                                ) === 'tidak_aktif'
                                     ? 'checked'
                                     : '' ?>
                             >
-
-                            <span>
-                                Tidak Aktif
-                            </span>
-
+                            <span>Tidak Aktif</span>
                         </label>
-
 
                     </div>
 
+                    <small>
+                        Kategori tidak aktif tidak akan tersedia
+                        untuk input data penerima manfaat baru.
+                    </small>
+
                 </div>
 
-
-
                 <!-- ACTION -->
-
                 <div class="bidang-form-actions">
 
                     <a
-                        href="<?= base_url('admin/bidang') ?>"
+                        href="<?= base_url('admin/kategori-penerima') ?>"
                         class="btn-bidang-batal"
                     >
-
                         <i class="bi bi-arrow-left"></i>
-
                         Batal
-
                     </a>
-
 
                     <button
                         type="submit"
                         class="btn-bidang-simpan"
                     >
-
                         <i class="bi bi-save"></i>
-
-                        Simpan Data
-
+                        Simpan Perubahan
                     </button>
 
                 </div>
-
 
             </form>
 
         </div>
 
-
     </div>
 
 </div>
-
 
 <?= $this->include('admin/layout/footer') ?>

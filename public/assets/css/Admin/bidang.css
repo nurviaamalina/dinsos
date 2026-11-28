@@ -689,3 +689,169 @@
 .aksi-detail {
     background: var(--info-color);
 }
+
+
+/* =========================================================
+   LAYOUT INDEX DATA BIDANG
+========================================================= */
+
+.bidang-layout-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, .85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* =========================================================
+   FORM TAMBAH BIDANG
+========================================================= */
+
+.bidang-create-panel {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+}
+
+.bidang-create-header {
+    margin-bottom: 25px;
+}
+
+.bidang-create-header h4 {
+    color: var(--primary-color);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.bidang-create-header p {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    margin: 0;
+}
+
+.bidang-create-group {
+    margin-bottom: 20px;
+}
+
+.bidang-create-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.bidang-create-group label span {
+    color: #d84353;
+}
+
+.bidang-create-group .form-control,
+.bidang-create-group .form-select {
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
+}
+
+.bidang-create-group .form-control:focus,
+.bidang-create-group .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(101, 0, 25, .08);
+}
+
+.bidang-create-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+/* =========================================================
+   DROPDOWN STATUS BIDANG
+========================================================= */
+
+.bidang-status-form {
+    margin: 0;
+    width: fit-content;
+    min-width: 0;
+}
+
+.bidang-status-select {
+    width: auto;
+    min-width: 85px;
+    height: 30px;
+
+    padding: 4px 25px 4px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    appearance: none;
+    box-shadow: none;
+
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 10px 10px;
+}
+
+/* STATUS AKTIF */
+.bidang-status-select.status-aktif {
+    background-color: #e7f6ef;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23087443' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    color: #087443;
+    border-color: transparent;
+}
+
+/* STATUS TIDAK AKTIF */
+.bidang-status-select.status-nonaktif {
+    background-color: #fff0f0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23dc3545' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    color: #dc3545;
+    border-color: transparent;
+}
+
+.bidang-status-select:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   ALERT ERROR
+========================================================= */
+
+.bidang-alert-error {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    border: 1px solid #e4b8b8;
+    color: #963a3a;
+    font-size: var(--fs-sm);
+}
+
+.bidang-alert-error ul {
+    margin: 8px 0 0 25px;
+    padding: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 992px) {
+    .bidang-layout-index {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .bidang-create-panel {
+        padding: 18px;
+    }
+}
+
+

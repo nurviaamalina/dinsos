@@ -59,12 +59,9 @@
                         </div>
 
                         <div class="form-group create-number-field">
-                            <label for="jumlah">Jumlah <span class="required">*</span></label>
-                            <input type="number" class="form-control <?= session('errors.jumlah') ? 'is-invalid' : '' ?>"
-                                   id="jumlah" name="jumlah" value="<?= old('jumlah') ?>" placeholder="0" min="0" required>
-                            <?php if(session('errors.jumlah')): ?>
-                                <div class="invalid-feedback"><?= session('errors.jumlah') ?></div>
-                            <?php endif; ?>
+                            <label for="jumlah">Jumlah (Otomatis)</label>
+                            <input type="number" class="form-control" id="jumlah" value="0" placeholder="0" min="0" readonly>
+                            <small class="text-muted">Jumlah dihitung dari Selesai + Dalam Proses.</small>
                         </div>
 
                         <div class="form-group create-number-field">
@@ -142,5 +139,21 @@
         </div>
     </main>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const selesai = document.getElementById('selesai');
+    const proses = document.getElementById('proses');
+    const jumlah = document.getElementById('jumlah');
+
+    function hitungJumlah() {
+        jumlah.value = (Number(selesai.value) || 0) + (Number(proses.value) || 0);
+    }
+
+    selesai.addEventListener('input', hitungJumlah);
+    proses.addEventListener('input', hitungJumlah);
+    hitungJumlah();
+});
+</script>
 
 <?= $this->include('admin/layout/footer') ?>

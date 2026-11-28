@@ -747,6 +747,36 @@ body .statistik-grid > .statistik-card {
 
 
 /* =========================================================
+   GRAFIK TREN PENERIMA MANFAAT
+========================================================= */
+
+.grafik-tren-penerima {
+    display: block;
+    width: 100%;
+    clear: both;
+    margin-top: 28px;
+}
+
+.grafik-tren-penerima .kategori-title {
+    width: max-content;
+    max-width: 100%;
+    margin-top: 0;
+}
+
+.grafik-tren-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    margin-top: 18px;
+}
+
+.grafik-tren-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* =========================================================
    KECAMATAN
 ========================================================= */
 

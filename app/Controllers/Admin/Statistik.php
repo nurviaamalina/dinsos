@@ -158,7 +158,6 @@ class Statistik extends BaseController
         $totalLayanan   = 0;
         $layananSelesai = 0;
         $layananProses  = 0;
-        $layananBelum   = 0;
 
         $bidangData    = [];
         $layananData   = [];
@@ -195,7 +194,6 @@ class Statistik extends BaseController
                 'jumlah'  => 0,
                 'selesai' => 0,
                 'proses'  => 0,
-                'belum'   => 0,
             ];
         }
 
@@ -339,7 +337,7 @@ class Statistik extends BaseController
              * Belum Selesai = Proses
              */
 
-            $belum = $proses;
+         
 
 
             /*
@@ -351,7 +349,6 @@ class Statistik extends BaseController
             $totalLayanan   += $jumlah;
             $layananSelesai += $selesai;
             $layananProses  += $proses;
-            $layananBelum   += $belum;
 
 
             /*
@@ -417,7 +414,7 @@ class Statistik extends BaseController
                         'jumlah'  => 0,
                         'selesai' => 0,
                         'proses'  => 0,
-                        'belum'   => 0,
+            
                     ];
                 }
             }
@@ -436,8 +433,7 @@ class Statistik extends BaseController
             $bidangData[$bidang]['proses']
                 += $proses;
 
-            $bidangData[$bidang]['belum']
-                += $belum;
+            
 
 
             /*
@@ -462,7 +458,7 @@ class Statistik extends BaseController
                     'jumlah'  => 0,
                     'selesai' => 0,
                     'proses'  => 0,
-                    'belum'   => 0,
+                   
                 ];
             }
 
@@ -476,8 +472,7 @@ class Statistik extends BaseController
             $layananData[$layanan]['proses']
                 += $proses;
 
-            $layananData[$layanan]['belum']
-                += $belum;
+            
 
 
             /*
@@ -502,7 +497,7 @@ class Statistik extends BaseController
                     'jumlah'  => 0,
                     'selesai' => 0,
                     'proses'  => 0,
-                    'belum'   => 0,
+                    
                 ];
             }
 
@@ -516,8 +511,7 @@ class Statistik extends BaseController
             $kecamatanData[$kecamatan]['proses']
                 += $proses;
 
-            $kecamatanData[$kecamatan]['belum']
-                += $belum;
+           
         }
 
 
@@ -558,7 +552,6 @@ class Statistik extends BaseController
                 'jumlah'  => $item['jumlah'],
                 'selesai' => $item['selesai'],
                 'proses'  => $item['proses'],
-                'belum'   => $item['belum'],
                 'capaian' => $capaian,
             ];
         }
@@ -620,7 +613,6 @@ class Statistik extends BaseController
                 'jumlah'  => $item['jumlah'],
                 'selesai' => $item['selesai'],
                 'proses'  => $item['proses'],
-                'belum'   => $item['belum'],
                 'capaian' => $capaian,
             ];
         }
@@ -690,7 +682,6 @@ class Statistik extends BaseController
                 'jumlah'  => $item['jumlah'],
                 'selesai' => $item['selesai'],
                 'proses'  => $item['proses'],
-                'belum'   => $item['belum'],
                 'capaian' => $capaian,
             ];
         }
@@ -735,12 +726,42 @@ class Statistik extends BaseController
         $totalPenerima = 0;
 
         $kategoriPenerima = [
-            'Keluarga Penerima Manfaat' => 0,
-            'Penyandang Disabilitas'    => 0,
-            'Lansia'                    => 0,
-            'Anak'                      => 0,
-            'Lainnya'                   => 0,
-        ];
+    'Keluarga Penerima Manfaat' => 0,
+    'Penyandang Disabilitas'    => 0,
+    'Lansia'                    => 0,
+    'Anak'                      => 0,
+    'Lainnya'                   => 0,
+];
+
+/*
+ * =========================================================
+ * DATA GRAFIK TREN PENERIMA MANFAAT
+ * =========================================================
+ */
+
+$namaBulanPenerima = [
+    1  => 'Januari',
+    2  => 'Februari',
+    3  => 'Maret',
+    4  => 'April',
+    5  => 'Mei',
+    6  => 'Juni',
+    7  => 'Juli',
+    8  => 'Agustus',
+    9  => 'September',
+    10 => 'Oktober',
+    11 => 'November',
+    12 => 'Desember',
+];
+
+$grafikPenerimaBulanan = [];
+
+foreach ($namaBulanPenerima as $nomor => $nama) {
+    $grafikPenerimaBulanan[$nomor] = [
+        'bulan'  => $nama,
+        'jumlah' => null,
+    ];
+}
 
 
         foreach ($semuaPenerima as $item) {
@@ -760,6 +781,25 @@ class Statistik extends BaseController
                 continue;
             }
 
+            /*
+ * Ambil bulan data penerima manfaat.
+ */
+
+$bulanPenerima = isset($item['periode_bulan'])
+    ? (int) $item['periode_bulan']
+    : 0;
+
+/*
+ * Pastikan bulan berada pada rentang 1-12.
+ */
+
+if (
+    $bulanPenerima < 1 ||
+    $bulanPenerima > 12
+) {
+    continue;
+}
+
 
             $jumlah = max(
                 0,
@@ -768,6 +808,18 @@ class Statistik extends BaseController
 
 
             $totalPenerima += $jumlah;
+            /*
+ * Akumulasi jumlah penerima berdasarkan bulan.
+ */
+
+if (
+    $grafikPenerimaBulanan[$bulanPenerima]['jumlah']
+    === null
+) {
+    $grafikPenerimaBulanan[$bulanPenerima]['jumlah'] = 0;
+}
+
+$grafikPenerimaBulanan[$bulanPenerima]['jumlah'] += $jumlah;
 
 
             /*
@@ -993,7 +1045,6 @@ class Statistik extends BaseController
             'totalLayanan'   => $totalLayanan,
             'layananSelesai' => $layananSelesai,
             'layananProses'  => $layananProses,
-            'layananBelum'   => $layananBelum,
 
             'capaianLayanan' => $capaianLayanan,
 
@@ -1025,8 +1076,13 @@ class Statistik extends BaseController
              * PENERIMA MANFAAT
              */
 
-            'totalPenerima'    => $totalPenerima,
+            'totalPenerima' => $totalPenerima,
+
             'kategoriPenerima' => $kategoriPenerima,
+
+            'grafikPenerimaBulanan' => array_values(
+                $grafikPenerimaBulanan
+            ),
 
 
             /*

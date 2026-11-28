@@ -7,9 +7,13 @@ use App\Models\BidangModel;
 use App\Models\DatalayananModel;
 use App\Models\KecamatanModel;
 use App\Models\LayananModel;
+use App\Services\DataProcessing\PythonProcessingService;
+use App\Services\ImportPersistenceService;
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class Datalayanan extends BaseController
 {
@@ -69,35 +73,49 @@ class Datalayanan extends BaseController
     public function store()
     {
         $rules = [
-            'periode' => 'required|max_length[50]',
-            'layanan' => 'required|max_length[200]',
-            'bidang' => 'required|max_length[100]',
+            'periode'   => 'required|max_length[50]',
+            'layanan'   => 'required|max_length[200]',
+            'bidang'    => 'required|max_length[100]',
             'kecamatan' => 'required|max_length[100]',
-            'jumlah' => 'required|numeric|greater_than_equal_to[0]',
-            'selesai' => 'permit_empty|numeric|greater_than_equal_to[0]',
-            'proses' => 'permit_empty|numeric|greater_than_equal_to[0]'
+            'selesai'   => 'required|integer|greater_than_equal_to[0]',
+            'proses'    => 'required|integer|greater_than_equal_to[0]',
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()
-                           ->withInput()
-                           ->with('errors', $this->validator->getErrors());
+                ->withInput()
+                ->with('errors', $this->validator->getErrors());
         }
 
+        $selesai = (int) $this->request->getPost('selesai');
+        $proses  = (int) $this->request->getPost('proses');
+
         $data = [
-            'periode' => $this->request->getPost('periode'),
-            'layanan' => $this->request->getPost('layanan'),
-            'bidang' => $this->request->getPost('bidang'),
-            'kecamatan' => $this->request->getPost('kecamatan'),
-            'jumlah' => (int) $this->request->getPost('jumlah'),
-            'selesai' => (int) $this->request->getPost('selesai'),
-            'proses' => (int) $this->request->getPost('proses')
+            'periode'   => trim($this->request->getPost('periode')),
+            'layanan'   => trim($this->request->getPost('layanan')),
+            'bidang'    => trim($this->request->getPost('bidang')),
+            'kecamatan' => trim($this->request->getPost('kecamatan')),
+            'selesai'   => $selesai,
+            'proses'    => $proses,
+            'jumlah'    => $selesai + $proses,
         ];
 
-        $this->datalayananModel->insert($data);
-        session()->setFlashdata('success', 'Data pelayanan berhasil ditambahkan!');
-        
-        return redirect()->to('/admin/datalayanan');
+        $existing = $this->datalayananModel
+            ->where('periode', $data['periode'])
+            ->where('layanan', $data['layanan'])
+            ->where('bidang', $data['bidang'])
+            ->where('kecamatan', $data['kecamatan'])
+            ->first();
+
+        if ($existing) {
+            $this->datalayananModel->update($existing->id, $data);
+            $message = 'Data pelayanan dengan kombinasi yang sama berhasil diperbarui.';
+        } else {
+            $this->datalayananModel->insert($data);
+            $message = 'Data pelayanan berhasil ditambahkan.';
+        }
+
+        return redirect()->to('/admin/datalayanan')->with('success', $message);
     }
 
     public function edit($id)
@@ -165,36 +183,57 @@ class Datalayanan extends BaseController
 
     public function update($id)
     {
+        $existing = $this->datalayananModel->find($id);
+        if (!$existing) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException('Data tidak ditemukan');
+        }
+
         $rules = [
-            'periode' => 'required|max_length[50]',
-            'layanan' => 'required|max_length[200]',
-            'bidang' => 'required|max_length[100]',
+            'periode'   => 'required|max_length[50]',
+            'layanan'   => 'required|max_length[200]',
+            'bidang'    => 'required|max_length[100]',
             'kecamatan' => 'required|max_length[100]',
-            'jumlah' => 'required|numeric|greater_than_equal_to[0]',
-            'selesai' => 'permit_empty|numeric|greater_than_equal_to[0]',
-            'proses' => 'permit_empty|numeric|greater_than_equal_to[0]'
+            'selesai'   => 'required|integer|greater_than_equal_to[0]',
+            'proses'    => 'required|integer|greater_than_equal_to[0]',
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()
-                           ->withInput()
-                           ->with('errors', $this->validator->getErrors());
+                ->withInput()
+                ->with('errors', $this->validator->getErrors());
         }
 
+        $selesai = (int) $this->request->getPost('selesai');
+        $proses  = (int) $this->request->getPost('proses');
+
         $data = [
-            'periode' => $this->request->getPost('periode'),
-            'layanan' => $this->request->getPost('layanan'),
-            'bidang' => $this->request->getPost('bidang'),
-            'kecamatan' => $this->request->getPost('kecamatan'),
-            'jumlah' => (int) $this->request->getPost('jumlah'),
-            'selesai' => (int) $this->request->getPost('selesai'),
-            'proses' => (int) $this->request->getPost('proses')
+            'periode'   => trim($this->request->getPost('periode')),
+            'layanan'   => trim($this->request->getPost('layanan')),
+            'bidang'    => trim($this->request->getPost('bidang')),
+            'kecamatan' => trim($this->request->getPost('kecamatan')),
+            'selesai'   => $selesai,
+            'proses'    => $proses,
+            'jumlah'    => $selesai + $proses,
         ];
 
+        $duplicate = $this->datalayananModel
+            ->where('periode', $data['periode'])
+            ->where('layanan', $data['layanan'])
+            ->where('bidang', $data['bidang'])
+            ->where('kecamatan', $data['kecamatan'])
+            ->where('id !=', $id)
+            ->first();
+
+        if ($duplicate) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Kombinasi periode, layanan, bidang, dan kecamatan sudah dimiliki data lain.');
+        }
+
         $this->datalayananModel->update($id, $data);
-        session()->setFlashdata('success', 'Data pelayanan berhasil diperbarui!');
-        
-        return redirect()->to('/admin/datalayanan');
+
+        return redirect()->to('/admin/datalayanan')
+            ->with('success', 'Data pelayanan berhasil diperbarui. Jumlah dihitung otomatis.');
     }
 
     public function delete($id)
@@ -242,499 +281,226 @@ class Datalayanan extends BaseController
         return view('admin/datalayanan/import', $data);
     }
 
-public function importProcess()
-{
-    // ==========================================
-    // AMBIL FILE
-    // ==========================================
+    public function importProcess()
+    {
+        $file = $this->request->getFile('file_import');
 
-    $file = $this->request->getFile('file_import');
+        if (!$file || !$file->isValid()) {
+            return redirect()->back()->with('error', 'Silakan pilih file terlebih dahulu.');
+        }
 
+        if ($file->getSize() > 10 * 1024 * 1024) {
+            return redirect()->back()->with('error', 'Ukuran file maksimal 10 MB.');
+        }
 
-    // ==========================================
-    // CEK FILE
-    // ==========================================
-
-    if (!$file || !$file->isValid()) {
-
-        return redirect()
-            ->back()
-            ->with('error', 'Silakan pilih file terlebih dahulu.');
-    }
-
-
-    // ==========================================
-    // CEK UKURAN
-    // Maksimal 10 MB
-    // ==========================================
-
-    if ($file->getSize() > 10 * 1024 * 1024) {
-
-        return redirect()
-            ->back()
-            ->with(
+        // Runner/notebook saat ini membutuhkan workbook Excel dengan tiga sheet Raw_*.
+        $extension = strtolower($file->getClientExtension());
+        if (!in_array($extension, ['xlsx', 'xlsm'], true)) {
+            return redirect()->back()->with(
                 'error',
-                'Ukuran file maksimal 10 MB.'
+                'Integrasi Python saat ini menerima file .xlsx atau .xlsm. File harus memiliki sheet Raw_Penerima, Raw_Pelayanan, dan Raw_SKM.'
             );
-    }
+        }
+
+        $db = \Config\Database::connect();
+        $batchId = null;
+        $batchBaru = false;
+
+        try {
+            $temporaryPath = $file->getTempName();
+            $fileHash = hash_file('sha256', $temporaryPath);
+            if ($fileHash === false) {
+                throw new \RuntimeException('File unggahan tidak dapat dihitung hash-nya.');
+            }
+
+            // Satu workbook dapat diproses per modul secara bertahap.
+            // Batch yang sama dipakai kembali untuk file identik agar tidak
+            // bertabrakan dengan indeks unik file_hash.
+            $batch = $db->table('skm_import_batches')
+                ->where('file_hash', $fileHash)
+                ->get()
+                ->getRowArray();
+
+            if ($batch) {
+                $batchId = (int) $batch['id'];
+            } else {
+                $db->table('skm_import_batches')->insert([
+                    'nama_file' => $file->getClientName(),
+                    'file_hash' => $fileHash,
+                    'format_file' => $extension,
+                    'status' => 'processing',
+                    'jumlah_baris' => 0,
+                    'jumlah_diterima' => 0,
+                    'jumlah_review' => 0,
+                    'jumlah_duplikat' => 0,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
+                $batchId = (int) $db->insertID();
+                $batchBaru = true;
+            }
 
 
-    // ==========================================
-    // CEK EXTENSION
-    // ==========================================
+            $pythonService = new PythonProcessingService();
 
-    $extension = strtolower(
-        $file->getClientExtension()
-    );
+            // Siapkan direktori sementara untuk file yang akan diproses Python.
+            $pythonInputDir = WRITEPATH
+                . 'python'
+                . DIRECTORY_SEPARATOR
+                . 'uploads';
 
-    $allowedExtensions = [
-        'csv',
-        'xls',
-        'xlsx',
-        'xlsm'
-    ];
-
-
-    if (!in_array(
-        $extension,
-        $allowedExtensions,
-        true
-    )) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'Format file tidak didukung. Gunakan CSV, XLS, XLSX, atau XLSM.'
-            );
-    }
-
-
-    // ==========================================
-    // BACA FILE EXCEL / CSV
-    // ==========================================
-
-    try {
-
-        $spreadsheet = IOFactory::load(
-            $file->getTempName()
-        );
-
-        $sheet = $spreadsheet->getActiveSheet();
-
-        $rows = $sheet->toArray(
-            null,
-            true,
-            true,
-            false
-        );
-
-    } catch (\Throwable $e) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'File tidak dapat dibaca. Pastikan file Excel/CSV tidak rusak.'
-            );
-    }
-
-
-    // ==========================================
-    // CEK DATA
-    // ==========================================
-
-    if (count($rows) <= 1) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'File tidak memiliki data.'
-            );
-    }
-
-
-    // ==========================================
-    // HEADER
-    // ==========================================
-
-    $header = array_map(
-        function ($value) {
-
-            return strtolower(
-                trim(
-                    preg_replace(
-                        '/\s+/',
-                        ' ',
-                        (string) $value
-                    )
-                )
-            );
-
-        },
-        $rows[0]
-    );
-
-
-    // ==========================================
-    // HEADER WAJIB
-    // ==========================================
-
-    $requiredHeaders = [
-        'periode',
-        'nama layanan',
-        'bidang',
-        'kecamatan',
-        'jumlah',
-        'selesai',
-        'proses'
-    ];
-
-
-    foreach ($requiredHeaders as $required) {
-
-        if (!in_array(
-            $required,
-            $header,
-            true
-        )) {
-
-            return redirect()
-                ->back()
-                ->with(
-                    'error',
-                    'Kolom "' . $required . '" tidak ditemukan dalam file.'
+            if (
+                !is_dir($pythonInputDir)
+                && !mkdir($pythonInputDir, 0775, true)
+                && !is_dir($pythonInputDir)
+            ) {
+                throw new \RuntimeException(
+                    'Direktori sementara Python tidak dapat dibuat.'
                 );
-        }
-    }
-
-
-    // ==========================================
-    // POSISI KOLOM
-    // ==========================================
-
-    $colPeriode = array_search(
-        'periode',
-        $header,
-        true
-    );
-
-    $colLayanan = array_search(
-        'nama layanan',
-        $header,
-        true
-    );
-
-    $colBidang = array_search(
-        'bidang',
-        $header,
-        true
-    );
-
-    $colKecamatan = array_search(
-        'kecamatan',
-        $header,
-        true
-    );
-
-    $colJumlah = array_search(
-        'jumlah',
-        $header,
-        true
-    );
-
-    $colSelesai = array_search(
-        'selesai',
-        $header,
-        true
-    );
-
-    $colProses = array_search(
-        'proses',
-        $header,
-        true
-    );
-
-
-    // ==========================================
-    // SIAPKAN DATA
-    // ==========================================
-
-    $dataImport = [];
-
-    $errors = [];
-
-
-    foreach (
-        array_slice($rows, 1)
-        as $index => $row
-    ) {
-
-        $baris = $index + 2;
-
-
-        // --------------------------------------
-        // AMBIL DATA
-        // --------------------------------------
-
-        $periode = trim(
-            (string) (
-                $row[$colPeriode] ?? ''
-            )
-        );
-
-        $layanan = trim(
-            (string) (
-                $row[$colLayanan] ?? ''
-            )
-        );
-
-        $bidang = trim(
-            (string) (
-                $row[$colBidang] ?? ''
-            )
-        );
-
-        $kecamatan = trim(
-            (string) (
-                $row[$colKecamatan] ?? ''
-            )
-        );
-
-        $jumlah = trim(
-            (string) (
-                $row[$colJumlah] ?? ''
-            )
-        );
-
-        $selesai = trim(
-            (string) (
-                $row[$colSelesai] ?? ''
-            )
-        );
-
-        $proses = trim(
-            (string) (
-                $row[$colProses] ?? ''
-            )
-        );
-
-
-        // --------------------------------------
-        // BARIS KOSONG
-        // --------------------------------------
-
-        if (
-            $periode === '' &&
-            $layanan === '' &&
-            $bidang === '' &&
-            $kecamatan === '' &&
-            $jumlah === '' &&
-            $selesai === '' &&
-            $proses === ''
-        ) {
-            continue;
-        }
-
-
-        // --------------------------------------
-        // VALIDASI
-        // --------------------------------------
-
-        if ($periode === '') {
-            $errors[] = "Baris {$baris}: Periode belum diisi.";
-            continue;
-        }
-
-        if ($layanan === '') {
-            $errors[] = "Baris {$baris}: Nama Layanan belum diisi.";
-            continue;
-        }
-
-        if ($bidang === '') {
-            $errors[] = "Baris {$baris}: Bidang belum diisi.";
-            continue;
-        }
-
-        if ($kecamatan === '') {
-            $errors[] = "Baris {$baris}: Kecamatan belum diisi.";
-            continue;
-        }
-
-
-        // --------------------------------------
-        // VALIDASI JUMLAH
-        // --------------------------------------
-
-        if (
-            $jumlah === '' ||
-            !is_numeric($jumlah)
-        ) {
-
-            $errors[] =
-                "Baris {$baris}: Jumlah harus berupa angka.";
-
-            continue;
-        }
-
-
-        // --------------------------------------
-        // SELESAI
-        // --------------------------------------
-
-        if (
-            $selesai === '' ||
-            !is_numeric($selesai)
-        ) {
-            $selesai = 0;
-        }
-
-
-        // --------------------------------------
-        // PROSES
-        // --------------------------------------
-
-        if (
-            $proses === '' ||
-            !is_numeric($proses)
-        ) {
-            $proses = 0;
-        }
-
-
-        // --------------------------------------
-        // NORMALISASI ANGKA
-        // --------------------------------------
-
-        $jumlah = (int) str_replace(
-            [',', '.'],
-            '',
-            $jumlah
-        );
-
-        $selesai = (int) str_replace(
-            [',', '.'],
-            '',
-            $selesai
-        );
-
-        $proses = (int) str_replace(
-            [',', '.'],
-            '',
-            $proses
-        );
-
-
-        // --------------------------------------
-        // DATA UNTUK DATABASE
-        // --------------------------------------
-
-        $dataImport[] = [
-
-            'periode'   => $periode,
-            'layanan'   => $layanan,
-            'bidang'    => $bidang,
-            'kecamatan' => $kecamatan,
-            'jumlah'    => $jumlah,
-            'selesai'   => $selesai,
-            'proses'    => $proses,
-
-        ];
-    }
-
-
-    // ==========================================
-    // CEK DATA VALID
-    // ==========================================
-
-    if (empty($dataImport)) {
-
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'Tidak ada data valid yang ditemukan.'
-            );
-    }
-
-
-    // ==========================================
-    // SIMPAN KE DATABASE
-    // ==========================================
-
-    $db = \Config\Database::connect();
-
-
-    try {
-
-        $db->transStart();
-
-        $this->datalayananModel->insertBatch(
-            $dataImport
-        );
-
-        $db->transComplete();
-
-
-        if ($db->transStatus() === false) {
-
-            return redirect()
-                ->back()
-                ->with(
-                    'error',
-                    'Data gagal disimpan ke database.'
+            }
+
+            // Buat nama file sementara dengan ekstensi Excel asli.
+            $pythonInputPath = $pythonInputDir
+                . DIRECTORY_SEPARATOR
+                . bin2hex(random_bytes(8))
+                . '.' . $extension;
+
+            // Salin file upload ke lokasi sementara dengan ekstensi yang benar.
+            if (!copy($temporaryPath, $pythonInputPath)) {
+                throw new \RuntimeException(
+                    'File Excel gagal disiapkan untuk proses Python.'
                 );
-        }
+            }
 
-    } catch (\Throwable $e) {
+           try {
+    $hasilPython = $pythonService->processWorkbook(
+        $pythonInputPath,
+        'pelayanan'
+    );
 
-        return redirect()
-            ->back()
-            ->with(
-                'error',
-                'Import gagal: ' . $e->getMessage()
-            );
+    log_message(
+        'error',
+        'HASIL DATASET PYTHON: ' . json_encode(
+            array_keys($hasilPython['datasets'] ?? []),
+            JSON_UNESCAPED_UNICODE
+        )
+    );
+
+} finally {
+    // Hapus salinan sementara setelah Python selesai.
+    if (is_file($pythonInputPath)) {
+        @unlink($pythonInputPath);
     }
-
-
-    // ==========================================
-    // PESAN HASIL
-    // ==========================================
-
-    $jumlahData = count($dataImport);
-
-    $pesan = "Berhasil import {$jumlahData} data pelayanan!";
-
-
-    if (!empty($errors)) {
-
-        $pesan .= ' Ada ' .
-            count($errors) .
-            ' baris yang dilewati karena tidak valid.';
-    }
-
-
-    return redirect()
-        ->to('/admin/datalayanan')
-        ->with('success', $pesan);
 }
+
+
+            $datasets = $hasilPython['datasets'] ?? [];
+            $rowsPelayanan = $datasets['Pelayanan'] ?? $datasets['pelayanan'] ?? null;
+            if (!is_array($rowsPelayanan) || $rowsPelayanan === []) {
+                throw new \RuntimeException('Hasil Python tidak berisi dataset Pelayanan atau tidak memiliki baris data.');
+            }
+
+            $persistenceService = new ImportPersistenceService();
+            $ringkasan = $persistenceService->persist($batchId, $hasilPython);
+
+            $diterima = (int) ($ringkasan['jumlah_diterima'] ?? 0);
+            $review = (int) ($ringkasan['jumlah_review'] ?? 0);
+            $duplikat = (int) ($ringkasan['jumlah_duplikat'] ?? 0);
+
+            return redirect()->to('/admin/datalayanan')->with(
+                'success',
+                "Pengolahan dan import Pelayanan selesai. Baris diproses: "
+                . (int) ($ringkasan['jumlah_baris'] ?? count($rowsPelayanan))
+                . ", diterima: {$diterima}, ditolak {$review}, duplikat: {$duplikat}."
+            );
+        } catch (\Throwable $e) {
+            if ($batchBaru && $batchId !== null) {
+                $db->table('skm_import_batches')
+                    ->where('id', $batchId)
+                    ->update([
+                        'status' => 'failed',
+                        'ringkasan_error' => mb_substr($e->getMessage(), 0, 60000),
+                        'updated_at' => date('Y-m-d H:i:s'),
+                    ]);
+            }
+
+            log_message('error', 'Import Python Data Pelayanan gagal: ' . $e->getMessage());
+            return redirect()->back()->with(
+                'error',
+                'Import Data Pelayanan gagal: ' . $e->getMessage()
+            );
+        }
+    }
 
     public function downloadTemplate()
     {
-        $filename = 'template_import_pelayanan.csv';
-        
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename=' . $filename);
-        
-        $output = fopen('php://output', 'w');
-        fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
-        
-        fputcsv($output, ['No', 'Periode', 'Layanan', 'Bidang', 'Kecamatan', 'Jumlah', 'Selesai', 'Proses']);
-        fputcsv($output, ['1', 'Juli 2026', 'Surat Pernyataan Miskin', 'Perlindungan Sosial', 'Banyuwangi', '123', '100', '23']);
-        fputcsv($output, ['2', 'Juli 2026', 'Rekomendasi STP', 'Pemberdayaan Sosial', 'Srono', '123', '100', '23']);
-        
-        fclose($output);
+        $spreadsheet = new Spreadsheet();
+
+        $sheets = [
+            'Raw_Penerima' => [
+                'Periode',
+                'Kategori Penerima Manfaat',
+                'Jumlah Penerima',
+            ],
+            'Raw_Pelayanan' => [
+                'Periode',
+                'Nama Layanan',
+                'Kecamatan',
+                'Bidang',
+                'Jumlah Permohonan',
+                'Jumlah Selesai',
+                'Jumlah Dalam Proses',
+            ],
+            'Raw_SKM' => [
+                'ID Responden',
+                'Tanggal Survei',
+                'Bulan',
+                'Tahun',
+                'Nama Layanan',
+                'Bidang',
+                'Jenis Kelamin',
+                'Pendidikan',
+                'U1 Persyaratan',
+                'U2 Prosedur',
+                'U3 Waktu Pelayanan',
+                'U4 Biaya/Tarif',
+                'U5 Produk Pelayanan',
+                'U6 Kompetensi Pelaksana',
+                'U7 Perilaku Pelaksana',
+                'U8 Penanganan Pengaduan',
+                'U9 Sarana Prasarana',
+            ],
+        ];
+
+        $sheetIndex = 0;
+        foreach ($sheets as $sheetName => $headers) {
+            $sheet = $sheetIndex === 0
+                ? $spreadsheet->getActiveSheet()
+                : $spreadsheet->createSheet();
+            $sheet->setTitle($sheetName);
+
+            foreach ($headers as $columnIndex => $header) {
+                $columnLetter = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($columnIndex + 1);
+
+                $sheet->setCellValue($columnLetter . '1', $header);
+            }
+
+            $sheet->getStyle('1:1')->getFont()->setBold(true);
+            $sheet->freezePane('A2');
+            $sheetIndex++;
+        }
+
+        $spreadsheet->setActiveSheetIndex(1);
+        $filename = 'template_workbook_data_dinsos.xlsx';
+
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Cache-Control: max-age=0');
+
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('php://output');
+        $spreadsheet->disconnectWorksheets();
         exit;
     }
+
 }

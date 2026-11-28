@@ -1,0 +1,2914 @@
+[
+    {
+        "data": {
+            "Periode": "April 2025",
+            "Nama Layanan": "Verifikasi Data Terpadu Kesejahteraan Sosial (DTKS)",
+            "Kecamatan": "Giri",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 72,
+            "Jumlah Selesai": 47,
+            "Jumlah Dalam Proses": 25,
+            "Jumlah Permohonan_Asli": "72",
+            "Jumlah Selesai_Asli": "47",
+            "Jumlah Dalam Proses_Asli": "25"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2025,
+            "nomor_bulan": 4,
+            "periode_id": "202504"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 72,
+            "persentase_penyelesaian": 65.27777777777779
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 72,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 72,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 72,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 47,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 25,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2026",
+            "Nama Layanan": "Pengajuan Bantuan Sosial bagi Lansia Terlantar",
+            "Kecamatan": "Singojuruh",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 60,
+            "Jumlah Selesai": 34,
+            "Jumlah Dalam Proses": 26,
+            "Jumlah Permohonan_Asli": "60",
+            "Jumlah Selesai_Asli": "34",
+            "Jumlah Dalam Proses_Asli": "26"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2026,
+            "nomor_bulan": 6,
+            "periode_id": "202606"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 60,
+            "persentase_penyelesaian": 56.666666666666664
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 60,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 60,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 60,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 34,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 26,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2025",
+            "Nama Layanan": "Fasilitasi Bantuan bagi Penyandang Disabilitas",
+            "Kecamatan": "Singojuruh",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 43,
+            "Jumlah Selesai": 32,
+            "Jumlah Dalam Proses": 11,
+            "Jumlah Permohonan_Asli": "43",
+            "Jumlah Selesai_Asli": "32",
+            "Jumlah Dalam Proses_Asli": "11"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2025,
+            "nomor_bulan": 8,
+            "periode_id": "202508"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 43,
+            "persentase_penyelesaian": 74.4186046511628
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 43,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 43,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 43,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 32,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 11,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Oktober 2026",
+            "Nama Layanan": "Konsultasi dan Asesmen Keluarga Rentan",
+            "Kecamatan": "Pesanggaran",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 51,
+            "Jumlah Selesai": 36,
+            "Jumlah Dalam Proses": 15,
+            "Jumlah Permohonan_Asli": "51",
+            "Jumlah Selesai_Asli": "36",
+            "Jumlah Dalam Proses_Asli": "15"
+        },
+        "periode": {
+            "bulan": "Oktober",
+            "tahun": 2026,
+            "nomor_bulan": 10,
+            "periode_id": "202610"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 51,
+            "persentase_penyelesaian": 70.58823529411765
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 51,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 51,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 51,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 36,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 15,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2025",
+            "Nama Layanan": "Penanganan Korban Tindak Kekerasan",
+            "Kecamatan": "Glagah",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 93,
+            "Jumlah Selesai": 63,
+            "Jumlah Dalam Proses": 30,
+            "Jumlah Permohonan_Asli": "93",
+            "Jumlah Selesai_Asli": "63",
+            "Jumlah Dalam Proses_Asli": "30"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2025,
+            "nomor_bulan": 12,
+            "periode_id": "202512"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 93,
+            "persentase_penyelesaian": 67.74193548387096
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 93,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 93,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 93,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 63,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 30,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Februari 2026",
+            "Nama Layanan": "Konseling Perlindungan Perempuan dan Anak",
+            "Kecamatan": "Kalibaru",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 81,
+            "Jumlah Selesai": 53,
+            "Jumlah Dalam Proses": 28,
+            "Jumlah Permohonan_Asli": "81",
+            "Jumlah Selesai_Asli": "53",
+            "Jumlah Dalam Proses_Asli": "28"
+        },
+        "periode": {
+            "bulan": "Februari",
+            "tahun": 2026,
+            "nomor_bulan": 2,
+            "periode_id": "202602"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 81,
+            "persentase_penyelesaian": 65.4320987654321
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 81,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 81,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 81,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 53,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 28,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2025",
+            "Nama Layanan": "Pendampingan Anak yang Berhadapan dengan Hukum",
+            "Kecamatan": "Tegalsari",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 135,
+            "Jumlah Selesai": 73,
+            "Jumlah Dalam Proses": 62,
+            "Jumlah Permohonan_Asli": "135",
+            "Jumlah Selesai_Asli": "73",
+            "Jumlah Dalam Proses_Asli": "62"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2025,
+            "nomor_bulan": 4,
+            "periode_id": "202504"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 135,
+            "persentase_penyelesaian": 54.074074074074076
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 135,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 135,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 135,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 73,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 62,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2026",
+            "Nama Layanan": "Fasilitasi Pengaduan Kasus Perempuan dan Anak",
+            "Kecamatan": "Glagah",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 38,
+            "Jumlah Selesai": 31,
+            "Jumlah Dalam Proses": 7,
+            "Jumlah Permohonan_Asli": "38",
+            "Jumlah Selesai_Asli": "31",
+            "Jumlah Dalam Proses_Asli": "7"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2026,
+            "nomor_bulan": 6,
+            "periode_id": "202606"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 38,
+            "persentase_penyelesaian": 81.57894736842105
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 38,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 38,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 38,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 31,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 7,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2025",
+            "Nama Layanan": "Pelatihan Keterampilan bagi Keluarga Penerima Manfaat",
+            "Kecamatan": "Kalipuro",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 62,
+            "Jumlah Selesai": 62,
+            "Jumlah Dalam Proses": 0,
+            "Jumlah Permohonan_Asli": "62",
+            "Jumlah Selesai_Asli": "62",
+            "Jumlah Dalam Proses_Asli": "0"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2025,
+            "nomor_bulan": 8,
+            "periode_id": "202508"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 62,
+            "persentase_penyelesaian": 100
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 62,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 62,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 62,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 62,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 0,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Oktober 2026",
+            "Nama Layanan": "Pendampingan Rehabilitasi Sosial Penyandang Disabilitas",
+            "Kecamatan": "Gambiran",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 58,
+            "Jumlah Selesai": 46,
+            "Jumlah Dalam Proses": 12,
+            "Jumlah Permohonan_Asli": "58",
+            "Jumlah Selesai_Asli": "46",
+            "Jumlah Dalam Proses_Asli": "12"
+        },
+        "periode": {
+            "bulan": "Oktober",
+            "tahun": 2026,
+            "nomor_bulan": 10,
+            "periode_id": "202610"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 58,
+            "persentase_penyelesaian": 79.3103448275862
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 58,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 58,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 58,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 46,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 12,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2025",
+            "Nama Layanan": "Asesmen dan Rujukan Pemerlu Pelayanan Kesejahteraan Sosial",
+            "Kecamatan": "Kalibaru",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 61,
+            "Jumlah Selesai": 44,
+            "Jumlah Dalam Proses": 17,
+            "Jumlah Permohonan_Asli": "61",
+            "Jumlah Selesai_Asli": "44",
+            "Jumlah Dalam Proses_Asli": "17"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2025,
+            "nomor_bulan": 12,
+            "periode_id": "202512"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 61,
+            "persentase_penyelesaian": 72.1311475409836
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 61,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 61,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 61,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 44,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 17,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Februari 2026",
+            "Nama Layanan": "Fasilitasi Pemenuhan Kebutuhan Dasar Korban Bencana",
+            "Kecamatan": "Sempu",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 105,
+            "Jumlah Selesai": 102,
+            "Jumlah Dalam Proses": 3,
+            "Jumlah Permohonan_Asli": "105",
+            "Jumlah Selesai_Asli": "102",
+            "Jumlah Dalam Proses_Asli": "3"
+        },
+        "periode": {
+            "bulan": "Februari",
+            "tahun": 2026,
+            "nomor_bulan": 2,
+            "periode_id": "202602"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 105,
+            "persentase_penyelesaian": 97.14285714285714
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 105,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 105,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 105,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 102,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 3,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2025",
+            "Nama Layanan": "Konsultasi Program Pembangunan Keluarga",
+            "Kecamatan": "Singojuruh",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 82,
+            "Jumlah Selesai": 57,
+            "Jumlah Dalam Proses": 25,
+            "Jumlah Permohonan_Asli": "82",
+            "Jumlah Selesai_Asli": "57",
+            "Jumlah Dalam Proses_Asli": "25"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2025,
+            "nomor_bulan": 4,
+            "periode_id": "202504"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 82,
+            "persentase_penyelesaian": 69.51219512195121
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 82,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 82,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 82,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 57,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 25,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2026",
+            "Nama Layanan": "Edukasi Ketahanan Keluarga",
+            "Kecamatan": "Sempu",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 124,
+            "Jumlah Selesai": 116,
+            "Jumlah Dalam Proses": 8,
+            "Jumlah Permohonan_Asli": "124",
+            "Jumlah Selesai_Asli": "116",
+            "Jumlah Dalam Proses_Asli": "8"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2026,
+            "nomor_bulan": 6,
+            "periode_id": "202606"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 124,
+            "persentase_penyelesaian": 93.54838709677419
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 124,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 124,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 124,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 116,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 8,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2025",
+            "Nama Layanan": "Pendampingan Keluarga Berisiko Stunting",
+            "Kecamatan": "Licin",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 83,
+            "Jumlah Selesai": 70,
+            "Jumlah Dalam Proses": 13,
+            "Jumlah Permohonan_Asli": "83",
+            "Jumlah Selesai_Asli": "70",
+            "Jumlah Dalam Proses_Asli": "13"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2025,
+            "nomor_bulan": 8,
+            "periode_id": "202508"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 83,
+            "persentase_penyelesaian": 84.33734939759037
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 83,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 83,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 83,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 70,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 13,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Oktober 2026",
+            "Nama Layanan": "Layanan Informasi dan Konsultasi Keluarga Berencana",
+            "Kecamatan": "Siliragung",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 106,
+            "Jumlah Selesai": 58,
+            "Jumlah Dalam Proses": 48,
+            "Jumlah Permohonan_Asli": "106",
+            "Jumlah Selesai_Asli": "58",
+            "Jumlah Dalam Proses_Asli": "48"
+        },
+        "periode": {
+            "bulan": "Oktober",
+            "tahun": 2026,
+            "nomor_bulan": 10,
+            "periode_id": "202610"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 106,
+            "persentase_penyelesaian": 54.71698113207547
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 106,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 106,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 106,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 58,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 48,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2026",
+            "Nama Layanan": "Pengajuan Bantuan Sosial bagi Lansia Terlantar",
+            "Kecamatan": "Giri",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 145,
+            "Jumlah Selesai": 92,
+            "Jumlah Dalam Proses": 53,
+            "Jumlah Permohonan_Asli": "145",
+            "Jumlah Selesai_Asli": "92",
+            "Jumlah Dalam Proses_Asli": "53"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2026,
+            "nomor_bulan": 6,
+            "periode_id": "202606"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 145,
+            "persentase_penyelesaian": 63.44827586206897
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 145,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 145,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 145,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 92,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 53,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2025",
+            "Nama Layanan": "Pengajuan Bantuan Sosial bagi Lansia Terlantar",
+            "Kecamatan": "Wongsorejo",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 160,
+            "Jumlah Selesai": 112,
+            "Jumlah Dalam Proses": 48,
+            "Jumlah Permohonan_Asli": "160",
+            "Jumlah Selesai_Asli": "112",
+            "Jumlah Dalam Proses_Asli": "48"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2025,
+            "nomor_bulan": 6,
+            "periode_id": "202506"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 160,
+            "persentase_penyelesaian": 70
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 160,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 160,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 160,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 112,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 48,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "September 2025",
+            "Nama Layanan": "Konsultasi Program Pembangunan Keluarga",
+            "Kecamatan": "Srono",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 25,
+            "Jumlah Selesai": 14,
+            "Jumlah Dalam Proses": 11,
+            "Jumlah Permohonan_Asli": "25",
+            "Jumlah Selesai_Asli": "14",
+            "Jumlah Dalam Proses_Asli": "11"
+        },
+        "periode": {
+            "bulan": "September",
+            "tahun": 2025,
+            "nomor_bulan": 9,
+            "periode_id": "202509"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 25,
+            "persentase_penyelesaian": 56.00000000000001
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 25,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 25,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 25,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 14,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 11,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2026",
+            "Nama Layanan": "Asesmen dan Rujukan Pemerlu Pelayanan Kesejahteraan Sosial",
+            "Kecamatan": "Genteng",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 18,
+            "Jumlah Selesai": 11,
+            "Jumlah Dalam Proses": 7,
+            "Jumlah Permohonan_Asli": "18",
+            "Jumlah Selesai_Asli": "11",
+            "Jumlah Dalam Proses_Asli": "7"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2026,
+            "nomor_bulan": 8,
+            "periode_id": "202608"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 18,
+            "persentase_penyelesaian": 61.111111111111114
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 18,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 18,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 18,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 11,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 7,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2026",
+            "Nama Layanan": "Fasilitasi Bantuan bagi Penyandang Disabilitas",
+            "Kecamatan": "Cluring",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 143,
+            "Jumlah Selesai": 108,
+            "Jumlah Dalam Proses": 35,
+            "Jumlah Permohonan_Asli": "143",
+            "Jumlah Selesai_Asli": "108",
+            "Jumlah Dalam Proses_Asli": "35"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2026,
+            "nomor_bulan": 6,
+            "periode_id": "202606"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 143,
+            "persentase_penyelesaian": 75.52447552447552
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 143,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 143,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 143,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 108,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 35,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2026",
+            "Nama Layanan": "Konsultasi Program Pembangunan Keluarga",
+            "Kecamatan": "Srono",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 100,
+            "Jumlah Selesai": 54,
+            "Jumlah Dalam Proses": 46,
+            "Jumlah Permohonan_Asli": "100",
+            "Jumlah Selesai_Asli": "54",
+            "Jumlah Dalam Proses_Asli": "46"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2026,
+            "nomor_bulan": 12,
+            "periode_id": "202612"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 100,
+            "persentase_penyelesaian": 54
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 100,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 100,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 100,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 54,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 46,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Oktober 2025",
+            "Nama Layanan": "Konsultasi dan Asesmen Keluarga Rentan",
+            "Kecamatan": "Wongsorejo",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 43,
+            "Jumlah Selesai": 36,
+            "Jumlah Dalam Proses": 7,
+            "Jumlah Permohonan_Asli": "43",
+            "Jumlah Selesai_Asli": "36",
+            "Jumlah Dalam Proses_Asli": "7"
+        },
+        "periode": {
+            "bulan": "Oktober",
+            "tahun": 2025,
+            "nomor_bulan": 10,
+            "periode_id": "202510"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 43,
+            "persentase_penyelesaian": 83.72093023255815
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 43,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 43,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 43,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 36,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 7,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juli 2026",
+            "Nama Layanan": "Konsultasi Program Pembangunan Keluarga",
+            "Kecamatan": "Purwoharjo",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 152,
+            "Jumlah Selesai": 132,
+            "Jumlah Dalam Proses": 20,
+            "Jumlah Permohonan_Asli": "152",
+            "Jumlah Selesai_Asli": "132",
+            "Jumlah Dalam Proses_Asli": "20"
+        },
+        "periode": {
+            "bulan": "Juli",
+            "tahun": 2026,
+            "nomor_bulan": 7,
+            "periode_id": "202607"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 152,
+            "persentase_penyelesaian": 86.8421052631579
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 152,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 152,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 152,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 132,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 20,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2025",
+            "Nama Layanan": "Layanan Informasi dan Konsultasi Keluarga Berencana",
+            "Kecamatan": "Tegaldlimo",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 165,
+            "Jumlah Selesai": 98,
+            "Jumlah Dalam Proses": 67,
+            "Jumlah Permohonan_Asli": "165",
+            "Jumlah Selesai_Asli": "98",
+            "Jumlah Dalam Proses_Asli": "67"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2025,
+            "nomor_bulan": 12,
+            "periode_id": "202512"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 165,
+            "persentase_penyelesaian": 59.3939393939394
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 165,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 165,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 165,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 98,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 67,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Mei 2025",
+            "Nama Layanan": "Edukasi Ketahanan Keluarga",
+            "Kecamatan": "Purwoharjo",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 74,
+            "Jumlah Selesai": 71,
+            "Jumlah Dalam Proses": 3,
+            "Jumlah Permohonan_Asli": "74",
+            "Jumlah Selesai_Asli": "71",
+            "Jumlah Dalam Proses_Asli": "3"
+        },
+        "periode": {
+            "bulan": "Mei",
+            "tahun": 2025,
+            "nomor_bulan": 5,
+            "periode_id": "202505"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 74,
+            "persentase_penyelesaian": 95.94594594594594
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 74,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 74,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 74,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 71,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 3,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2025",
+            "Nama Layanan": "Pendampingan Rehabilitasi Sosial Penyandang Disabilitas",
+            "Kecamatan": "Giri",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 163,
+            "Jumlah Selesai": 138,
+            "Jumlah Dalam Proses": 25,
+            "Jumlah Permohonan_Asli": "163",
+            "Jumlah Selesai_Asli": "138",
+            "Jumlah Dalam Proses_Asli": "25"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2025,
+            "nomor_bulan": 6,
+            "periode_id": "202506"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 163,
+            "persentase_penyelesaian": 84.66257668711657
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 163,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 163,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 163,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 138,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 25,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2026",
+            "Nama Layanan": "Fasilitasi Pemenuhan Kebutuhan Dasar Korban Bencana",
+            "Kecamatan": "Singojuruh",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 28,
+            "Jumlah Selesai": 22,
+            "Jumlah Dalam Proses": 6,
+            "Jumlah Permohonan_Asli": "28",
+            "Jumlah Selesai_Asli": "22",
+            "Jumlah Dalam Proses_Asli": "6"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2026,
+            "nomor_bulan": 4,
+            "periode_id": "202604"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 28,
+            "persentase_penyelesaian": 78.57142857142857
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 28,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 28,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 28,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 22,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 6,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Februari 2026",
+            "Nama Layanan": "Edukasi Ketahanan Keluarga",
+            "Kecamatan": "Kalibaru",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 52,
+            "Jumlah Selesai": 46,
+            "Jumlah Dalam Proses": 6,
+            "Jumlah Permohonan_Asli": "52",
+            "Jumlah Selesai_Asli": "46",
+            "Jumlah Dalam Proses_Asli": "6"
+        },
+        "periode": {
+            "bulan": "Februari",
+            "tahun": 2026,
+            "nomor_bulan": 2,
+            "periode_id": "202602"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 52,
+            "persentase_penyelesaian": 88.46153846153845
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 52,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 52,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 52,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 46,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 6,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Mei 2025",
+            "Nama Layanan": "Pendampingan Keluarga Berisiko Stunting",
+            "Kecamatan": "Tegaldlimo",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 116,
+            "Jumlah Selesai": 67,
+            "Jumlah Dalam Proses": 49,
+            "Jumlah Permohonan_Asli": "116",
+            "Jumlah Selesai_Asli": "67",
+            "Jumlah Dalam Proses_Asli": "49"
+        },
+        "periode": {
+            "bulan": "Mei",
+            "tahun": 2025,
+            "nomor_bulan": 5,
+            "periode_id": "202505"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 116,
+            "persentase_penyelesaian": 57.758620689655174
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 116,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 116,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 116,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 67,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 49,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juli 2025",
+            "Nama Layanan": "Pelatihan Keterampilan bagi Keluarga Penerima Manfaat",
+            "Kecamatan": "Wongsorejo",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 161,
+            "Jumlah Selesai": 100,
+            "Jumlah Dalam Proses": 61,
+            "Jumlah Permohonan_Asli": "161",
+            "Jumlah Selesai_Asli": "100",
+            "Jumlah Dalam Proses_Asli": "61"
+        },
+        "periode": {
+            "bulan": "Juli",
+            "tahun": 2025,
+            "nomor_bulan": 7,
+            "periode_id": "202507"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 161,
+            "persentase_penyelesaian": 62.11180124223602
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 161,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 161,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 161,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 100,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 61,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "September 2025",
+            "Nama Layanan": "Fasilitasi Pengaduan Kasus Perempuan dan Anak",
+            "Kecamatan": "Kalibaru",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 70,
+            "Jumlah Selesai": 51,
+            "Jumlah Dalam Proses": 19,
+            "Jumlah Permohonan_Asli": "70",
+            "Jumlah Selesai_Asli": "51",
+            "Jumlah Dalam Proses_Asli": "19"
+        },
+        "periode": {
+            "bulan": "September",
+            "tahun": 2025,
+            "nomor_bulan": 9,
+            "periode_id": "202509"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 70,
+            "persentase_penyelesaian": 72.85714285714285
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 70,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 70,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 70,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 51,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 19,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2026",
+            "Nama Layanan": "Pendampingan Rehabilitasi Sosial Penyandang Disabilitas",
+            "Kecamatan": "Genteng",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 57,
+            "Jumlah Selesai": 43,
+            "Jumlah Dalam Proses": 14,
+            "Jumlah Permohonan_Asli": "57",
+            "Jumlah Selesai_Asli": "43",
+            "Jumlah Dalam Proses_Asli": "14"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2026,
+            "nomor_bulan": 8,
+            "periode_id": "202608"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 57,
+            "persentase_penyelesaian": 75.43859649122807
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 57,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 57,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 57,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 43,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 14,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Mei 2025",
+            "Nama Layanan": "Fasilitasi Pengaduan Kasus Perempuan dan Anak",
+            "Kecamatan": "Glenmore",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 136,
+            "Jumlah Selesai": 74,
+            "Jumlah Dalam Proses": 62,
+            "Jumlah Permohonan_Asli": "136",
+            "Jumlah Selesai_Asli": "74",
+            "Jumlah Dalam Proses_Asli": "62"
+        },
+        "periode": {
+            "bulan": "Mei",
+            "tahun": 2025,
+            "nomor_bulan": 5,
+            "periode_id": "202505"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 136,
+            "persentase_penyelesaian": 54.41176470588235
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 136,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 136,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 136,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 74,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 62,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2026",
+            "Nama Layanan": "Pendampingan Anak yang Berhadapan dengan Hukum",
+            "Kecamatan": "Kabat",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 36,
+            "Jumlah Selesai": 33,
+            "Jumlah Dalam Proses": 3,
+            "Jumlah Permohonan_Asli": "36",
+            "Jumlah Selesai_Asli": "33",
+            "Jumlah Dalam Proses_Asli": "3"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2026,
+            "nomor_bulan": 12,
+            "periode_id": "202612"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 36,
+            "persentase_penyelesaian": 91.66666666666666
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 36,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 36,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 36,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 33,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 3,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2026",
+            "Nama Layanan": "Verifikasi Data Terpadu Kesejahteraan Sosial (DTKS)",
+            "Kecamatan": "Glenmore",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 150,
+            "Jumlah Selesai": 143,
+            "Jumlah Dalam Proses": 7,
+            "Jumlah Permohonan_Asli": "150",
+            "Jumlah Selesai_Asli": "143",
+            "Jumlah Dalam Proses_Asli": "7"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2026,
+            "nomor_bulan": 12,
+            "periode_id": "202612"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 150,
+            "persentase_penyelesaian": 95.33333333333334
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 150,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 150,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 150,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 143,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 7,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2025",
+            "Nama Layanan": "Pengajuan Bantuan Sosial bagi Lansia Terlantar",
+            "Kecamatan": "Singojuruh",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 114,
+            "Jumlah Selesai": 102,
+            "Jumlah Dalam Proses": 12,
+            "Jumlah Permohonan_Asli": "114",
+            "Jumlah Selesai_Asli": "102",
+            "Jumlah Dalam Proses_Asli": "12"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2025,
+            "nomor_bulan": 8,
+            "periode_id": "202508"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 114,
+            "persentase_penyelesaian": 89.47368421052632
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 114,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 114,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 114,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 102,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 12,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2026",
+            "Nama Layanan": "Layanan Informasi dan Konsultasi Keluarga Berencana",
+            "Kecamatan": "Srono",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 33,
+            "Jumlah Selesai": 31,
+            "Jumlah Dalam Proses": 2,
+            "Jumlah Permohonan_Asli": "33",
+            "Jumlah Selesai_Asli": "31",
+            "Jumlah Dalam Proses_Asli": "2"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2026,
+            "nomor_bulan": 4,
+            "periode_id": "202604"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 33,
+            "persentase_penyelesaian": 93.93939393939394
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 33,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 33,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 33,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 31,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 2,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2026",
+            "Nama Layanan": "Fasilitasi Pemenuhan Kebutuhan Dasar Korban Bencana",
+            "Kecamatan": "Glagah",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 64,
+            "Jumlah Selesai": 55,
+            "Jumlah Dalam Proses": 9,
+            "Jumlah Permohonan_Asli": "64",
+            "Jumlah Selesai_Asli": "55",
+            "Jumlah Dalam Proses_Asli": "9"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2026,
+            "nomor_bulan": 6,
+            "periode_id": "202606"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 64,
+            "persentase_penyelesaian": 85.9375
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 64,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 64,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 64,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 55,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 9,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Januari 2025",
+            "Nama Layanan": "Pendampingan Keluarga Berisiko Stunting",
+            "Kecamatan": "Songgon",
+            "Bidang": "Pengendalian Penduduk dan Keluarga Berencana",
+            "Jumlah Permohonan": 131,
+            "Jumlah Selesai": 87,
+            "Jumlah Dalam Proses": 44,
+            "Jumlah Permohonan_Asli": "131",
+            "Jumlah Selesai_Asli": "87",
+            "Jumlah Dalam Proses_Asli": "44"
+        },
+        "periode": {
+            "bulan": "Januari",
+            "tahun": 2025,
+            "nomor_bulan": 1,
+            "periode_id": "202501"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 131,
+            "persentase_penyelesaian": 66.41221374045801
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 131,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 131,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 131,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 87,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 44,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2025",
+            "Nama Layanan": "Konseling Perlindungan Perempuan dan Anak",
+            "Kecamatan": "Pesanggaran",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 101,
+            "Jumlah Selesai": 77,
+            "Jumlah Dalam Proses": 24,
+            "Jumlah Permohonan_Asli": "101",
+            "Jumlah Selesai_Asli": "77",
+            "Jumlah Dalam Proses_Asli": "24"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2025,
+            "nomor_bulan": 4,
+            "periode_id": "202504"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 101,
+            "persentase_penyelesaian": 76.23762376237624
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 101,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 101,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 101,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 77,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 24,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2026",
+            "Nama Layanan": "Pelatihan Keterampilan bagi Keluarga Penerima Manfaat",
+            "Kecamatan": "Kalipuro",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 132,
+            "Jumlah Selesai": 94,
+            "Jumlah Dalam Proses": 38,
+            "Jumlah Permohonan_Asli": "132",
+            "Jumlah Selesai_Asli": "94",
+            "Jumlah Dalam Proses_Asli": "38"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2026,
+            "nomor_bulan": 4,
+            "periode_id": "202604"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 132,
+            "persentase_penyelesaian": 71.21212121212122
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 132,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 132,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 132,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 94,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 38,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Oktober 2025",
+            "Nama Layanan": "Konseling Perlindungan Perempuan dan Anak",
+            "Kecamatan": "Kalipuro",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 63,
+            "Jumlah Selesai": 49,
+            "Jumlah Dalam Proses": 14,
+            "Jumlah Permohonan_Asli": "63",
+            "Jumlah Selesai_Asli": "49",
+            "Jumlah Dalam Proses_Asli": "14"
+        },
+        "periode": {
+            "bulan": "Oktober",
+            "tahun": 2025,
+            "nomor_bulan": 10,
+            "periode_id": "202510"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 63,
+            "persentase_penyelesaian": 77.77777777777779
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 63,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 63,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 63,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 49,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 14,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Juni 2025",
+            "Nama Layanan": "Konsultasi dan Asesmen Keluarga Rentan",
+            "Kecamatan": "Songgon",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 111,
+            "Jumlah Selesai": 87,
+            "Jumlah Dalam Proses": 24,
+            "Jumlah Permohonan_Asli": "111",
+            "Jumlah Selesai_Asli": "87",
+            "Jumlah Dalam Proses_Asli": "24"
+        },
+        "periode": {
+            "bulan": "Juni",
+            "tahun": 2025,
+            "nomor_bulan": 6,
+            "periode_id": "202506"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 111,
+            "persentase_penyelesaian": 78.37837837837837
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 111,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 111,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 111,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 87,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 24,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2026",
+            "Nama Layanan": "Fasilitasi Pemenuhan Kebutuhan Dasar Korban Bencana",
+            "Kecamatan": "Pesanggaran",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 158,
+            "Jumlah Selesai": 133,
+            "Jumlah Dalam Proses": 25,
+            "Jumlah Permohonan_Asli": "158",
+            "Jumlah Selesai_Asli": "133",
+            "Jumlah Dalam Proses_Asli": "25"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2026,
+            "nomor_bulan": 4,
+            "periode_id": "202604"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 158,
+            "persentase_penyelesaian": 84.17721518987342
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 158,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 158,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 158,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 133,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 25,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Januari 2026",
+            "Nama Layanan": "Asesmen dan Rujukan Pemerlu Pelayanan Kesejahteraan Sosial",
+            "Kecamatan": "Bangorejo",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 143,
+            "Jumlah Selesai": 113,
+            "Jumlah Dalam Proses": 30,
+            "Jumlah Permohonan_Asli": "143",
+            "Jumlah Selesai_Asli": "113",
+            "Jumlah Dalam Proses_Asli": "30"
+        },
+        "periode": {
+            "bulan": "Januari",
+            "tahun": 2026,
+            "nomor_bulan": 1,
+            "periode_id": "202601"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 143,
+            "persentase_penyelesaian": 79.02097902097903
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 143,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 143,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 143,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 113,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 30,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Desember 2025",
+            "Nama Layanan": "Verifikasi Data Terpadu Kesejahteraan Sosial (DTKS)",
+            "Kecamatan": "Rogojampi",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 40,
+            "Jumlah Selesai": 27,
+            "Jumlah Dalam Proses": 13,
+            "Jumlah Permohonan_Asli": "40",
+            "Jumlah Selesai_Asli": "27",
+            "Jumlah Dalam Proses_Asli": "13"
+        },
+        "periode": {
+            "bulan": "Desember",
+            "tahun": 2025,
+            "nomor_bulan": 12,
+            "periode_id": "202512"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 40,
+            "persentase_penyelesaian": 67.5
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 40,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 40,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 40,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 27,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 13,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "September 2025",
+            "Nama Layanan": "Fasilitasi Pemenuhan Kebutuhan Dasar Korban Bencana",
+            "Kecamatan": "Sempu",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 65,
+            "Jumlah Selesai": 48,
+            "Jumlah Dalam Proses": 17,
+            "Jumlah Permohonan_Asli": "65",
+            "Jumlah Selesai_Asli": "48",
+            "Jumlah Dalam Proses_Asli": "17"
+        },
+        "periode": {
+            "bulan": "September",
+            "tahun": 2025,
+            "nomor_bulan": 9,
+            "periode_id": "202509"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 65,
+            "persentase_penyelesaian": 73.84615384615385
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 65,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 65,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 65,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 48,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 17,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "April 2025",
+            "Nama Layanan": "Fasilitasi Pemenuhan Kebutuhan Dasar Korban Bencana",
+            "Kecamatan": "Glenmore",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 119,
+            "Jumlah Selesai": 113,
+            "Jumlah Dalam Proses": 6,
+            "Jumlah Permohonan_Asli": "119",
+            "Jumlah Selesai_Asli": "113",
+            "Jumlah Dalam Proses_Asli": "6"
+        },
+        "periode": {
+            "bulan": "April",
+            "tahun": 2025,
+            "nomor_bulan": 4,
+            "periode_id": "202504"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 119,
+            "persentase_penyelesaian": 94.9579831932773
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 119,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 119,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 119,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 113,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 6,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Februari 2026",
+            "Nama Layanan": "Asesmen dan Rujukan Pemerlu Pelayanan Kesejahteraan Sosial",
+            "Kecamatan": "Banyuwangi",
+            "Bidang": "Pemberdayaan dan Rehabilitasi Sosial",
+            "Jumlah Permohonan": 121,
+            "Jumlah Selesai": 103,
+            "Jumlah Dalam Proses": 18,
+            "Jumlah Permohonan_Asli": "121",
+            "Jumlah Selesai_Asli": "103",
+            "Jumlah Dalam Proses_Asli": "18"
+        },
+        "periode": {
+            "bulan": "Februari",
+            "tahun": 2026,
+            "nomor_bulan": 2,
+            "periode_id": "202602"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 121,
+            "persentase_penyelesaian": 85.12396694214877
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 121,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 121,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 121,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 103,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 18,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Agustus 2026",
+            "Nama Layanan": "Pengajuan Bantuan Sosial bagi Lansia Terlantar",
+            "Kecamatan": "Srono",
+            "Bidang": "Perlindungan dan Jaminan Sosial",
+            "Jumlah Permohonan": 135,
+            "Jumlah Selesai": 98,
+            "Jumlah Dalam Proses": 37,
+            "Jumlah Permohonan_Asli": "135",
+            "Jumlah Selesai_Asli": "98",
+            "Jumlah Dalam Proses_Asli": "37"
+        },
+        "periode": {
+            "bulan": "Agustus",
+            "tahun": 2026,
+            "nomor_bulan": 8,
+            "periode_id": "202608"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 135,
+            "persentase_penyelesaian": 72.5925925925926
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 135,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 135,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 135,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 98,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 37,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    },
+    {
+        "data": {
+            "Periode": "Januari 2025",
+            "Nama Layanan": "Fasilitasi Pengaduan Kasus Perempuan dan Anak",
+            "Kecamatan": "Sempu",
+            "Bidang": "Pemberdayaan Perempuan dan Perlindungan Anak",
+            "Jumlah Permohonan": 139,
+            "Jumlah Selesai": 76,
+            "Jumlah Dalam Proses": 63,
+            "Jumlah Permohonan_Asli": "139",
+            "Jumlah Selesai_Asli": "76",
+            "Jumlah Dalam Proses_Asli": "63"
+        },
+        "periode": {
+            "bulan": "Januari",
+            "tahun": 2025,
+            "nomor_bulan": 1,
+            "periode_id": "202501"
+        },
+        "perhitungan": {
+            "total_berdasarkan_status": 139,
+            "persentase_penyelesaian": 54.67625899280576
+        },
+        "validasi": {
+            "status": "Valid",
+            "issues": [],
+            "status_validasi_numerik": "Valid",
+            "ada_nilai_kosong": false,
+            "ada_nilai_negatif": false,
+            "ada_nilai_desimal": false,
+            "total_berdasarkan_status": 139,
+            "status_konsistensi": "Sesuai",
+            "total_status_pelayanan": 139,
+            "status_konsistensi_lanjutan": "Konsisten",
+            "selesai_melebihi_permohonan": false,
+            "total_tidak_sesuai": false,
+            "keterangan_anomali": "Sesuai"
+        },
+        "numeric_logs": {
+            "Jumlah Permohonan": {
+                "value": 139,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Selesai": {
+                "value": 76,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            },
+            "Jumlah Dalam Proses": {
+                "value": 63,
+                "status": "valid",
+                "message": "Berhasil dikonversi"
+            }
+        }
+    }
+]

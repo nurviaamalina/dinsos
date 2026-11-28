@@ -10,10 +10,6 @@ class CreateBeritaTable extends Migration
     {
         $this->forge->addField([
 
-            // ==========================================
-            // ID
-            // ==========================================
-
             'id' => [
                 'type'           => 'INT',
                 'constraint'     => 11,
@@ -21,21 +17,11 @@ class CreateBeritaTable extends Migration
                 'auto_increment' => true,
             ],
 
-
-            // ==========================================
-            // KODE BERITA
-            // ==========================================
-
             'kode' => [
                 'type'       => 'VARCHAR',
                 'constraint' => 50,
                 'null'       => true,
             ],
-
-
-            // ==========================================
-            // JUDUL
-            // ==========================================
 
             'judul' => [
                 'type'       => 'VARCHAR',
@@ -43,21 +29,11 @@ class CreateBeritaTable extends Migration
                 'null'       => false,
             ],
 
-
-            // ==========================================
-            // SLUG
-            // ==========================================
-
             'slug' => [
                 'type'       => 'VARCHAR',
                 'constraint' => 255,
                 'null'       => false,
             ],
-
-
-            // ==========================================
-            // ISI BERITA
-            // ==========================================
 
             'isi' => [
                 'type' => 'TEXT',
@@ -65,20 +41,11 @@ class CreateBeritaTable extends Migration
             ],
 
 
-            // ==========================================
-            // GAMBAR / THUMBNAIL
-            // ==========================================
-
             'gambar' => [
                 'type'       => 'VARCHAR',
                 'constraint' => 255,
                 'null'       => true,
             ],
-
-
-            // ==========================================
-            // PUBLIKATOR
-            // ==========================================
 
             'publikator' => [
                 'type'       => 'VARCHAR',
@@ -86,20 +53,11 @@ class CreateBeritaTable extends Migration
                 'null'       => false,
             ],
 
-
-            // ==========================================
-            // TANGGAL
-            // ==========================================
-
             'tanggal' => [
                 'type' => 'DATE',
                 'null' => false,
             ],
 
-
-            // ==========================================
-            // VIEWS
-            // ==========================================
 
             'views' => [
                 'type'       => 'INT',
@@ -110,10 +68,6 @@ class CreateBeritaTable extends Migration
             ],
 
 
-            // ==========================================
-            // STATUS
-            // ==========================================
-
             'status' => [
                 'type'       => 'ENUM',
                 'constraint' => [
@@ -123,11 +77,6 @@ class CreateBeritaTable extends Migration
                 'default'    => 'draft',
                 'null'       => false,
             ],
-
-
-            // ==========================================
-            // TIMESTAMP
-            // ==========================================
 
             'created_at' => [
                 'type' => 'DATETIME',

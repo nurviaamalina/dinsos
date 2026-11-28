@@ -198,6 +198,11 @@ $routes->group('admin', ['filter' => 'admin'], function ($routes) {
         'Admin\Bidang::delete/$1'
     );
 
+    $routes->post(
+    'bidang/status/(:num)',
+    'Admin\Bidang::updateStatus/$1'
+);
+
 
     // =================================================
     // DASHBOARD STATISTIK ADMIN
@@ -277,6 +282,50 @@ $routes->group('admin', ['filter' => 'admin'], function ($routes) {
         'kecamatan/delete/(:num)',
         'Admin\Kecamatan::delete/$1'
     );
+
+    $routes->post(
+    'kecamatan/status/(:num)',
+    'Admin\Kecamatan::updateStatus/$1'
+    );
+
+    // =================================================
+    // DATA MASTER KATEGORI PENERIMA
+    // =================================================
+
+    $routes->get(
+        'kategori-penerima',
+        'Admin\KategoriPenerima::index'
+    );
+
+    $routes->get(
+        'kategori-penerima/create',
+        'Admin\KategoriPenerima::create'
+    );
+
+    $routes->post(
+        'kategori-penerima/store',
+        'Admin\KategoriPenerima::store'
+    );
+
+    $routes->get(
+        'kategori-penerima/edit/(:num)',
+        'Admin\KategoriPenerima::edit/$1'
+    );
+
+    $routes->post(
+        'kategori-penerima/update/(:num)',
+        'Admin\KategoriPenerima::update/$1'
+    );
+
+    $routes->post(
+    'kategori-penerima/status/(:num)',
+    'Admin\KategoriPenerima::updateStatus/$1'
+);
+
+$routes->get(
+    'kategori-penerima/delete/(:num)',
+    'Admin\KategoriPenerima::delete/$1'
+);
 
 
     // =================================================
@@ -572,7 +621,11 @@ $routes->group('admin', ['filter' => 'admin'], function ($routes) {
         'datalayanan/import/process',
         'Admin\Datalayanan::importProcess'
     );
-
+    
+$routes->get(
+    'datalayanan/import/template',
+    'Admin\Datalayanan::downloadTemplate'
+);
 
     // =================================================
     // PENERIMA MANFAAT
