@@ -1,0 +1,322 @@
+﻿ID Responden,Tanggal Survei,Bulan,Tahun,Nama Layanan,Bidang,Jenis Kelamin,Pendidikan,U1 Persyaratan,U2 Prosedur,U3 Waktu Pelayanan,U4 Biaya/Tarif,U5 Produk Pelayanan,U6 Kompetensi Pelaksana,U7 Perilaku Pelaksana,U8 Penanganan Pengaduan,U9 Sarana Prasarana,Tanggal Survei Asli,Rata-rata Skor Responden,Periode Analisis
+R001,2024-01-08,1.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-08 00:00:00,4.0,2024-01-01
+R002,2025-02-15,2.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-15 00:00:00,3.0,2025-02-01
+R003,2026-03-22,3.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-22 00:00:00,4.0,2026-03-01
+R004,2024-04-02,4.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,02/04/2024,3.0,2024-04-01
+R005,2025-05-09,5.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-09 00:00:00,4.0,2025-05-01
+R006,2026-06-16,6.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-16 00:00:00,3.0,2026-06-01
+R007,2024-07-23,7.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-23 00:00:00,4.0,2024-07-01
+R008,2025-08-03,8.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-03 00:00:00,3.0,2025-08-01
+R009,2026-09-10,9.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-10 00:00:00,4.0,2026-09-01
+R010,2024-10-17,10.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-17 00:00:00,3.0,2024-10-01
+R011,2025-11-24,11.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-24 00:00:00,4.0,2025-11-01
+R012,2026-12-04,12.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-04 00:00:00,3.0,2026-12-01
+R013,,,,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,,4.0,
+R014,2025-02-18,2.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-18 00:00:00,3.0,2025-02-01
+R015,2026-03-25,3.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-25 00:00:00,4.0,2026-03-01
+R001,2024-04-05,4.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-05 00:00:00,3.0,2024-04-01
+R017,2025-05-12,5.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Magister,2,4.0,4,4,4,2,4.0,4.0,4.0,2025-05-12 00:00:00,3.5555555555555554,2025-05-01
+R018,2026-06-19,6.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-19 00:00:00,3.0,2026-06-01
+R019,2024-07-26,7.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024/07/26,4.0,2024-07-01
+R020,2025-08-06,8.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-06 00:00:00,3.0,2025-08-01
+R021,2026-09-13,9.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-13 00:00:00,4.0,2026-09-01
+R022,2024-10-20,10.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki laki,SMA,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-20 00:00:00,3.0,2024-10-01
+R023,2025-11-27,11.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-27 00:00:00,4.0,2025-11-01
+R024,2026-12-07,12.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-07 00:00:00,3.0,2026-12-01
+R025,2024-01-14,1.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-14 00:00:00,4.0,2024-01-01
+R026,2025-02-21,2.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-21 00:00:00,3.0,2025-02-01
+R027,2026-03-01,3.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-01 00:00:00,4.0,2026-03-01
+R028,2024-04-08,4.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-08 00:00:00,3.0,2024-04-01
+R029,2025-05-15,5.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,1,4,4,4.0,4.0,4.0,2025-05-15 00:00:00,3.6666666666666665,2025-05-01
+R030,2026-06-22,6.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-22 00:00:00,3.0,2026-06-01
+R031,2024-07-02,7.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-02 00:00:00,4.0,2024-07-01
+R032,2025-08-09,8.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-09 00:00:00,3.0,2025-08-01
+R033,2026-09-16,9.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-16 00:00:00,4.0,2026-09-01
+R034,2024-10-23,10.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Diploma,2,3.0,3,5,3,2,3.0,3.0,3.0,2024-10-23 00:00:00,3.0,2024-10-01
+R035,2025-11-03,11.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-03 00:00:00,4.0,2025-11-01
+R036,2026-12-10,12.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-10 00:00:00,3.0,2026-12-01
+R037,2024-01-17,1.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-17 00:00:00,4.0,2024-01-01
+R038,2025-02-24,2.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-24 00:00:00,3.0,2025-02-01
+R039,2026-03-04,3.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,P,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-04 00:00:00,4.0,2026-03-01
+R040,2024-04-11,4.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-11 00:00:00,3.0,2024-04-01
+R041,2025-05-18,5.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-18 00:00:00,4.0,2025-05-01
+R042,2026-06-25,6.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-25 00:00:00,3.0,2026-06-01
+R043,2024-07-05,7.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,SMK,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-05 00:00:00,4.0,2024-07-01
+R044,2025-08-12,8.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-12 00:00:00,3.0,2025-08-01
+,2026-09-19,9.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-19 00:00:00,4.0,2026-09-01
+R046,2024-10-26,10.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,26-10-24,3.0,2024-10-01
+R047,2025-11-06,11.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-06 00:00:00,4.0,2025-11-01
+R048,2026-12-13,12.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-13 00:00:00,3.0,2026-12-01
+R049,2024-01-20,1.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-20 00:00:00,4.0,2024-01-01
+R050,2025-02-27,2.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-27 00:00:00,3.0,2025-02-01
+R051,2026-03-07,3.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,2,4.0,4,4,4,2,4.0,,4.0,2026-03-07 00:00:00,,2026-03-01
+R052,2024-04-14,4.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-14 00:00:00,3.0,2024-04-01
+R053,2025-05-21,5.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pengendalian penduduk dan keluarga berencana,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-21 00:00:00,4.0,2025-05-01
+R054,2026-06-01,6.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-01 00:00:00,3.0,2026-06-01
+R055,2024-07-08,7.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-08 00:00:00,4.0,2024-07-01
+R056,2025-08-15,8.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-15 00:00:00,3.0,2025-08-01
+R057,2026-09-22,9.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-22 00:00:00,4.0,2026-09-01
+R058,2024-10-02,10.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,1,3,3,3.0,3.0,3.0,2024-10-02 00:00:00,2.7777777777777777,2024-10-01
+R059,2025-11-09,11.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-09 00:00:00,4.0,2025-11-01
+R060,2026-12-16,12.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-16 00:00:00,3.0,2026-12-01
+R061,2024-01-23,1.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-23 00:00:00,4.0,2024-01-01
+R062,2025-02-03,2.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-03 00:00:00,3.0,2025-02-01
+R063,2026-03-10,3.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-10 00:00:00,4.0,2026-03-01
+R064,2024-04-17,4.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-17 00:00:00,3.0,2024-04-01
+R065,2025-05-24,5.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempun,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-24 00:00:00,4.0,2025-05-01
+R066,2026-06-04,6.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-04 00:00:00,3.0,2026-06-01
+R067,2024-07-11,7.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-11 00:00:00,4.0,2024-07-01
+R068,2025-08-18,8.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,S1,2,3.0,3,3,3,2,3.0,3.0,3.0,2025-08-18 00:00:00,2.7777777777777777,2025-08-01
+R069,2026-09-25,9.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-25 00:00:00,4.0,2026-09-01
+R070,2024-10-05,10.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-05 00:00:00,3.0,2024-10-01
+R071,2025-11-12,11.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,0,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-12 00:00:00,3.5555555555555554,2025-11-01
+R072,2026-12-19,12.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-19 00:00:00,3.0,2026-12-01
+R073,2024-01-26,1.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-26 00:00:00,4.0,2024-01-01
+R074,2025-02-06,2.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-06 00:00:00,3.0,2025-02-01
+R075,2026-03-13,3.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-13 00:00:00,4.0,2026-03-01
+R076,2024-04-20,4.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-20 00:00:00,3.0,2024-04-01
+R077,2025-05-27,5.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-27 00:00:00,4.0,2025-05-01
+R078,2026-06-07,6.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,07 Jun 2026,3.0,2026-06-01
+R079,2024-07-14,7.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-14 00:00:00,4.0,2024-07-01
+R080,2025-08-21,8.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-21 00:00:00,3.0,2025-08-01
+R081,2026-09-01,9.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-01 00:00:00,4.0,2026-09-01
+R082,2024-10-08,10.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-08 00:00:00,3.0,2024-10-01
+R083,2025-11-15,11.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-15 00:00:00,4.0,2025-11-01
+R084,2026-12-22,12.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-22 00:00:00,3.0,2026-12-01
+R085,2024-01-02,1.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,2,4.0,4,4,4,2,4.0,4.0,4.0,2024-01-02 00:00:00,3.5555555555555554,2024-01-01
+R086,2025-02-09,2.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-09 00:00:00,3.0,2025-02-01
+R087,2026-03-16,3.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,1,4,4,4.0,4.0,4.0,2026-03-16 00:00:00,3.6666666666666665,2026-03-01
+R088,2024-04-23,4.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-23 00:00:00,3.0,2024-04-01
+R089,2025-05-03,5.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,smp,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-03 00:00:00,4.0,2025-05-01
+r090,2026-06-10,6.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-10 00:00:00,3.0,2026-06-01
+R091,2024-07-17,7.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-17 00:00:00,4.0,2024-07-01
+R092,2025-08-24,8.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,,3,3,3,3,3.0,3.0,3.0,2025-08-24 00:00:00,,2025-08-01
+R093,2026-09-04,9.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-04 00:00:00,4.0,2026-09-01
+R094,2024-10-11,10.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-11 00:00:00,3.0,2024-10-01
+R095,2025-11-18,11.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-18 00:00:00,4.0,2025-11-01
+R096,2026-12-25,12.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-25 00:00:00,3.0,2026-12-01
+R097,2024-01-05,1.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-05 00:00:00,4.0,2024-01-01
+R098,2025-02-12,2.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-12 00:00:00,3.0,2025-02-01
+R099,2026-03-19,3.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-19 00:00:00,4.0,2026-03-01
+R100,2024-04-26,4.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-26 00:00:00,3.0,2024-04-01
+R101,2025-05-06,5.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-06 00:00:00,4.0,2025-05-01
+R102,2026-06-13,6.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,2,3.0,3,3,3,2,3.0,3.0,3.0,2026-06-13 00:00:00,2.7777777777777777,2026-06-01
+R103,2024-07-20,7.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-20 00:00:00,4.0,2024-07-01
+R104,2025-08-27,8.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-27 00:00:00,3.0,2025-08-01
+R105,2026-09-07,9.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-07 00:00:00,4.0,2026-09-01
+R106,2024-10-14,10.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pengendalian penduduk dan keluarga berencana,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-14 00:00:00,3.0,2024-10-01
+R107,2025-11-21,11.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-21 00:00:00,4.0,2025-11-01
+R108,2026-12-01,12.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-01 00:00:00,3.0,2026-12-01
+R109,2024-01-08,1.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-08 00:00:00,4.0,2024-01-01
+R110,2025-02-15,2.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-15 00:00:00,3.0,2025-02-01
+R111,2026-03-22,3.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-22 00:00:00,4.0,2026-03-01
+R112,2024-04-02,4.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,02/04/2024,3.0,2024-04-01
+R113,2025-05-09,5.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,LAKI-LAKI,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-09 00:00:00,4.0,2025-05-01
+R114,2026-06-16,6.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-16 00:00:00,3.0,2026-06-01
+R115,2024-07-23,7.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-23 00:00:00,4.0,2024-07-01
+R116,2025-08-03,8.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,3,3.0,3,1,3,3,3.0,3.0,3.0,2025-08-03 00:00:00,2.7777777777777777,2025-08-01
+R117,2026-09-10,9.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-10 00:00:00,4.0,2026-09-01
+R118,2024-10-17,10.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-17 00:00:00,3.0,2024-10-01
+R119,2025-11-24,11.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,2,4.0,4,4,4,2,4.0,4.0,4.0,2025-11-24 00:00:00,3.5555555555555554,2025-11-01
+R120,2026-12-04,12.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-04 00:00:00,3.0,2026-12-01
+R121,2024-01-11,1.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,Diploma,4,4.0,3,4,4,4,4.0,4.0,4.0,2024-01-11 00:00:00,3.888888888888889,2024-01-01
+R122,2025-02-18,2.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-18 00:00:00,3.0,2025-02-01
+R123,2026-03-25,3.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-25 00:00:00,4.0,2026-03-01
+R124,2024-04-05,4.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-05 00:00:00,3.0,2024-04-01
+R125,2025-05-12,5.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-12 00:00:00,4.0,2025-05-01
+R126,2026-06-19,6.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-19 00:00:00,3.0,2026-06-01
+R127,2024-07-26,7.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-26 00:00:00,4.0,2024-07-01
+R128,2025-08-06,8.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-06 00:00:00,3.0,2025-08-01
+R129,2026-09-13,9.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-13 00:00:00,4.0,2026-09-01
+R130,2024-10-20,10.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-20 00:00:00,3.0,2024-10-01
+R-131,2025-11-27,11.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SD,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-27 00:00:00,4.0,2025-11-01
+R132,2026-12-07,12.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-07 00:00:00,3.0,2026-12-01
+R133,2024-01-14,1.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-14 00:00:00,4.0,2024-01-01
+R134,2025-02-21,2.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-21 00:00:00,3.0,2025-02-01
+R135,2026-03-01,3.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-01 00:00:00,4.0,2026-03-01
+R136,2024-04-08,4.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,2,3.0,3,3,3,2,3.0,3.0,3.0,2024-04-08 00:00:00,2.7777777777777777,2024-04-01
+R137,2025-05-15,5.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-15 00:00:00,4.0,2025-05-01
+R138,2026-06-22,6.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-22 00:00:00,3.0,2026-06-01
+R139,2024-07-02,7.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-02 00:00:00,4.0,2024-07-01
+R140,2025-08-09,8.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-09 00:00:00,3.0,2025-08-01
+R141,2026-09-16,9.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-16 00:00:00,4.0,2026-09-01
+R142,2024-10-23,10.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-23 00:00:00,3.0,2024-10-01
+R143,2025-11-03,11.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-03 00:00:00,4.0,2025-11-01
+R144,2026-12-10,12.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-10 00:00:00,3.0,2026-12-01
+R145,2024-01-17,1.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,1,4,4,4.0,4.0,4.0,2024-01-17 00:00:00,3.6666666666666665,2024-01-01
+R146,2025-02-24,2.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,3,3.0,3,3,9,3,3.0,3.0,3.0,2025-02-24 00:00:00,3.6666666666666665,2025-02-01
+R147,2026-03-04,3.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-04 00:00:00,4.0,2026-03-01
+R148,2024-04-11,4.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-11 00:00:00,3.0,2024-04-01
+R149,2025-05-18,5.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-18 00:00:00,4.0,2025-05-01
+R150,2026-06-25,6.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-25 00:00:00,3.0,2026-06-01
+R151,2024-07-05,7.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-05 00:00:00,4.0,2024-07-01
+R152,2025-08-12,8.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-12 00:00:00,3.0,2025-08-01
+R153,2026-09-19,9.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,2,4.0,4,4,4,2,4.0,4.0,4.0,2026-09-19 00:00:00,3.5555555555555554,2026-09-01
+R154,2024-10-26,10.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-26 00:00:00,3.0,2024-10-01
+R155,2025-11-06,11.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-06 00:00:00,4.0,2025-11-01
+R156,2026-12-13,12.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026/12/13,3.0,2026-12-01
+R157,2024-01-20,1.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-20 00:00:00,4.0,2024-01-01
+R158,2025-02-27,2.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-27 00:00:00,3.0,2025-02-01
+R159,2026-03-07,3.0,2026.0,Layanan P2TP2A,Pengendalian penduduk dan keluarga berencana,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-07 00:00:00,4.0,2026-03-01
+R160,2024-04-14,4.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-14 00:00:00,3.0,2024-04-01
+R161,2025-05-21,5.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-21 00:00:00,4.0,2025-05-01
+R162,2026-06-01,6.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-01 00:00:00,3.0,2026-06-01
+R163,2024-07-08,7.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-08 00:00:00,4.0,2024-07-01
+R164,2025-08-15,8.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-15 00:00:00,3.0,2025-08-01
+R165,2026-09-22,9.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-22 00:00:00,4.0,2026-09-01
+R166,2024-10-02,10.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-02 00:00:00,3.0,2024-10-01
+R167,2025-11-09,11.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-09 00:00:00,4.0,2025-11-01
+R168,2026-12-16,12.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-16 00:00:00,3.0,2026-12-01
+R169,2024-01-23,1.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-23 00:00:00,4.0,2024-01-01
+R170,2025-02-03,2.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,2,3.0,3,3,3,2,3.0,3.0,3.0,2025-02-03 00:00:00,2.7777777777777777,2025-02-01
+R171,2026-03-10,3.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-10 00:00:00,4.0,2026-03-01
+R172,2024-04-17,4.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Tidak sekolah,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-17 00:00:00,3.0,2024-04-01
+R173,2025-05-24,5.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-24 00:00:00,4.0,2025-05-01
+R174,2026-06-04,6.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,1,3,3,3.0,3.0,3.0,2026-06-04 00:00:00,2.7777777777777777,2026-06-01
+R175,2024-07-11,7.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-11 00:00:00,4.0,2024-07-01
+R176,2025-08-18,8.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,wanita,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-18 00:00:00,3.0,2025-08-01
+R177,2026-09-25,9.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-25 00:00:00,4.0,2026-09-01
+R178,2024-10-05,10.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-05 00:00:00,3.0,2024-10-01
+R179,2025-11-12,11.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-12 00:00:00,4.0,2025-11-01
+R180,2026-12-19,12.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-19 00:00:00,3.0,2026-12-01
+R181,2024-01-26,1.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,-1,4.0,4.0,4.0,2024-01-26 00:00:00,3.4444444444444446,2024-01-01
+R182,2025-02-06,2.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-06 00:00:00,3.0,2025-02-01
+R183,2026-03-13,3.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-13 00:00:00,4.0,2026-03-01
+R184,2024-04-20,4.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-20 00:00:00,3.0,2024-04-01
+R185,2025-05-27,5.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-27 00:00:00,4.0,2025-05-01
+R186,2026-06-07,6.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-07 00:00:00,3.0,2026-06-01
+R187,2024-07-14,7.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,2,4.0,4,4,4,2,4.0,4.0,4.0,2024-07-14 00:00:00,3.5555555555555554,2024-07-01
+R188,2025-08-21,8.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-21 00:00:00,3.0,2025-08-01
+R189,2026-09-01,9.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-01 00:00:00,4.0,2026-09-01
+R190,2024-10-08,10.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-08 00:00:00,3.0,2024-10-01
+R191,2025-11-15,11.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-15 00:00:00,4.0,2025-11-01
+R192,2026-12-22,12.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-22 00:00:00,3.0,2026-12-01
+R193,2024-01-02,1.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-02 00:00:00,4.0,2024-01-01
+R194,2025-02-09,2.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-09 00:00:00,3.0,2025-02-01
+R195,2026-03-16,3.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-16 00:00:00,4.0,2026-03-01
+R196,2024-04-23,4.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-23 00:00:00,3.0,2024-04-01
+R197,2025-05-03,5.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-03 00:00:00,4.0,2025-05-01
+R198,2026-06-10,6.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-10 00:00:00,3.0,2026-06-01
+R199,2024-07-17,7.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-17 00:00:00,4.0,2024-07-01
+R200,2025-08-24,8.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-24 00:00:00,3.0,2025-08-01
+R201,2026-09-04,9.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-04 00:00:00,4.0,2026-09-01
+R201,2024-10-11,10.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,11-10-24,3.0,2024-10-01
+R203,2025-11-18,11.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Magister,4,4.0,4,1,4,4,4.0,4.0,4.0,2025-11-18 00:00:00,3.6666666666666665,2025-11-01
+R204,2026-12-25,12.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,SMP,2,3.0,3,3,3,2,3.0,3.0,3.0,2026-12-25 00:00:00,2.7777777777777777,2026-12-01
+R205,2024-01-05,1.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-05 00:00:00,4.0,2024-01-01
+R206,2025-02-12,2.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-12 00:00:00,3.0,2025-02-01
+R207,2026-03-19,3.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-19 00:00:00,4.0,2026-03-01
+R208,2024-04-26,4.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-26 00:00:00,3.0,2024-04-01
+R209,2025-05-06,5.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-06 00:00:00,4.0,2025-05-01
+R210,2026-06-13,6.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-13 00:00:00,3.0,2026-06-01
+R211,2024-07-20,7.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-20 00:00:00,4.0,2024-07-01
+R212,2025-08-27,8.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Pengendalian penduduk dan keluarga berencana,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-27 00:00:00,3.0,2025-08-01
+R213,2026-09-07,9.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-07 00:00:00,4.0,2026-09-01
+R214,2024-10-14,10.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-14 00:00:00,3.0,2024-10-01
+R215,2025-11-21,11.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-21 00:00:00,4.0,2025-11-01
+R216,2026-12-01,12.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,SMP,3,3.0,3,3,3,3,,3.0,3.0,2026-12-01 00:00:00,,2026-12-01
+R217,2024-01-08,1.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-08 00:00:00,4.0,2024-01-01
+R218,2025-02-15,2.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-15 00:00:00,3.0,2025-02-01
+R219,2026-03-22,3.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-22 00:00:00,4.0,2026-03-01
+R220,2024-04-02,4.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-02 00:00:00,3.0,2024-04-01
+R221,2025-05-09,5.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,L,Magister,2,4.0,4,4,4,2,4.0,4.0,4.0,2025-05-09 00:00:00,3.5555555555555554,2025-05-01
+R222,2026-06-16,6.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-16 00:00:00,3.0,2026-06-01
+R223,2024-07-23,7.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-23 00:00:00,4.0,2024-07-01
+R224,2025-08-03,8.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-03 00:00:00,3.0,2025-08-01
+R225,2026-09-10,9.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-10 00:00:00,4.0,2026-09-01
+R226,2024-10-17,10.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-17 00:00:00,3.0,2024-10-01
+R227,2025-11-24,11.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-24 00:00:00,4.0,2025-11-01
+R228,2026-12-04,12.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-04 00:00:00,3.0,2026-12-01
+R229,2024-01-11,1.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-11 00:00:00,4.0,2024-01-01
+R230,2025-02-18,2.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-18 00:00:00,3.0,2025-02-01
+R231,2026-03-25,3.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-25 00:00:00,4.0,2026-03-01
+R232,2024-04-05,4.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,1,3,3,3.0,3.0,3.0,2024-04-05 00:00:00,2.7777777777777777,2024-04-01
+R233,2025-05-12,5.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-12 00:00:00,4.0,2025-05-01
+R234,2026-06-19,6.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-19 00:00:00,3.0,2026-06-01
+R235,2024-07-26,7.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-26 00:00:00,4.0,2024-07-01
+R236,2025-08-06,8.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-06 00:00:00,3.0,2025-08-01
+R237,2026-09-13,9.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-13 00:00:00,4.0,2026-09-01
+R238,2024-10-20,10.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,Diploma,2,3.0,3,3,3,2,3.0,3.0,3.0,2024-10-20 00:00:00,2.7777777777777777,2024-10-01
+R239,2025-11-27,11.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-27 00:00:00,4.0,2025-11-01
+R240,2026-12-07,12.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-07 00:00:00,3.0,2026-12-01
+R241,2024-01-14,1.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-14 00:00:00,4.0,2024-01-01
+R242,2025-02-21,2.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-21 00:00:00,3.0,2025-02-01
+R243,2026-03-01,3.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-01 00:00:00,4.0,2026-03-01
+R244,2024-04-08,4.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-08 00:00:00,3.0,2024-04-01
+R245,2025-05-15,5.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,D3,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-15 00:00:00,4.0,2025-05-01
+R246,2026-06-22,6.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-22 00:00:00,3.0,2026-06-01
+R247,2024-07-02,7.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-02 00:00:00,4.0,2024-07-01
+R248,2025-08-09,8.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-09 00:00:00,3.0,2025-08-01
+R249,2026-09-16,9.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-16 00:00:00,4.0,2026-09-01
+R250,2024-10-23,10.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-23 00:00:00,3.0,2024-10-01
+R251,2025-11-03,11.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,03 Nov 2025,4.0,2025-11-01
+R252,2026-12-10,12.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-10 00:00:00,3.0,2026-12-01
+R253,2024-01-17,1.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-17 00:00:00,4.0,2024-01-01
+R254,2025-02-24,2.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-24 00:00:00,3.0,2025-02-01
+R255,2026-03-04,3.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,SMP,2,4.0,4,4,4,2,4.0,4.0,4.0,2026-03-04 00:00:00,3.5555555555555554,2026-03-01
+R256,2024-04-11,4.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-11 00:00:00,3.0,2024-04-01
+R257,2025-05-18,5.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-18 00:00:00,4.0,2025-05-01
+R258,2026-06-25,6.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-25 00:00:00,3.0,2026-06-01
+R259,2024-07-05,7.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-05 00:00:00,4.0,2024-07-01
+R260,2025-08-12,8.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-12 00:00:00,3.0,2025-08-01
+R261,2026-09-19,9.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,4,4.0,4,1,4,4,4.0,4.0,,2026-09-19 00:00:00,,2026-09-01
+R262,2024-10-26,10.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-26 00:00:00,3.0,2024-10-01
+R263,2025-11-06,11.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-06 00:00:00,4.0,2025-11-01
+R264,2026-12-13,12.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-13 00:00:00,3.0,2026-12-01
+R265,2024-01-20,1.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pengendalian penduduk dan keluarga berencana,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-20 00:00:00,4.0,2024-01-01
+R266,2025-02-27,2.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-27 00:00:00,3.0,2025-02-01
+R267,2026-03-07,3.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-07 00:00:00,4.0,2026-03-01
+R268,2024-04-14,4.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-14 00:00:00,3.0,2024-04-01
+R269,2025-05-21,5.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-21 00:00:00,4.0,2025-05-01
+R270,2026-06-01,6.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-01 00:00:00,3.0,2026-06-01
+R271,2024-07-08,7.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-08 00:00:00,4.0,2024-07-01
+R272,2025-08-15,8.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,2,3.0,3,3,3,2,3.0,3.0,3.0,2025-08-15 00:00:00,2.7777777777777777,2025-08-01
+R273,2026-09-22,9.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-22 00:00:00,4.0,2026-09-01
+R274,2024-10-02,10.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-02 00:00:00,3.0,2024-10-01
+R275,2025-11-09,11.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-09 00:00:00,4.0,2025-11-01
+R276,2026-12-16,12.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-16 00:00:00,3.0,2026-12-01
+R277,2024-01-23,1.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-23 00:00:00,4.0,2024-01-01
+R278,2025-02-03,2.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-03 00:00:00,3.0,2025-02-01
+R279,2026-03-10,3.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-10 00:00:00,4.0,2026-03-01
+R280,2024-04-17,4.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-17 00:00:00,3.0,2024-04-01
+R281,2025-05-24,5.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-24 00:00:00,4.0,2025-05-01
+R282,2026-06-04,6.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-04 00:00:00,3.0,2026-06-01
+R283,2024-07-11,7.0,2024.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-11 00:00:00,4.0,2024-07-01
+R284,2025-08-18,8.0,2025.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-18 00:00:00,3.0,2025-08-01
+R285,2026-09-25,9.0,2026.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-25 00:00:00,4.0,2026-09-01
+R286,2024-10-05,10.0,2024.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-05 00:00:00,3.0,2024-10-01
+R287,2025-11-12,11.0,2025.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-12 00:00:00,4.0,2025-11-01
+R288,2026-12-19,12.0,2026.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-19 00:00:00,3.0,2026-12-01
+R289,2024-01-26,1.0,2024.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,2,4.0,4,4,4,2,4.0,4.0,4.0,2024-01-26 00:00:00,3.5555555555555554,2024-01-01
+R290,2025-02-06,2.0,2025.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,1,3,3,3.0,3.0,3.0,2025-02-06 00:00:00,2.7777777777777777,2025-02-01
+R291,2026-03-13,3.0,2026.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMA/SMK,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-13 00:00:00,4.0,2026-03-01
+R292,2024-04-20,4.0,2024.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-20 00:00:00,3.0,2024-04-01
+R293,2025-05-27,5.0,2025.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-27 00:00:00,4.0,2025-05-01
+R294,2026-06-07,6.0,2026.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-07 00:00:00,3.0,2026-06-01
+R295,2024-07-14,7.0,2024.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-14 00:00:00,4.0,2024-07-01
+R296,2025-08-21,8.0,2025.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-21 00:00:00,3.0,2025-08-01
+R297,2026-09-01,9.0,2026.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-01 00:00:00,4.0,2026-09-01
+R298,2024-10-08,10.0,2024.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-08 00:00:00,3.0,2024-10-01
+R299,2025-11-15,11.0,2025.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-15 00:00:00,4.0,2025-11-01
+R300,2026-12-22,12.0,2026.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-22 00:00:00,3.0,2026-12-01
+R301,2024-01-02,1.0,2024.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-02 00:00:00,4.0,2024-01-01
+R302,2025-02-09,2.0,2025.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-09 00:00:00,3.0,2025-02-01
+R303,2026-03-16,3.0,2026.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-16 00:00:00,4.0,2026-03-01
+R304,2024-04-23,4.0,2024.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-23 00:00:00,3.0,2024-04-01
+R305,2025-05-03,5.0,2025.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-03 00:00:00,4.0,2025-05-01
+R306,2026-06-10,6.0,2026.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Perempuan,SMP,2,3.0,3,3,3,2,3.0,3.0,3.0,2026-06-10 00:00:00,2.7777777777777777,2026-06-01
+R307,2024-07-17,7.0,2024.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-07-17 00:00:00,4.0,2024-07-01
+R308,2025-08-24,8.0,2025.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-24 00:00:00,3.0,2025-08-01
+R309,2026-09-04,9.0,2026.0,Layanan Penanganan Orang Gila,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-04 00:00:00,4.0,2026-09-01
+R310,2024-10-11,10.0,2024.0,Rekomendasi Penghuni LKS,Pemberdayaan dan rehabilitasi sosial,Laki-laki,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-10-11 00:00:00,3.0,2024-10-01
+R311,2025-11-18,11.0,2025.0,Layanan Fasilitasi Rumah Aman,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-11-18 00:00:00,4.0,2025-11-01
+R312,2026-12-25,12.0,2026.0,Layanan Pemulangan Orang Terlantar,Pemberdayaan dan rehabilitasi sosial,Laki-laki,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-12-25 00:00:00,3.0,2026-12-01
+R313,2024-01-05,1.0,2024.0,Layanan Penyerahan Anak Terlantar di Tempat Umum,Pemberdayaan perempuan dan perlindungan anak,Perempuan,Diploma,4,4.0,4,4,4,4,4.0,4.0,4.0,2024-01-05 00:00:00,4.0,2024-01-01
+R314,2025-02-12,2.0,2025.0,Layanan Rekomendasi Pengumpulan Uang dan Barang (PUB),Pemberdayaan dan rehabilitasi sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-02-12 00:00:00,3.0,2025-02-01
+R315,2026-03-19,3.0,2026.0,Layanan P2TP2A,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-03-19 00:00:00,4.0,2026-03-01
+R316,2024-04-26,4.0,2024.0,Pelayanan Reaktivasi PBI-JKN,Perlindungan dan jaminan sosial,Perempuan,Diploma,3,3.0,3,3,3,3,3.0,3.0,3.0,2024-04-26 00:00:00,3.0,2024-04-01
+R317,2025-05-06,5.0,2025.0,Layanan Pengangkatan Anak (Adopsi),Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Magister,4,4.0,4,4,4,4,4.0,4.0,4.0,2025-05-06 00:00:00,4.0,2025-05-01
+R318,2026-06-13,6.0,2026.0,"Layanan Permohonan Rekomendasi Surat Tanda Pendaftaran (STP) Bagi Yayasan, LKS/LKSA/LS LU/LKS PD",Pengendalian penduduk dan keluarga berencana,Perempuan,SMP,3,3.0,3,3,3,3,3.0,3.0,3.0,2026-06-13 00:00:00,3.0,2026-06-01
+R319,2024-07-20,7.0,2024.0,Layanan RUANG RINDU,Pemberdayaan perempuan dan perlindungan anak,Laki-laki,Diploma,4,4.0,4,1,4,4,4.0,4.0,4.0,2024-07-20 00:00:00,3.6666666666666665,2024-07-01
+R320,2025-08-27,8.0,2025.0,Pelayanan Surat Pernyataan Miskin (SPM) Online,Perlindungan dan jaminan sosial,Laki-laki,Magister,3,3.0,3,3,3,3,3.0,3.0,3.0,2025-08-27 00:00:00,3.0,2025-08-01
+R321,2026-09-07,9.0,2026.0,Layanan Penanggulangan Bencana,Perlindungan dan jaminan sosial,Perempuan,SMP,4,4.0,4,4,4,4,4.0,4.0,4.0,2026-09-07 00:00:00,4.0,2026-09-01

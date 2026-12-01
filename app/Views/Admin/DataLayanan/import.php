@@ -12,6 +12,26 @@
 
        <div class="datalayanan-container import-page">
 
+            <div class="import-page-header">
+                <h3>Import Data Layanan</h3>
+                <a href="<?= base_url('admin/datalayanan') ?>" class="create-back-link">
+                    <i class="bi bi-arrow-left"></i>
+                    Kembali
+                </a>
+            </div>
+
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger">
+                    <?= esc(session()->getFlashdata('error')) ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('success')): ?>
+                <div class="alert alert-success">
+                    <?= esc(session()->getFlashdata('success')) ?>
+                </div>
+            <?php endif; ?>
+
             <!-- =========================
                  FORMAT IMPORT
             ========================== -->
@@ -23,7 +43,7 @@
 
                 <p class="import-description">
                     Pastikan file yang diunggah memiliki format kolom seperti berikut.
-                    Sistem mendukung file CSV dan Excel.
+                    Gunakan workbook Excel yang memiliki sheet Raw_Penerima, Raw_Pelayanan, dan Raw_SKM. Halaman ini akan memproses sheet Raw_Pelayanan.
                 </p>
 
                 <div class="table-responsive">
@@ -76,14 +96,6 @@
 
                             <tr>
                                 <td>5.</td>
-                                <td>Jumlah</td>
-                                <td>Angka</td>
-                                <td>Jumlah keseluruhan permohonan</td>
-                                <td>80</td>
-                            </tr>
-
-                            <tr>
-                                <td>6.</td>
                                 <td>Selesai</td>
                                 <td>Angka</td>
                                 <td>Jumlah permohonan yang telah selesai</td>
@@ -91,10 +103,10 @@
                             </tr>
 
                             <tr>
-                                <td>7.</td>
+                                <td>6.</td>
                                 <td>Proses</td>
                                 <td>Angka</td>
-                                <td>Jumlah permohonan yang dalam proses</td>
+                                <td>Jumlah permohonan yang masih dalam proses</td>
                                 <td>10</td>
                             </tr>
 
@@ -145,7 +157,7 @@
                             </div>
 
                             <div class="upload-info">
-                                Format yang didukung: CSV, XLS, XLSX, XLSM
+                                Format yang didukung: XLSX dan XLSM
                                 <br>
                                 Maksimal ukuran file 10 MB
                             </div>
@@ -158,7 +170,7 @@
                                 type="file"
                                 id="file_import"
                                 name="file_import"
-                                accept=".csv,.xls,.xlsx,.xlsm"
+                                accept=".xlsx,.xlsm"
                                 hidden
                                 required
                             >
@@ -264,21 +276,18 @@
                         </li>
 
                         <li>
-                            Kolom Jumlah, Selesai, dan Proses diisi dengan
-                            angka sesuai jumlah permohonan.
+                            Kolom Selesai dan Proses diisi dengan angka.
+                            Kolom Jumlah dihitung otomatis oleh sistem dari Selesai + Proses.
                         </li>
 
                         <li>
-                            Jika kolom Selesai atau Proses tidak diisi,
-                            sistem tidak akan bisa menghitung persentase.
+                            Kolom Selesai dan Proses wajib diisi. Jika tidak ada nilai,
+                            isi dengan angka 0.
                         </li>
 
                         <li>
-                            File yang dapat diunggah:
-                            <strong>CSV (.csv)</strong>,
-                            <strong>Excel 97-2003 (.xls)</strong>,
-                            <strong>Excel (.xlsx)</strong>,
-                            dan <strong>Excel Macro-Enabled (.xlsm)</strong>.
+                            File yang dapat diunggah: <strong>Excel (.xlsx)</strong> atau
+                            <strong>Excel Macro-Enabled (.xlsm)</strong> dengan tiga sheet Raw_* sesuai template workbook.
                         </li>
 
                     </ul>

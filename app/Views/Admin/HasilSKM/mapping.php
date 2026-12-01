@@ -28,68 +28,48 @@
             </div>
 
 
-            <!-- FILE -->
-            <div class="table-card mb-3">
-
+            
+            <!-- FILE EXCEL -->
+            <div class="table-card file-info-card mb-3">
                 <div class="card-body">
+                    <div class="file-info-label">
+                        <i class="bi bi-file-earmark-excel"></i>
+                        <strong>File Excel</strong>
+                    </div>
 
-                    <strong>
-                        File:
-                    </strong>
-
-                    <?= esc($fileName) ?>
-
+                    <div class="file-info-name">
+                        <?= esc($fileName) ?>
+                    </div>
                 </div>
-
             </div>
 
 
-            <!-- SHEET -->
-            <div class="table-card mb-3">
-
+            <!-- SHEET DATA -->
+            <div class="table-card sheet-select-card mb-3">
                 <div class="card-body">
 
                     <label class="form-label">
+                        <i class="bi bi-file-spreadsheet"></i>
                         Sheet Data Utama
                     </label>
 
-                    <select
-                        name="sheet_preview"
-                        class="form-select"
-                        disabled
-                    >
-
-                        <?php foreach (
-                            $sheetInfo as $sheet
-                        ) : ?>
-
+                    <select name="sheet_preview" class="form-select" disabled>
+                        <?php foreach ($sheetInfo as $sheet) : ?>
                             <option
                                 value="<?= esc($sheet['name']) ?>"
-                                <?= $sheet['name'] === $selectedSheet
-                                    ? 'selected'
-                                    : '' ?>
+                                <?= $sheet['name'] === $selectedSheet ? 'selected' : '' ?>
                             >
-
-                                <?= esc($sheet['name']) ?>
-
-                                — skor
-                                <?= (int) $sheet['score'] ?>
-
+                                <?= esc($sheet['name']) ?> — skor <?= (int) $sheet['score'] ?>
                             </option>
-
                         <?php endforeach; ?>
-
                     </select>
 
-                    <small class="text-muted">
-
-                        Sistem otomatis memilih sheet yang
-                        paling menyerupai data SKM.
-
+                    <small class="sheet-helper">
+                        <i class="bi bi-info-circle"></i>
+                        Sistem otomatis memilih sheet yang paling menyerupai data SKM.
                     </small>
 
                 </div>
-
             </div>
 
 

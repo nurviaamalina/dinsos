@@ -1,0 +1,655 @@
+
+/* =====================================================
+   KATEGORI PENERIMA MANFAAT - ADMIN
+===================================================== */
+
+.kategori-penerima-admin {
+    min-height: 100vh;
+    padding: 28px !important;
+    background: #f5f6fa !important;
+    font-family: 'Poppins', sans-serif;
+    color: #343a40;
+
+    --kp-primary: #700019;
+    --kp-primary-dark: #570014;
+    --kp-light: #fff1f3;
+    --kp-border: #e5e7eb;
+    --kp-muted: #6c757d;
+}
+
+/* HEADER */
+
+.kategori-penerima-admin .bidang-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.kategori-penerima-admin .bidang-page-header h2 {
+    margin: 0 0 8px;
+    color: var(--kp-primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.kategori-penerima-admin .bidang-page-header p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* TOMBOL TAMBAH */
+
+.kategori-penerima-admin .btn-bidang-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    background: var(--kp-primary);
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+.kategori-penerima-admin .btn-bidang-tambah:hover {
+    background: var(--kp-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* CARD TABEL */
+
+.kategori-penerima-admin .bidang-card {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--kp-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+}
+
+/* SEARCH */
+
+.kategori-penerima-admin .bidang-card-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+.kategori-penerima-admin .bidang-card-header form {
+    width: 100%;
+    max-width: 340px;
+}
+
+.kategori-penerima-admin .bidang-search {
+    position: relative;
+    width: 100%;
+}
+
+.kategori-penerima-admin .bidang-search i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #8a8a8a;
+}
+
+.kategori-penerima-admin .bidang-search input {
+    width: 100%;
+    height: 42px;
+    padding: 9px 12px 9px 38px;
+    border: 1px solid var(--kp-border);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.kategori-penerima-admin .bidang-search input:focus {
+    border-color: var(--kp-primary);
+    box-shadow: 0 0 0 3px rgba(112, 0, 25, .08);
+}
+
+/* TABEL */
+
+.kategori-penerima-admin .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kategori-penerima-admin .bidang-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.kategori-penerima-admin .bidang-table th {
+    padding: 13px 15px;
+    background: #fafafa;
+    color: #343a40;
+    font-weight: 600;
+    text-align: left;
+    border: 1px solid var(--kp-border);
+    white-space: nowrap;
+}
+
+.kategori-penerima-admin .bidang-table td {
+    padding: 13px 15px;
+    border: 1px solid var(--kp-border);
+    color: #495057;
+    vertical-align: middle;
+}
+
+.kategori-penerima-admin .bidang-table tbody tr:hover {
+    background: #fffafb;
+}
+
+.kategori-penerima-admin .nama-bidang {
+    font-weight: 500;
+    color: #343a40;
+}
+
+/* STATUS */
+
+.kategori-penerima-admin .status-bidang {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.kategori-penerima-admin .status-bidang.aktif {
+    color: #198754;
+    background: #e8f7ef;
+}
+
+.kategori-penerima-admin .status-bidang.tidak-aktif {
+    color: #dc3545;
+    background: #fff0f0;
+}
+
+/* AKSI */
+
+.kategori-penerima-admin .bidang-aksi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kategori-penerima-admin .aksi-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    border-radius: 7px;
+    background: #fff1f3;
+    color: var(--kp-primary);
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.kategori-penerima-admin .aksi-edit:hover {
+    background: var(--kp-primary);
+    color: #fff;
+}
+
+/* DATA KOSONG */
+
+.kategori-penerima-admin .bidang-empty {
+    padding: 35px 15px !important;
+    text-align: center;
+    color: var(--kp-muted);
+}
+
+.kategori-penerima-admin .bidang-empty i {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.kategori-penerima-admin .bidang-empty p {
+    margin: 0;
+}
+
+/* FORM CARD */
+
+.kategori-penerima-admin .bidang-form-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--kp-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+}
+
+/* FORM GROUP */
+
+.kategori-penerima-admin .bidang-form-group {
+    margin-bottom: 22px;
+}
+
+.kategori-penerima-admin .bidang-form-group > label {
+    display: block;
+    margin-bottom: 9px;
+    color: #343a40;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kategori-penerima-admin .bidang-form-group > label span {
+    color: #dc3545;
+}
+
+.kategori-penerima-admin .bidang-form-group input[type="text"] {
+    display: block;
+    width: 100%;
+    height: 43px;
+    padding: 10px 13px;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.kategori-penerima-admin .bidang-form-group input[type="text"]:focus {
+    border-color: var(--kp-primary);
+    box-shadow: 0 0 0 3px rgba(112, 0, 25, .08);
+}
+
+.kategori-penerima-admin .bidang-form-group small {
+    display: block;
+    margin-top: 7px;
+    color: var(--kp-muted);
+    font-size: 11px;
+}
+
+/* RADIO STATUS */
+
+.kategori-penerima-admin .bidang-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.kategori-penerima-admin .bidang-radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.kategori-penerima-admin .bidang-radio-group input {
+    accent-color: var(--kp-primary);
+    width: 15px;
+    height: 15px;
+}
+
+/* TOMBOL FORM */
+
+.kategori-penerima-admin .bidang-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--kp-border);
+}
+
+.kategori-penerima-admin .btn-bidang-batal,
+.kategori-penerima-admin .btn-bidang-simpan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.kategori-penerima-admin .btn-bidang-batal {
+    border: 1px solid #dfe3e8;
+    background: #fff;
+    color: #555;
+}
+
+.kategori-penerima-admin .btn-bidang-batal:hover {
+    background: #f3f4f6;
+}
+
+.kategori-penerima-admin .btn-bidang-simpan {
+    border: 1px solid var(--kp-primary);
+    background: var(--kp-primary);
+    color: #fff;
+}
+
+.kategori-penerima-admin .btn-bidang-simpan:hover {
+    background: var(--kp-primary-dark);
+}
+
+
+/* TOMBOL DELETE */
+.kategori-penerima-admin .aksi-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    border-radius: 7px;
+    background: #dc3545;
+    color: #fff;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.kategori-penerima-admin .aksi-delete:hover {
+    background: #bb2d3b;
+    color: #fff;
+}
+
+/* ALERT */
+
+.kategori-penerima-admin .bidang-alert-success,
+.kategori-penerima-admin .bidang-alert-error {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.kategori-penerima-admin .bidang-alert-success {
+    color: #198754;
+    background: #eaf7ef;
+    border: 1px solid #c9ead5;
+}
+
+.kategori-penerima-admin .bidang-alert-error {
+    color: #dc3545;
+    background: #fff0f0;
+    border: 1px solid #f5cccc;
+}
+
+/* PAGINATION */
+
+.kategori-penerima-admin .bidang-pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.kategori-penerima-admin .bidang-pagination .pagination {
+    display: flex;
+    gap: 5px;
+    margin: 0;
+}
+
+.kategori-penerima-admin .pagination-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 9px;
+    border: 1px solid var(--kp-border);
+    border-radius: 6px;
+    color: #555;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.kategori-penerima-admin .pagination-item:hover,
+.kategori-penerima-admin .pagination-item.active {
+    border-color: var(--kp-primary);
+    background: var(--kp-primary);
+    color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .kategori-penerima-admin {
+        padding: 18px !important;
+    }
+
+    .kategori-penerima-admin .bidang-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kategori-penerima-admin .bidang-card {
+        padding: 13px;
+    }
+
+    .kategori-penerima-admin .bidang-form-card {
+        padding: 18px;
+    }
+
+    .kategori-penerima-admin .bidang-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .kategori-penerima-admin .btn-bidang-batal,
+    .kategori-penerima-admin .btn-bidang-simpan {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   DROPDOWN STATUS KATEGORI PENERIMA MANFAAT
+===================================================== */
+
+.kategori-penerima-admin .kategori-status-form {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.kategori-penerima-admin select.kategori-status-select {
+    display: inline-block !important;
+    width: max-content !important;
+    min-width: 54px !important;
+    height: 29px !important;
+
+    padding: 4px 24px 4px 12px !important;
+
+    border: none !important;
+    border-radius: 50px !important;
+
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-shadow: none !important;
+
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 10px 10px !important;
+
+    cursor: pointer;
+}
+
+/* STATUS AKTIF */
+.kategori-penerima-admin select.kategori-status-select.is-aktif {
+    background-color: #e7f6ef !important;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23087443' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") !important;
+
+    color: #087443 !important;
+}
+
+/* STATUS TIDAK AKTIF */
+.kategori-penerima-admin select.kategori-status-select.is-nonaktif {
+    background-color: #fff0f0 !important;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23dc3545' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") !important;
+
+    color: #dc3545 !important;
+}
+
+/* FOCUS */
+.kategori-penerima-admin select.kategori-status-select:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+
+/* =====================================================
+   LAYOUT INDEX KATEGORI PENERIMA
+===================================================== */
+
+.kategori-penerima-admin .kategori-layout-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, .85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* =====================================================
+   FORM TAMBAH KATEGORI
+===================================================== */
+
+.kategori-penerima-admin .kategori-create-panel {
+    width: 100%;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--kp-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+}
+
+.kategori-penerima-admin .kategori-create-header {
+    margin-bottom: 25px;
+}
+
+.kategori-penerima-admin .kategori-create-header h4 {
+    margin-bottom: 6px;
+    color: var(--kp-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.kategori-penerima-admin .kategori-create-header p {
+    margin: 0;
+    color: var(--kp-muted);
+    font-size: 13px;
+}
+
+.kategori-penerima-admin .kategori-create-group {
+    margin-bottom: 20px;
+}
+
+.kategori-penerima-admin .kategori-create-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #343a40;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kategori-penerima-admin .kategori-create-group label span {
+    color: #dc3545;
+}
+
+.kategori-penerima-admin .kategori-create-group .form-control,
+.kategori-penerima-admin .kategori-create-group .form-select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #dfe3e8;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.kategori-penerima-admin .kategori-create-group .form-control:focus,
+.kategori-penerima-admin .kategori-create-group .form-select:focus {
+    border-color: var(--kp-primary);
+    box-shadow: 0 0 0 3px rgba(112, 0, 25, .08);
+}
+
+.kategori-penerima-admin .kategori-create-group small {
+    display: block;
+    margin-top: 7px;
+    color: var(--kp-muted);
+    font-size: 11px;
+}
+
+/* TOMBOL SIMPAN */
+
+.kategori-penerima-admin .kategori-create-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.kategori-penerima-admin .btn-kategori-simpan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 17px;
+    border: 1px solid var(--kp-primary);
+    border-radius: 7px;
+    background: var(--kp-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.kategori-penerima-admin .btn-kategori-simpan:hover {
+    background: var(--kp-primary-dark);
+    color: #ffffff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .kategori-penerima-admin .kategori-layout-index {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .kategori-penerima-admin .kategori-create-panel {
+        padding: 18px;
+    }
+
+    .kategori-penerima-admin .kategori-create-actions {
+        justify-content: stretch;
+    }
+
+    .kategori-penerima-admin .btn-kategori-simpan {
+        width: 100%;
+    }
+}

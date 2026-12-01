@@ -250,6 +250,39 @@ class Kecamatan extends BaseController
 
 
     // =====================================================
+// UPDATE STATUS KECAMATAN
+// =====================================================
+
+public function updateStatus($id)
+{
+    $kecamatan = $this->kecamatanModel->find($id);
+
+    if (!$kecamatan) {
+        return redirect()
+            ->to(base_url('admin/kecamatan'))
+            ->with('error', 'Data kecamatan tidak ditemukan.');
+    }
+
+    $status = $this->request->getPost('status');
+
+    // Validasi status
+    if (!in_array($status, ['aktif', 'tidak_aktif'], true)) {
+        return redirect()
+            ->to(base_url('admin/kecamatan'))
+            ->with('error', 'Status yang dipilih tidak valid.');
+    }
+
+    // Update hanya kolom status
+    $this->kecamatanModel->update($id, [
+        'status' => $status
+    ]);
+
+    return redirect()
+        ->to(base_url('admin/kecamatan'))
+        ->with('success', 'Status kecamatan berhasil diperbarui.');
+}
+
+    // =====================================================
     // DELETE
     // =====================================================
 

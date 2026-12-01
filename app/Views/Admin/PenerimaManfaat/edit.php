@@ -29,6 +29,14 @@
 
             </div>
 
+            <a
+                href="<?= base_url('admin/penerima-manfaat') ?>"
+                class="penerima-back-button"
+            >
+                <i class="bi bi-arrow-left"></i>
+                Kembali
+            </a>
+
         </div>
 
 
@@ -64,7 +72,7 @@
                     class="btn-import-outline"
                 >
 
-                    <i class="bi bi-box-arrow-in-down"></i>
+                    <i class="bi bi-file-earmark-arrow-up-fill"></i>
 
                     Import Data
 
@@ -175,69 +183,42 @@
                     </div>
 
 
-                    <!-- ==========================
-                         KATEGORI
-                    =========================== -->
+                 <!-- ==========================
+                    KATEGORI
+                =========================== -->
 
-                    <div class="penerima-form-group kategori-group">
+                <div class="penerima-form-group kategori-group">
 
-                        <label for="kategori">
-                            Kategori
-                        </label>
+                    <label for="kategori">
+                        Kategori
+                    </label>
 
-                        <select
-                            name="kategori"
-                            id="kategori"
-                            required
-                        >
+                    <select
+                        name="kategori"
+                        id="kategori"
+                        required
+                    >
+                        <option value="">
+                            Pilih Kategori
+                        </option>
 
-                            <option value="">
-                                Pilih Kategori
-                            </option>
+                        <?php foreach ($kategori as $item): ?>
 
                             <option
-                                value="Penyandang Disabilitas"
+                                value="<?= esc($item['nama_kategori']) ?>"
                                 <?= old(
                                     'kategori',
                                     $penerima['kategori'] ?? ''
-                                ) === 'Penyandang Disabilitas' ? 'selected' : '' ?>
+                                ) === $item['nama_kategori'] ? 'selected' : '' ?>
                             >
-                                Penyandang Disabilitas
+                                <?= esc($item['nama_kategori']) ?>
                             </option>
 
-                            <option
-                                value="Lansia"
-                                <?= old(
-                                    'kategori',
-                                    $penerima['kategori'] ?? ''
-                                ) === 'Lansia' ? 'selected' : '' ?>
-                            >
-                                Lansia
-                            </option>
+                        <?php endforeach; ?>
 
-                            <option
-                                value="Anak"
-                                <?= old(
-                                    'kategori',
-                                    $penerima['kategori'] ?? ''
-                                ) === 'Anak' ? 'selected' : '' ?>
-                            >
-                                Anak
-                            </option>
+                    </select>
 
-                            <option
-                                value="Keluarga Penerima Manfaat"
-                                <?= old(
-                                    'kategori',
-                                    $penerima['kategori'] ?? ''
-                                ) === 'Keluarga Penerima Manfaat' ? 'selected' : '' ?>
-                            >
-                                Keluarga Penerima Manfaat
-                            </option>
-
-                        </select>
-
-                    </div>
+                </div>
 
 
                     <!-- ==========================

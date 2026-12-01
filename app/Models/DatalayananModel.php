@@ -27,9 +27,9 @@ class DatalayananModel extends Model
         'layanan' => 'required|max_length[200]',
         'bidang' => 'required|max_length[100]',
         'kecamatan' => 'required|max_length[100]',
-        'jumlah' => 'required|numeric|greater_than_equal_to[0]',
-        'selesai' => 'permit_empty|numeric|greater_than_equal_to[0]',
-        'proses' => 'permit_empty|numeric|greater_than_equal_to[0]'
+        'jumlah' => 'required|integer|greater_than_equal_to[0]',
+        'selesai' => 'required|integer|greater_than_equal_to[0]',
+        'proses' => 'required|integer|greater_than_equal_to[0]'
     ];
 
     protected $validationMessages = [

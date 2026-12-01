@@ -20,1083 +20,1040 @@ body {
 
 
 /* =========================================================
-   HERO STATISTIK
-   ========================================================= */
+   HEADER / HERO STATISTIK
+========================================================= */
 
 .statistik-hero {
-    position: relative;
     width: 100%;
-    min-height: 176px;
-    background: var(--primary-color);
-    overflow: hidden;
+    min-height: 190px;
+    padding: 30px 0;
+    background: #650019;
+    box-sizing: border-box;
 }
 
-.statistik-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: var(--primary-color);
-}
-
-.statistik-hero-container {
-    position: relative;
-    z-index: 2;
-
+.statistik-header {
     width: 100%;
-    max-width: none;
+    max-width: 1440px;
+    min-height: 130px;
+    margin: 0 auto;
+    padding: 20px 40px;
 
-    margin: 0;
-
-    padding: 32px 18px 26px;
-}
-
-.statistik-hero h1 {
-    margin: 0;
-
-    color: #fff;
-
-    font-size: var(--fs-2xl);
-    line-height: 1.25;
-    font-weight: 700;
-}
-
-.statistik-hero-line {
-    width: 44px;
-    height: 2px;
-
-    margin: 10px 0 14px;
-
-    background: #f3a0ae;
-    border-radius: var(--radius-md);
-}
-
-.statistik-hero-bottom {
     display: flex;
-    align-items: flex-end;
     justify-content: space-between;
+    align-items: center;
+    gap: 24px;
 
-    gap: 20px;
+    border-bottom: 1px solid #8D3040;
+    box-sizing: border-box;
 }
 
-.statistik-hero-bottom h2 {
+/* JUDUL DASHBOARD */
+.statistik-header h2 {
+    margin: 0 0 12px;
+
+    color: #FFFFFF;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* DESKRIPSI */
+.statistik-header p {
     margin: 0;
 
-    color: #fff;
-
-    font-size: var(--fs-sm);
-    line-height: 1.45;
+    color: #FFFFFF;
+    font-size: 1.05rem;
+    line-height: 1.6;
     font-weight: 500;
 }
 
-.statistik-year {
+/* =========================================================
+   FILTER TAHUN
+========================================================= */
+
+.statistik-filter-form {
     flex-shrink: 0;
+    margin: 0;
+}
 
-    min-width: 100px;
-
-    padding: 8px 11px;
-
-    background: #fff;
-
-    border-radius: var(--radius-md);
+.statistik-filter {
+    min-width: 165px;
+    min-height: 44px;
+    padding: 0 12px;
 
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
 
-    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
 
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
-    font-weight: 600;
-
-    box-shadow: var(--card-shadow);
+    box-sizing: border-box;
 }
 
-.statistik-year i {
-    font-size: var(--fs-sm);
-}
-
-.statistik-year .bi-chevron-down {
-    font-size: var(--fs-sm);
-}
-
-/* =========================================================
-   FILTER TAHUN DASHBOARD STATISTIK USER
-   ========================================================= */
-
-.statistik-year {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    min-width: 150px;
-    height: 38px;
-
-    padding: 0 12px;
-
-    background: #ffffff;
-    border: 1px solid #8d3040;
-    border-radius: var(--radius-sm);
-}
-
-.statistik-year i {
-    color: var(--primary-color);
-    font-size: var(--fs-sm);
+.statistik-filter > i {
+    color: #650019;
+    font-size: 1rem;
     flex-shrink: 0;
 }
 
-.statistik-year select {
-    flex: 1;
+.statistik-filter select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
 
     border: none;
     outline: none;
-
     background: transparent;
 
-    color: var(--primary-color);
-
-    font-family: var(--font-primary);
-    font-size: var(--fs-sm);
-    font-weight: 600;
+    color: #650019;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
 
     cursor: pointer;
-
-    appearance: auto;
 }
 
-.statistik-year select:focus {
-    outline: none;
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .statistik-hero {
+        min-height: auto;
+        padding: 20px 0;
+    }
+
+    .statistik-header {
+        min-height: auto;
+        padding: 20px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .statistik-header h2 {
+        font-size: 2rem;
+    }
+
+    .statistik-header p {
+        font-size: 0.95rem;
+    }
+
+    .statistik-filter {
+        min-width: 160px;
+    }
 }
 
-.statistik-year select option {
-    color: var(--primary-color);
-    background: #ffffff;
-}
+@media (max-width: 480px) {
+    .statistik-header {
+        padding: 16px;
+    }
 
+    .statistik-header h2 {
+        font-size: 1.65rem;
+    }
+
+    .statistik-header p {
+        font-size: 0.85rem;
+    }
+}
 
 /* =========================================================
-   MAIN STATISTIK
-   ========================================================= */
+   KOMPONEN DASHBOARD STATISTIK USER
+   File: assets/css/statistik.css
+   Gaya kartu, grafik, survei, layanan, penerima manfaat,
+   dan Top 5 Kecamatan.
+========================================================= */
 
-.statistik-main {
+html,
+body,
+button,
+input,
+select,
+textarea,
+* {
+    font-family: var(--font-primary);
+}
+
+
+.statistik-dashboard-content {
     width: 100%;
-    max-width: none;
-
-    margin: 0;
-
-    padding: 22px 12px 40px;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 30px 32px 48px;
+    box-sizing: border-box;
 }
 
 
 /* =========================================================
-   GRID
-   ========================================================= */
+   GRID UTAMA
+========================================================= */
 
 .statistik-grid {
-    width: 100%;
-
     display: grid;
-
-    gap: 14px;
-
-    margin-bottom: 14px;
-
-    align-items: start;
+    gap: 22px;
+    margin-bottom: 28px;
 }
 
 
-/* =========================================================
-   ROW 1
-   ========================================================= */
+/* BARIS 1 */
 
 .statistik-grid-top {
     grid-template-columns:
         minmax(0, 1fr)
-        minmax(0, 1.12fr)
-        minmax(0, 1fr);
-
-    align-items: start;
+        minmax(0, 1.15fr)
+        minmax(0, .78fr);
 }
 
 
-/*
-   CARD ROW 1 TETAP SEUKURAN
-   Supaya tinggi card tidak mengikuti
-   card lain dan menyebabkan white space.
-*/
-
-.statistik-grid-top > .statistik-card {
-    min-height: 260px; height: auto;
-
-    min-height: 260px;
-    max-height: 260px;
-}
-
-
-/* =========================================================
-   ROW 2
-   ========================================================= */
+/* BARIS 2 */
 
 .statistik-grid-middle {
     grid-template-columns:
         minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    align-items: start;
+        minmax(0, 1.8fr);
 }
 
 
-/* =========================================================
-   ROW 3
-   ========================================================= */
+/* BARIS 3 */
 
 .statistik-grid-bottom {
     grid-template-columns:
-        minmax(0, 1.28fr)
-        minmax(0, 0.92fr);
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
 
-    align-items: start;
+    margin-bottom: 0;
 }
 
 
 /* =========================================================
-   CARD UMUM
-   ========================================================= */
+   CARD STATISTIK
+========================================================= */
 
 .statistik-card {
-    position: relative;
-
-    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 24px;
     min-width: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    box-sizing: border-box;
+}
 
-    background: #fff;
-
-    border-radius: var(--radius-md);
-
-    padding: 14px;
-
-    box-shadow: var(--card-shadow);
-
-    overflow: hidden;
+body .statistik-grid > .statistik-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
 }
 
 
 /* =========================================================
    JUDUL CARD
-   ========================================================= */
+========================================================= */
 
 .statistik-card-title {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    margin-bottom: 11px;
-
-    min-width: 0;
+    margin-bottom: 12px;
 }
 
 .statistik-card-title h5 {
     margin: 0;
 
-    color: var(--primary-color);
-
+    color: #650019;
     font-size: var(--fs-sm);
-    line-height: 1.5;
-
     font-weight: 700;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 
-/* =========================================================
-   CAPAIAN LAYANAN
-   ========================================================= */
-
-.layanan-stat-list {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 0;
-}
+/* =========================================
+   CAPAIAN LAYANAN DINAS
+========================================= */
 
 .layanan-stat-item {
-    width: 100%;
-
-    min-height: 36px;
-
     display: flex;
-    align-items: center;
     justify-content: space-between;
-
-    padding: 5px 0;
-
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.layanan-stat-item:last-child {
-    border-bottom: none;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid #FFD2DA;
+    color: #650019;
+    font-size: 0.875rem;
 }
 
 .layanan-stat-item > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     min-width: 0;
-
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
 }
 
-.layanan-stat-item i {
+.layanan-stat-item > div i {
     flex-shrink: 0;
-
-    width: 23px;
-    height: 23px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #fbecef;
-
-    color: var(--primary-color);
-
-    border-radius: var(--radius-sm);
-
-    font-size: var(--fs-sm);
+    font-size: 1rem;
 }
 
-.layanan-stat-item span {
-    color: var(--text-muted);
-
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-
-    white-space: nowrap;
+/* Ikon Jumlah Permohonan - Maroon */
+.layanan-stat-item:nth-child(1) > div i {
+    color: #650019;
 }
 
+/* Ikon Jumlah Selesai - Hijau */
+.layanan-stat-item:nth-child(2) > div i {
+    color: #198754;
+}
+
+/* Ikon Jumlah Proses - Kuning */
+.layanan-stat-item:nth-child(3) > div i {
+    color: #FFC107;
+}
+
+/* Ikon Belum Selesai - Merah */
+.layanan-stat-item:nth-child(4) > div i {
+    color: #DC3545;
+}
+
+/* Angka statistik */
 .layanan-stat-item strong {
     flex-shrink: 0;
-
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
+    color: #650019;
+    font-size: 0.875rem;
     font-weight: 700;
 }
 
 
 /* =========================================================
    CAPAIAN KESELURUHAN
-   ========================================================= */
+========================================================= */
 
 .capaian-overall {
     width: 100%;
+    min-height: 56px;
 
-    margin-top: 9px;
+    margin-top: 14px;
+    padding: 10px 14px;
 
-    padding: 8px 10px;
-
-    background: var(--primary-light);
-
-    border-radius: var(--radius-md);
+    box-sizing: border-box;
 
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
+
+    background: #FFD2DA;
+    border-radius: 8px;
+}
+
+.capaian-overall div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
 }
 
 .capaian-overall small {
-    display: block;
-
-    margin-bottom: 2px;
-
-    color: var(--text-muted);
-
+    color: #650019;
     font-size: var(--fs-sm);
+    font-weight: 600;
 }
 
 .capaian-overall strong {
-    display: block;
-
-    color: var(--primary-color);
-
+    color: #650019;
     font-size: var(--fs-lg);
-    line-height: 1.5;
-
     font-weight: 700;
+    white-space: nowrap;
 }
 
-.capaian-overall > i {
-    color: var(--primary-color);
-
+.capaian-overall i {
+    flex-shrink: 0;
+    margin-left: 12px;
+    color: #650019;
     font-size: var(--fs-lg);
 }
 
 
 /* =========================================================
    GRAFIK
-   ========================================================= */
-
-.statistik-grid-top > .statistik-card:nth-child(2) {
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-}
-
-.statistik-grid-top > .statistik-card:nth-child(2)
-.statistik-card-title {
-    flex-shrink: 0;
-}
+========================================================= */
 
 .statistik-chart {
     position: relative;
 
     width: 100%;
-
-    height: 210px;
-
-    min-height: 210px;
-
-    margin-top: 0;
-
-    overflow: hidden;
+    height: 250px;
 }
 
 .statistik-chart canvas {
-    display: block;
-
     width: 100% !important;
     height: 100% !important;
 }
 
 
 /* =========================================================
-   SURVEY / SKM
-   ========================================================= */
+   SURVEY
+========================================================= */
 
 .survey-card {
-    min-height: 260px; height: auto;
-
-    min-height: 260px;
-    max-height: 260px;
+    min-width: 0;
 }
 
 .survey-score {
     display: flex;
+    justify-content: center;
     align-items: center;
 
-    gap: 9px;
+    gap: 13px;
 
-    margin-top: 4px;
+    margin-top: 35px;
 }
 
 .survey-score i {
-    flex-shrink: 0;
-
-    width: 40px;
-    height: 40px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--warning-light);
-
-    color: var(--warning-color);
-
-    border-radius: 50%;
-
-    font-size: var(--fs-base);
+    color: #FFC107;
+    font-size: var(--fs-4xl);
 }
 
 .survey-score strong {
-    color: var(--primary-color);
-
-    font-size: var(--fs-2xl);
-    line-height: 1;
-
+    color: #650019;
+    font-size: var(--fs-3xl);
     font-weight: 700;
 }
 
 .survey-label {
-    margin: 6px 0 11px;
+    margin: 4px 0 25px;
 
-    color: #c29ca3;
+    color: #650019;
+
+    text-align: center;
 
     font-size: var(--fs-sm);
-    line-height: 1.5;
 }
 
 
 /* =========================================================
-   INFO SKM
-   ========================================================= */
+   INFO SURVEY
+========================================================= */
 
 .survey-info {
-    width: 100%;
-    align-items: center;
-    justify-content: center;
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 4fr)
-        minmax(0, 4fr)
-        minmax(0, 4fr);
-
-    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 35px;
 }
 
 .survey-info > div {
     min-width: 0;
+    min-height: 80px;
 
-    min-height: 100px;
+    padding: 12px 8px;
 
-    padding: 8px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
 
-    background: var(--bg-light);
+    text-align: center;
+    box-sizing: border-box;
 
-    border-radius: var(--radius-md);
-
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .survey-info span {
     display: block;
-
-    margin-bottom: 3px;
-
-    color: var(--text-muted);
-
-    font-size: var(--fs-sm);
-
-    white-space: nowrap;
+    color: #650019;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    font-weight: 600;
+    white-space: normal;
 }
 
 .survey-info strong {
     display: block;
-
-    color: var(--primary-color);
-
-    font-size: var(--fs-xl);
-    line-height: 1.25;
-
-    font-weight: 700;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-top: 5px;
+    color: #650019;
+    font-size: 1rem;
+    line-height: 1.3;
 }
 
 .survey-info small {
     display: block;
-
-    margin-top: 2px;
-
-    color: var(--text-muted);
-
-    font-size: var(--fs-sm);
-    line-height: 1.25;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-top: 4px;
+    color: #B5949B;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .survey-good {
-    color: var(--success-color) !important;
+    color: #198754 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.3;
 }
 
 
 /* =========================================================
-   ROW 2 - BIDANG
-   ========================================================= */
+   CAPAIAN PER BIDANG
+========================================================= */
 
 .bidang-stat-card {
-    min-height: 198px;
+    min-width: 0;
 }
 
 .bidang-stat-list {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 13px;
+    margin-top: 10px;
 }
 
 .bidang-stat-item {
-    width: 100%;
-    min-width: 0;
-
     display: grid;
-
-    grid-template-columns:
-        30px
-        minmax(80px, 0.8fr)
-        minmax(100px, 1.6fr)
-        45px;
-
+    grid-template-columns: 26px minmax(130px, 0.9fr) minmax(80px, 1.5fr) 64px;
+    gap: 12px;
     align-items: center;
 
-    gap: 7px;
+    min-height: 54px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #FFD2DA;
+    box-sizing: border-box;
 }
 
 .bidang-stat-item > i {
-    width: 30px;
-    height: 30px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #fbecef;
-
-    color: var(--primary-color);
-
-    border-radius: var(--radius-sm);
-
-    font-size: var(--fs-sm);
+    color: #650019;
+    font-size: 1.1rem;
+    text-align: center;
 }
 
 .bidang-name {
-    min-width: 0;
+    color: #650019;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: 600;
 
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .bidang-progress {
     width: 100%;
-    min-width: 0;
-
-    height: 5px;
-
-    background: #f0e4e7;
-
-    border-radius: var(--radius-pill);
+    height: 6px;
 
     overflow: hidden;
+    border-radius: 10px;
+
+    background: #FFD2DA;
 }
 
 .bidang-progress span {
     display: block;
-
     height: 100%;
 
-    background: var(--primary-color);
-
-    border-radius: var(--radius-pill);
+    border-radius: 10px;
+    background: #650019;
 }
 
 .bidang-stat-item > strong {
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
-
-    font-weight: 700;
-
+    color: #650019;
+    font-size: 0.875rem;
     text-align: right;
-
     white-space: nowrap;
 }
 
 
 /* =========================================================
    LAYANAN UNGGULAN
-   ========================================================= */
+========================================================= */
 
 .layanan-unggulan-grid {
-    width: 100%;
-    min-width: 0;
-
     display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    gap: 6px;
-
-    overflow: hidden;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
 }
 
 .layanan-unggulan-item {
-    position: relative;
-
-    width: 100%;
     min-width: 0;
+    min-height: 170px;
+    padding: 10px 12px;
 
-    height: 145px;
-
-    padding: 9px 7px;
-
-    background: var(--bg-light);
-
-    border: 1px solid #ededed;
-
-    border-radius: var(--radius-md);
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    background-color: #FFFFFF;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
 
-    overflow: hidden;
+    text-align: center;
+    box-sizing: border-box;
 }
 
+/* JUDUL LAYANAN */
 .layanan-unggulan-item h6 {
     width: 100%;
-    min-width: 0;
-
-    min-height: 20px;
-
+    min-height: 42px;
     margin: 0;
 
-    color: var(--primary-color);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
 
-    font-size: var(--fs-sm);
-    line-height: 1.35;
-    text-align: center;
-
+    color: #650019;
+    font-size: 0.72rem;
     font-weight: 700;
+    line-height: 1.35;
 
-    word-break: break-word;
-
-    overflow: hidden;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
 }
 
+/* IKON */
 .unggulan-icon {
-    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 2px;
 
-    width: 50px;
-    height: 50px;
-
-    margin: 5px auto;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    background-color: #FFD2DA;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: #fbecef;
-
-    color: var(--primary-color);
-
-    border-radius: 50%;
-
-    font-size: var(--fs-sm);
 }
 
+.unggulan-icon i {
+    color: #650019;
+    font-size: 1.15rem;
+}
+
+/* INFORMASI BAWAH */
 .unggulan-bottom {
     width: 100%;
-    min-width: 0;
+    margin-top: auto;
 
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
 }
 
 .unggulan-bottom > div {
     min-width: 0;
+    padding: 0 5px;
+}
 
-    text-align: center;
+.unggulan-bottom > div:first-child {
+    border-right: 1px solid #E2E8F0;
 }
 
 .unggulan-bottom strong {
     display: block;
-
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
-    line-height: 1.15;
-
+    color: #650019;
+    font-size: 0.78rem;
     font-weight: 700;
-
-    white-space: nowrap;
+    line-height: 1.3;
 }
 
 .unggulan-bottom small {
     display: block;
+    margin-top: 3px;
 
-    color: #bca4a8;
+    color: #650019;
+    font-size: 0.6rem;
+    line-height: 1.3;
 
-    font-size: var(--fs-xs);
-    line-height: 1.25;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
 
-    word-break: break-word;
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    .layanan-unggulan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .layanan-unggulan-item {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .layanan-unggulan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .layanan-unggulan-item {
+        min-height: 200px;
+    }
+
+    .layanan-unggulan-item h6 {
+        min-height: auto;
+        font-size: 0.8rem;
+    }
 }
 
 
 /* =========================================================
    PENERIMA MANFAAT
-   ========================================================= */
+========================================================= */
 
 .penerima-card {
-    min-height: 290px;
+    min-width: 0;
+    
 }
 
 .penerima-grid {
-    width: 100%;
-    min-width: 0;
-
     display: grid;
+
 
     grid-template-columns:
         repeat(5, minmax(0, 1fr));
 
-    gap: 7px;
+    gap: 6px;
 }
 
 .penerima-item {
-    min-width: 0;
+    min-height: 80px;
 
-    padding: 10px 5px;
+    padding: 5px 3px;
+    margin-top: 20px;
 
-    background: var(--bg-light);
+    border: 1px solid #E2E8F0;
 
-    border: 1px solid #ededed;
+    border-radius: 8px;
 
-    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 
     text-align: center;
 
-    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .penerima-item i {
-    display: block;
+    color: #FFD2DA;
 
-    margin-bottom: 4px;
-
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
 }
 
 .penerima-item strong {
-    display: block;
+    margin-top: 1px;
 
-    color: var(--primary-color);
+    color: #650019;
 
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-
-    font-weight: 700;
-
-    white-space: nowrap;
+    font-size: 1.5rem;
 }
 
 .penerima-item small {
-    display: block;
+    margin-top: 2px;
 
-    margin-top: 3px;
+    color: #650019;
 
-    color: var(--text-muted);
+    font-size: 0.6rem;
 
-    font-size: var(--fs-xs);
-    line-height: 1.25;
+    line-height: 1.5;
 }
 
 
 /* =========================================================
    KATEGORI PENERIMA
-   ========================================================= */
+========================================================= */
 
 .kategori-title {
-    margin: 16px 0 9px;
+    width: max-content;
 
-    color: var(--text-muted);
+    margin-top: 35px;
+    padding-bottom: 6px;
+
+    border-bottom: 1px solid #8d3040;
+
+    color: #650019;
 
     font-size: var(--fs-sm);
-    line-height: 1.5;
 
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .kategori-wrapper {
-    width: 100%;
-    min-width: 0;
-
-    display: grid;
-
-    grid-template-columns:
-        135px
-        minmax(0, 1fr);
+    display: flex;
 
     align-items: center;
 
-    gap: 15px;
+    gap: 18px;
+
+    margin-top: 4px;
 }
 
 .kategori-chart {
     position: relative;
 
-    width: 135px;
-    height: 135px;
+    width: 125px;
+    height: 125px;
 
     flex-shrink: 0;
 }
 
 .kategori-chart canvas {
-    display: block;
-
     width: 100% !important;
     height: 100% !important;
 }
 
-.kategori-legend {
-    min-width: 0;
 
+/* =========================================================
+   LEGEND PIE
+========================================================= */
+
+.kategori-legend {
     display: flex;
+
     flex-direction: column;
 
+    flex: 1;
+    min-width: 0;
     gap: 8px;
 }
 
 .kategori-legend > div {
-    min-width: 0;
-
     display: grid;
 
     grid-template-columns:
-        8px
-        37px
+        31px
+        58px
         minmax(0, 1fr);
 
     align-items: center;
 
-    gap: 5px;
+    gap: 8px;
 }
 
-.legend {
-    width: 7px;
-    height: 7px;
+.kategori-legend .legend {
+    width: 31px;
+    height: 13px;
 
-    display: inline-block;
-
-    border-radius: 50%;
+    display: block;
 }
 
 .legend-1 {
-    background: var(--primary-color);
+    background: #4a0012;
 }
 
 .legend-2 {
-    background: var(--primary-color);
+    background: #650019;
 }
 
 .legend-3 {
-    background: var(--danger-color);
+    background: #8b1e3f;
 }
 
 .legend-4 {
-    background: #f08da0;
+    background: #b8536d;
 }
 
 .legend-5 {
-    background: var(--danger-light);
+    background: #e3a0b0;
 }
 
 .kategori-legend strong {
-    color: var(--primary-color);
+    color: #650019;
 
     font-size: var(--fs-sm);
-
-    font-weight: 700;
-
     white-space: nowrap;
 }
 
 .kategori-legend small {
-    min-width: 0;
+    color: #B5949B;
 
-    color: var(--text-muted);
-
-    font-size: var(--fs-sm);
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: var(--fs-xs);
+    line-height: 1.35;
 }
 
 
 /* =========================================================
-   TOP 5 KECAMATAN
-   ========================================================= */
+   KECAMATAN
+========================================================= */
 
 .kecamatan-card {
-    min-height: 290px;
+    min-width: 0;
+}
+
+.kecamatan-wrapper.kecamatan-list-only {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .kecamatan-wrapper {
-    width: 100%;
-    min-width: 0;
-}
-
-.kecamatan-list-only {
-    width: 100%;
-}
-
-.top-kecamatan {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-}
-
-.top-item {
-    width: 100%;
-    min-width: 0;
+    height: 235px;
 
     display: grid;
 
     grid-template-columns:
-        24px
-        minmax(0, 1fr)
-        45px;
+        minmax(0, 1.25fr)
+        minmax(130px, .75fr);
 
+    gap: 12px;
+}
+
+.kecamatan-map {
+    display: flex;
+
+    justify-content: center;
     align-items: center;
 
-    gap: 8px;
+    overflow: hidden;
+}
 
-    padding: 9px 0;
 
-    border-bottom: 1px solid var(--bg-light);
+/* =========================================================
+   MAP SEMENTARA
+========================================================= */
+
+.fake-map {
+    position: relative;
+
+    width: 210px;
+    min-height: 210px; height: auto;
+
+    transform: rotate(-7deg);
+}
+
+.map-area {
+    position: absolute;
+
+    border: 1px solid #fff;
+
+    border-radius: 40%;
+
+    background: #650019;
+}
+
+.map-1 {
+    width: 60px;
+    height: 55px;
+
+    left: 76px;
+    top: 3px;
+}
+
+.map-2 {
+    width: 70px;
+    height: 58px;
+
+    left: 38px;
+    top: 42px;
+}
+
+.map-3 {
+    width: 60px;
+    height: 65px;
+
+    left: 98px;
+    top: 45px;
+
+    background: #10b981;
+}
+
+.map-4 {
+    width: 65px;
+    height: 59px;
+
+    left: 14px;
+    top: 87px;
+}
+
+.map-5 {
+    width: 73px;
+    height: 60px;
+
+    left: 70px;
+    top: 100px;
+}
+
+.map-6 {
+    width: 57px;
+    height: 55px;
+
+    left: 125px;
+    top: 96px;
+
+    background: #10b981;
+}
+
+.map-7 {
+    width: 61px;
+    height: 55px;
+
+    left: 39px;
+    top: 142px;
+
+    background: #64748b;
+}
+
+.map-8 {
+    width: 61px;
+    height: 50px;
+
+    left: 91px;
+    top: 154px;
+}
+
+
+/* =========================================================
+   TOP KECAMATAN
+========================================================= */
+
+.top-kecamatan {
+    width: 100%;
+    padding-top: 0;
+}
+
+.top-kecamatan h6 {
+    margin: 0 0 11px;
+
+    color: #650019;
+
+    font-size: var(--fs-sm);
+
+    font-weight: 700;
+}
+
+.top-item {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 11px 4px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .top-item:last-child {
-    border-bottom: none;
+    border-bottom: 0;
 }
 
-.top-item > span {
-    width: 22px;
-    min-height: 22px; height: auto;
+.top-item span {
+    width: 28px;
+    height: 28px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #fbecef;
-
-    color: var(--primary-color);
+    flex-shrink: 0;
 
     border-radius: 50%;
 
-    font-size: var(--fs-sm);
+    background: #650019;
+
+    color: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: var(--fs-xs);
 
     font-weight: 700;
 }
@@ -1106,273 +1063,151 @@ body {
 }
 
 .top-item p {
-    margin: 0 0 2px;
+    margin: 0;
 
-    color: var(--text-main);
+    color: #650019;
 
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-
+    font-size: var(--fs-base);
     font-weight: 600;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
 }
 
 .top-item small {
     display: block;
-
-    color: var(--text-muted);
-
+    margin-top: 3px;
+    color: #B5949B;
     font-size: var(--fs-xs);
-    line-height: 1.25;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.4;
 }
 
 .top-item > strong {
-    color: var(--primary-color);
-
-    font-size: var(--fs-sm);
-
+    min-width: 76px;
+    color: #650019;
+    font-size: var(--fs-base);
     font-weight: 700;
-
     text-align: right;
-
     white-space: nowrap;
 }
 
-.kecamatan-empty {
-    padding: 25px 10px;
-
-    color: var(--text-muted);
-
-    font-size: var(--fs-sm);
-
-    text-align: center;
+.top-item:hover {
+    background: #f8fafc;
 }
 
 
 /* =========================================================
-   TABLET
-   ========================================================= */
+   LEGEND MAP
+========================================================= */
 
-@media (max-width: 1100px) {
+.map-legend {
+    display: flex;
 
-    .statistik-main {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 15px;
+}
+
+.map-legend div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #650019;
+
+    font-size: var(--fs-xs);
+}
+
+.map-legend span {
+    width: 39px;
+    min-height: 13px; height: auto;
+
+    display: inline-block;
+}
+
+.legend-high {
+    background: #650019;
+}
+
+.legend-medium {
+    background: #10b981;
+}
+
+.legend-low {
+    background: #64748b;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
 
     .statistik-grid-top {
         grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
+            repeat(2, minmax(0, 1fr));
     }
 
-    .statistik-grid-top > .statistik-card:nth-child(3) {
+    .survey-card {
         grid-column: span 2;
     }
 
-    .statistik-grid-middle {
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-    }
-
-    .statistik-grid-bottom {
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-    }
-
-    .penerima-grid {
-        grid-template-columns:
-            repeat(5, minmax(0, 1fr));
-    }
-}
-
-
-/* =========================================================
-   TABLET KECIL
-   ========================================================= */
-
-@media (max-width: 850px) {
-
-    .statistik-grid-top,
     .statistik-grid-middle,
     .statistik-grid-bottom {
         grid-template-columns: 1fr;
     }
 
-    .statistik-grid-top > .statistik-card:nth-child(3) {
-        grid-column: auto;
-    }
-
-    .statistik-grid-top > .statistik-card {
-        height: auto;
-        min-height: 0;
-        max-height: none;
-    }
-
-    .survey-card {
-        height: auto;
-        min-height: 0;
-        max-height: none;
-    }
-
-    .statistik-chart {
-        height: 230px;
-        min-height: 230px;
-    }
-
-    .penerima-card,
-    .kecamatan-card {
-        min-height: 0;
-    }
 }
 
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+@media (max-width: 768px) {
 
-@media (max-width: 600px) {
-
-    .statistik-hero {
-        min-height: 160px;
+    .statistik-dashboard-content {
+        padding: 24px 20px 32px;
     }
 
-    .statistik-hero-container {
-        padding: 28px 15px 22px;
-    }
-
-    .statistik-hero h1 {
-        font-size: var(--fs-xl);
-    }
-
-    .statistik-hero-bottom {
+    .statistik-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 12px;
     }
 
-    .statistik-hero-bottom h2 {
-        font-size: var(--fs-sm);
-    }
-
-    .statistik-year {
-        width: auto;
-    }
-
-    .statistik-main {
-        padding: 15px 10px 30px;
-    }
-
-    .statistik-card {
-        padding: 13px;
-    }
-
-    .statistik-card-title h5 {
-        font-size: var(--fs-sm);
-    }
-
-    .statistik-grid-top > .statistik-card {
-        height: auto;
-        min-height: 0;
-        max-height: none;
-    }
-
-    .statistik-chart {
-        height: 220px;
-        min-height: 220px;
-    }
-
-    .survey-card {
-        height: auto;
-        min-height: 0;
-        max-height: none;
-    }
-
-    .survey-info {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
-    }
-
-    .survey-score strong {
-        font-size: var(--fs-2xl);
-    }
-
-    .bidang-stat-item {
-        grid-template-columns:
-            24px
-            minmax(70px, 0.8fr)
-            minmax(80px, 1.5fr)
-            42px;
-    }
-
-    .layanan-unggulan-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 7px;
-    }
-
-    .layanan-unggulan-item {
-        height: 140px;
-    }
-
-    .penerima-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
-    }
-
-    .kategori-wrapper {
+    .statistik-grid-top {
         grid-template-columns: 1fr;
     }
 
-    .kategori-chart {
-        margin: 0 auto;
-    }
-
-    .top-item {
-        grid-template-columns:
-            24px
-            minmax(0, 1fr)
-            42px;
-    }
-}
-
-
-/* =========================================================
-   MOBILE SANGAT KECIL
-   ========================================================= */
-
-@media (max-width: 420px) {
-
-    .statistik-main {
-        padding-left: 8px;
-        padding-right: 8px;
-    }
-
-    .statistik-card {
-        padding: 11px;
+    .survey-card {
+        grid-column: auto;
     }
 
     .survey-info {
-        gap: 4px;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 5px;
     }
 
     .survey-info > div {
-        padding: 7px 5px;
+        padding: 7px 4px;
     }
 
-    .penerima-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+    .survey-info span {
+        font-size: 0.6rem;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .survey-info strong {
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+
+    .survey-info small {
+        font-size: 0.62rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
     }
 
     .layanan-unggulan-grid {
@@ -1380,8 +1215,281 @@ body {
             repeat(2, minmax(0, 1fr));
     }
 
-    .kategori-chart {
-        width: 125px;
-        height: 125px;
+    .layanan-unggulan-item h6 {
+        font-size: 0.72rem;
+    }
+
+    .unggulan-bottom strong {
+        font-size: 0.98rem;
+    }
+
+    .unggulan-bottom small {
+        font-size: 0.62rem;
+    }
+
+    .penerima-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .kecamatan-wrapper {
+        grid-template-columns: 1fr;
+
+        height: auto;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .survey-info {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .survey-info > div:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+}
+
+
+@media (max-width: 320px) {
+
+    .survey-info {
+        grid-template-columns: 1fr;
+    }
+
+    .survey-info > div:nth-child(3) {
+        grid-column: auto;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .capaian-overall div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .layanan-unggulan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .layanan-unggulan-item h6 {
+        font-size: 0.68rem;
+    }
+
+    .unggulan-bottom strong {
+        font-size: 0.92rem;
+    }
+
+    .penerima-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kategori-wrapper {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}
+
+/* =====================================================
+   FILTER TAHUN STATISTIK
+===================================================== */
+
+.statistik-year {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.statistik-year form {
+    margin: 0;
+}
+
+.statistik-year select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-size: inherit;
+    font-weight: inherit;
+
+    cursor: pointer;
+
+    padding: 2px 4px;
+
+    min-width: 90px;
+}
+
+.statistik-year select:focus {
+    outline: none;
+}
+
+.statistik-year select option {
+    background: #fff;
+    color: #333333;
+}
+
+
+
+
+/* =========================================================
+   HEADER / HERO STATISTIK USER — ATURAN FINAL
+   File: assets/css/statistik.css
+========================================================= */
+.statistik-hero {
+    width: 100%;
+    min-height: 176px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    background: #650019;
+    box-sizing: border-box;
+}
+
+.statistik-hero .statistik-header {
+    width: 100%;
+    max-width: 1380px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 28px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, .22);
+    box-sizing: border-box;
+}
+
+.statistik-hero .statistik-header > div:first-child {
+    min-width: 0;
+}
+
+.statistik-hero .statistik-header h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.statistik-hero .statistik-header p {
+    margin: 10px 0 0;
+    color: #F0C5CE;
+    font-size: .95rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.statistik-hero .statistik-filter-form {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.statistik-hero .statistik-filter {
+    min-width: 165px;
+    min-height: 44px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #E8C5CD;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(35, 0, 10, .12);
+    box-sizing: border-box;
+}
+
+.statistik-hero .statistik-filter > i {
+    flex: 0 0 auto;
+    color: #650019;
+    font-size: 1rem;
+}
+
+.statistik-hero .statistik-filter select {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #650019;
+    font: 600 .9rem var(--font-primary, inherit);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.statistik-hero .statistik-filter select:focus-visible {
+    outline: 2px solid #B8536D;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.statistik-hero .statistik-filter select option {
+    color: #650019;
+    background: #fff;
+}
+
+.statistik-hero .statistik-filter .bi-chevron-down {
+    font-size: .75rem;
+}
+
+@media (max-width: 768px) {
+    .statistik-hero {
+        min-height: 0;
+        padding: 0 20px;
+    }
+
+    .statistik-hero .statistik-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        padding: 24px 0;
+    }
+
+    .statistik-hero .statistik-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .statistik-hero .statistik-header p {
+        font-size: .88rem;
+    }
+
+    .statistik-hero .statistik-filter-form,
+    .statistik-hero .statistik-filter {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .statistik-hero {
+        padding: 0 16px;
+    }
+
+    .statistik-hero .statistik-header {
+        padding: 22px 0;
+    }
+
+    .statistik-hero .statistik-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .statistik-hero .statistik-header p {
+        font-size: .82rem;
     }
 }

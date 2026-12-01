@@ -1,0 +1,99 @@
+DATA UNDERSTANDING DATASET DINSOS
+==================================================
+
+
+DATASET: Penerima Manfaat
+--------------------------------------------------
+Jumlah baris: 53
+Jumlah kolom: 3
+
+Nama kolom:
+['Periode', 'Kategori Penerima Manfaat', 'Jumlah Penerima']
+
+Tipe data:
+Periode                      object
+Kategori Penerima Manfaat    object
+Jumlah Penerima              object
+dtype: object
+
+Missing value:
+Periode                      0
+Kategori Penerima Manfaat    1
+Jumlah Penerima              2
+dtype: int64
+
+DATASET: Pelayanan
+--------------------------------------------------
+Jumlah baris: 57
+Jumlah kolom: 7
+
+Nama kolom:
+['Periode', 'Nama Layanan', 'Kecamatan', 'Bidang', 'Jumlah Permohonan', 'Jumlah Selesai', 'Jumlah Dalam Proses']
+
+Tipe data:
+Periode                object
+Nama Layanan           object
+Kecamatan              object
+Bidang                 object
+Jumlah Permohonan      object
+Jumlah Selesai         object
+Jumlah Dalam Proses    object
+dtype: object
+
+Missing value:
+Periode                0
+Nama Layanan           0
+Kecamatan              1
+Bidang                 1
+Jumlah Permohonan      0
+Jumlah Selesai         1
+Jumlah Dalam Proses    2
+dtype: int64
+
+DATASET: SKM
+--------------------------------------------------
+Jumlah baris: 327
+Jumlah kolom: 17
+
+Nama kolom:
+['ID Responden', 'Tanggal Survei', 'Bulan', 'Tahun', 'Nama Layanan', 'Bidang', 'Jenis Kelamin', 'Pendidikan', 'U1 Persyaratan', 'U2 Prosedur', 'U3 Waktu Pelayanan', 'U4 Biaya/Tarif', 'U5 Produk Pelayanan', 'U6 Kompetensi Pelaksana', 'U7 Perilaku Pelaksana', 'U8 Penanganan Pengaduan', 'U9 Sarana Prasarana']
+
+Tipe data:
+ID Responden                object
+Tanggal Survei              object
+Bulan                       object
+Tahun                        int64
+Nama Layanan                object
+Bidang                      object
+Jenis Kelamin               object
+Pendidikan                  object
+U1 Persyaratan               int64
+U2 Prosedur                 object
+U3 Waktu Pelayanan           int64
+U4 Biaya/Tarif               int64
+U5 Produk Pelayanan          int64
+U6 Kompetensi Pelaksana      int64
+U7 Perilaku Pelaksana      float64
+U8 Penanganan Pengaduan    float64
+U9 Sarana Prasarana         object
+dtype: object
+
+Missing value:
+ID Responden               1
+Tanggal Survei             1
+Bulan                      0
+Tahun                      0
+Nama Layanan               0
+Bidang                     0
+Jenis Kelamin              1
+Pendidikan                 1
+U1 Persyaratan             0
+U2 Prosedur                0
+U3 Waktu Pelayanan         0
+U4 Biaya/Tarif             0
+U5 Produk Pelayanan        0
+U6 Kompetensi Pelaksana    0
+U7 Perilaku Pelaksana      1
+U8 Penanganan Pengaduan    1
+U9 Sarana Prasarana        0
+dtype: int64

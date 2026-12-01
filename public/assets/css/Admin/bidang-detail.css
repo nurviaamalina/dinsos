@@ -348,3 +348,36 @@
 
     color: #510505;
 }
+
+.bidang-detail-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.btn-bidang-kembali {
+    height: 45px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid var(--primary-color, #650019);
+    border-radius: var(--radius-md, 6px);
+    color: var(--primary-color, #650019);
+    text-decoration: none;
+    font-size: var(--fs-sm, 14px);
+    font-weight: 600;
+    box-sizing: border-box;
+    box-shadow: none;
+    transition: 0.2s ease;
+}
+
+.btn-bidang-kembali:hover {
+    background: var(--primary-color, #650019);
+    border-color: var(--primary-color, #650019);
+    color: #ffffff;
+}

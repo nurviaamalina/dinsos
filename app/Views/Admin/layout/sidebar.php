@@ -263,6 +263,20 @@ $isSuperadmin = ($role === 'superadmin');
 
                 </a>
 
+                <!-- KATEGORI PENERIMA -->
+
+                <a
+                    href="<?= base_url('admin/kategori-penerima') ?>"
+                    class="sidebar-dropdown-item
+                    <?= strpos($currentUrl, 'admin/kategori-penerima') === 0 ? 'active' : '' ?>"
+                >
+                    <i class="bi bi-people"></i>
+
+                    <span>
+                        Kategori Penerima
+                    </span>
+                </a>
+
             </div>
 
         </div>

@@ -1,0 +1,50 @@
+﻿Periode,Kategori Penerima Manfaat,Jumlah Penerima,Jumlah Penerima_Asli,Status Kelengkapan,Nilai Negatif,Nilai Desimal,Status Validasi Jumlah,Periode_Asli,Bulan,Tahun,Nomor_Bulan,Periode_ID
+Januari 2024,Anak,727.0,727,Lengkap,False,False,Valid,Januari 2024,Januari,2024,1,202401
+Januari 2024,Penyandang Disabilitas,732.0,732,Lengkap,False,False,Valid,Januari 2024,Januari,2024,1,202401
+Februari 2024,Keluarga Penerima Manfaat,756.0,756,Lengkap,False,False,Valid,Februari 2024,Februari,2024,2,202402
+Maret 2024,Lansia,780.0,780,Lengkap,False,False,Valid,Maret 2024,Maret,2024,3,202403
+April 2024,Anak,540.0,540,Lengkap,False,False,Valid,April 2024,April,2024,4,202404
+April 2024,Keluarga Penerima Manfaat,545.0,545,Lengkap,False,False,Valid,April 2024,April,2024,4,202404
+Mei 2024,Keluarga Penerima Manfaat,,"2,000",Tidak Lengkap,False,False,Missing,Mei 2024,Mei,2024,5,202405
+Juni 2024,Lansia,,sekitar 300,Tidak Lengkap,False,False,Missing,Juni 2024,Juni,2024,6,202406
+Juli 2024,Anak,353.0,353,Lengkap,False,False,Valid,Juli 2024,Juli,2024,7,202407
+Juli 2024,Lansia,358.0,358,Lengkap,False,False,Valid,Juli 2024,Juli,2024,7,202407
+Agustus 2024,Keluarga Penerima Manfaat,738.0,738,Lengkap,False,False,Valid,Agustus 2024,Agustus,2024,8,202408
+September 2024,Lansia,762.0,762,Lengkap,False,False,Valid,September 2024,September,2024,9,202409
+Oktober 2024,Penyandang Disabilitas,527.0,527,Lengkap,False,False,Valid,Oktober 2024,Oktober,2024,10,202410
+Oktober 2024,Anak,786.0,786,Lengkap,False,False,Valid,Oktober 2024,Oktober,2024,10,202410
+November 2024,Lansia,551.0,551,Lengkap,False,False,Valid,November 2024,November,2024,11,202411
+Desember 2024,Lansia,575.0,575,Lengkap,False,False,Valid,Desember 2024,Desember,2024,12,202412
+Januari 2025,Lansia,705.0,705,Lengkap,False,False,Valid,Januari 2025,Januari,2025,1,202501
+Februari 2025,Anak,465.0,465,Lengkap,False,False,Valid,Februari 2025,Februari,2025,2,202502
+Februari 2025,Penyandang Disabilitas,470.0,470,Lengkap,False,False,Valid,Februari/2025,Februari,2025,2,202502
+Maret 2025,Keluarga Penerima Manfaat,494.0,494,Lengkap,False,False,Valid,Maret 2025,Maret,2025,3,202503
+April 2025,Lansia,254.0,254,Lengkap,False,False,Valid,april 2025,April,2025,4,202504
+Mei 2025,Anak,,,Tidak Lengkap,False,False,Missing,Mei 2025,Mei,2025,5,202505
+Mei 2025,Penyandang Disabilitas,283.0,283,Lengkap,False,False,Valid,mei 2025,Mei,2025,5,202505
+Juni 2025,Keluarga Penerima Manfaat,307.0,307,Lengkap,False,False,Valid,Juni 2025,Juni,2025,6,202506
+Juli 2025,Lansia,687.0,687,Lengkap,False,False,Valid,Juli-2025,Juli,2025,7,202507
+Agustus 2025,Anak,711.0,711,Lengkap,False,False,Valid,Agustus 2025,Agustus,2025,8,202508
+Agustus 2025,Penyandang Disabilitas,716.0,716,Lengkap,False,False,Valid,Agustus 2025,Agustus,2025,8,202508
+September 2025,,,,Tidak Lengkap,False,False,Missing,September 2025,September,2025,9,202509
+Oktober 2025,Lansia,500.0,500,Lengkap,False,False,Valid,OKTOBER 2025,Oktober,2025,10,202510
+November 2025,Penyandang Disabilitas,265.0,265,Lengkap,False,False,Valid,November 2025,November,2025,11,202511
+November 2025,Anak,524.0,524,Lengkap,False,False,Valid,November 2025,November,2025,11,202511
+Desember 2025,Penyandang Disabilitas,289.0,289,Lengkap,False,False,Valid,Desember 2025,Desember,2025,12,202512
+Januari 2026,Keluarga Penerima Manfaat,419.0,419,Lengkap,False,False,Valid,Januari 2026,Januari,2026,1,202601
+Februari 2026,Lansia,443.0,443,Lengkap,False,False,Valid,Februari 2026,Februari,2026,2,202602
+Maret 2026,Anak,203.0,203,Lengkap,False,False,Valid,Maret 2026,Maret,2026,3,202603
+Maret 2026,Penyandang Disabilitas,450.0,450 orang,Lengkap,False,False,Valid,Maret 2026,Maret,2026,3,202603
+April 2026,Keluarga Penerima Manfaat,232.0,232,Lengkap,False,False,Valid,April 2026,April,2026,4,202604
+Mei 2026,Lansia,1250.0,1.250,Lengkap,False,False,Valid,Mei 2026,Mei,2026,5,202605
+Juni 2026,Anak,636.0,636,Lengkap,False,False,Valid,Juni 2026,Juni,2026,6,202606
+Juni 2026,Penyandang Disabilitas,120.5,120.5,Lengkap,False,True,Perlu Pemeriksaan - Nilai Desimal,Juni 2026,Juni,2026,6,202606
+Juni 2026,Anak,636.0,636,Lengkap,False,False,Valid,Juni 2026,Juni,2026,6,202606
+Juli 2026,Keluarga Penerima Manfaat,401.0,401,Lengkap,False,False,Valid,Juli 2026,Juli,2026,7,202607
+Agustus 2026,Lansia,425.0,425,Lengkap,False,False,Valid,Agustus 2026,Agustus,2026,8,202608
+September 2026,Anak,449.0,449,Lengkap,False,False,Valid,September 2026,September,2026,9,202609
+September 2026,Penyandang Disabilitas,454.0,454,Lengkap,False,False,Valid,September 2026,September,2026,9,202609
+Oktober 2026,Anak,214.0,214,Lengkap,False,False,Valid,Oktober 2026,Oktober,2026,10,202610
+November 2026,Lansia,-12.0,-12,Lengkap,True,False,Tidak Valid - Nilai Negatif,November 2026,November,2026,11,202611
+Desember 2026,Penyandang Disabilitas,623.0,623,Lengkap,False,False,Valid,Desember 2026,Desember,2026,12,202612
+Desember 2026,Anak,262.0,262,Lengkap,False,False,Valid,Desember 2026,Desember,2026,12,202612

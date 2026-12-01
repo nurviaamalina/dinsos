@@ -8,6 +8,11 @@ use App\Models\HasilSKMLayananModel;
 use App\Models\HasilSKMDemografiModel;
 use App\Models\HasilSKMImportModel;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use App\Services\DataProcessing\PythonProcessingService;
+use App\Services\ImportPersistenceService;
+use RuntimeException;
 
 class HasilSKM extends BaseController
 {
@@ -23,6 +28,124 @@ class HasilSKM extends BaseController
         $this->hasilSKMDemografiModel = new HasilSKMDemografiModel();
         $this->hasilSKMImportModel = new HasilSKMImportModel();
     }
+
+
+    private function buatWorkbookSKMStandar(
+        array $rows,
+        array $mapping,
+        string $outputPath
+    ): void {
+        $kolomStandar = [
+            'id_responden' => 'ID Responden',
+            'tanggal' => 'Tanggal Survei',
+            'periode_bulan' => 'Bulan',
+            'periode_tahun' => 'Tahun',
+            'nama_layanan' => 'Nama Layanan',
+            'bidang' => 'Bidang',
+            'demografi_jenis_kelamin' => 'Jenis Kelamin',
+            'demografi_pendidikan' => 'Pendidikan',
+            'u1' => 'U1 Persyaratan',
+            'u2' => 'U2 Prosedur',
+            'u3' => 'U3 Waktu Pelayanan',
+            'u4' => 'U4 Biaya/Tarif',
+            'u5' => 'U5 Produk Pelayanan',
+            'u6' => 'U6 Kompetensi Pelaksana',
+            'u7' => 'U7 Perilaku Pelaksana',
+            'u8' => 'U8 Penanganan Pengaduan',
+            'u9' => 'U9 Sarana Prasarana',
+        ];
+
+        $kolomMapping = [];
+        foreach ($mapping as $kolomAsli => $role) {
+            $kolomMapping[$role] = $kolomAsli;
+        }
+
+        $spreadsheet = new Spreadsheet();
+        try {
+            $sheet = $spreadsheet->getActiveSheet();
+            $sheet->setTitle('Raw_SKM');
+            $roles = array_keys($kolomStandar);
+
+            foreach ($roles as $index => $role) {
+                $kolomExcel = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($index + 1);
+                $sheet->setCellValue($kolomExcel . '1', $kolomStandar[$role]);
+            }
+
+            $barisExcel = 2;
+            foreach ($rows as $row) {
+                $adaIsi = false;
+                foreach ($row as $nilai) {
+                    if ($nilai !== null && trim((string) $nilai) !== '') {
+                        $adaIsi = true;
+                        break;
+                    }
+                }
+                if (! $adaIsi) {
+                    continue;
+                }
+
+                $dataStandar = [];
+                foreach ($roles as $role) {
+                    $kolomAsli = $kolomMapping[$role] ?? null;
+                    $dataStandar[$role] = $kolomAsli !== null
+                        ? ($row[$kolomAsli] ?? null)
+                        : null;
+                }
+
+                // Kolom periode tunggal dapat melengkapi Bulan dan Tahun.
+                if (! empty($kolomMapping['periode'])) {
+                    $periode = $this->parsePeriode($row[$kolomMapping['periode']] ?? null);
+                    if ($periode) {
+                        $dataStandar['periode_bulan'] = $periode['bulan'];
+                        $dataStandar['periode_tahun'] = $periode['tahun'];
+                    }
+                }
+
+                // Tanggal distandarkan agar notebook menerima format konsisten.
+                // Bulan dan tahun juga diisi dari tanggal jika tidak dipetakan
+                // langsung, karena persistence SKM memerlukan ketiga informasi ini.
+                if ($dataStandar['tanggal'] !== null && $dataStandar['tanggal'] !== '') {
+                    $tanggal = $this->parseDate($dataStandar['tanggal']);
+                    if ($tanggal) {
+                        $dataStandar['tanggal'] = $tanggal->format('Y-m-d');
+                        if ($dataStandar['periode_bulan'] === null || $dataStandar['periode_bulan'] === '') {
+                            $dataStandar['periode_bulan'] = $this->namaBulan((int) $tanggal->format('n'));
+                        }
+                        if ($dataStandar['periode_tahun'] === null || $dataStandar['periode_tahun'] === '') {
+                            $dataStandar['periode_tahun'] = (int) $tanggal->format('Y');
+                        }
+                    }
+                }
+
+                // Samakan nama bulan ke format Indonesia (contoh: November),
+                // agar dapat dikenali oleh ImportPersistenceService.
+                if ($dataStandar['periode_bulan'] !== null && $dataStandar['periode_bulan'] !== '') {
+                    $nomorBulan = $this->parseMonth($dataStandar['periode_bulan']);
+                    if ($nomorBulan !== null) {
+                        $dataStandar['periode_bulan'] = $this->namaBulan($nomorBulan);
+                    }
+                }
+                if ($dataStandar['periode_tahun'] !== null && $dataStandar['periode_tahun'] !== '') {
+                    $tahun = $this->parseYear($dataStandar['periode_tahun']);
+                    if ($tahun !== null) {
+                        $dataStandar['periode_tahun'] = $tahun;
+                    }
+                }
+
+                foreach ($roles as $index => $role) {
+                    $kolomExcel = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($index + 1);
+                    $sheet->setCellValue($kolomExcel . $barisExcel, $dataStandar[$role]);
+                }
+                $barisExcel++;
+            }
+
+            $writer = new Xlsx($spreadsheet);
+            $writer->save($outputPath);
+        } finally {
+            $spreadsheet->disconnectWorksheets();
+        }
+    }
+
 
 
     /* =========================================================
@@ -113,276 +236,107 @@ class HasilSKM extends BaseController
     {
         $file = $this->request->getFile('file_excel');
 
-        if (!$file || !$file->isValid()) {
-
-            return redirect()
-                ->to(base_url('admin/hasil-skm/import'))
-                ->with(
-                    'error',
-                    'File Excel tidak valid.'
-                );
+        if (! $file || ! $file->isValid()) {
+            return redirect()->to(base_url('admin/hasil-skm/import'))
+                ->with('error', 'File Excel tidak valid atau gagal diunggah.');
         }
 
-
-        $extension =
-            strtolower($file->getClientExtension());
-
-
-        if (!in_array($extension, ['xlsx', 'xls'])) {
-
-            return redirect()
-                ->to(base_url('admin/hasil-skm/import'))
-                ->with(
-                    'error',
-                    'Format file harus XLS atau XLSX.'
-                );
+        $extension = strtolower((string) $file->getClientExtension());
+        if (! in_array($extension, ['xlsx', 'xls'], true)) {
+            return redirect()->to(base_url('admin/hasil-skm/import'))
+                ->with('error', 'Format file harus XLS atau XLSX.');
         }
 
-
-        /*
-         * Folder temporary
-         */
-        $uploadPath =
-            WRITEPATH . 'uploads/skm';
-
-
-        if (!is_dir($uploadPath)) {
-
-            mkdir(
-                $uploadPath,
-                0777,
-                true
-            );
+        $uploadPath = WRITEPATH . 'uploads/skm';
+        if (! is_dir($uploadPath) && ! mkdir($uploadPath, 0775, true) && ! is_dir($uploadPath)) {
+            return redirect()->to(base_url('admin/hasil-skm/import'))
+                ->with('error', 'Folder penyimpanan sementara tidak dapat dibuat.');
         }
 
-
-        /*
-         * Simpan file
-         */
-        $newName =
-            $file->getRandomName();
-
-
-        $file->move(
-            $uploadPath,
-            $newName
-        );
-
-
-        $filePath =
-            $uploadPath .
-            DIRECTORY_SEPARATOR .
-            $newName;
-
+        $filePath = null;
+        $spreadsheet = null;
 
         try {
+            $newName = $file->getRandomName();
+            $file->move($uploadPath, $newName);
+            $filePath = $uploadPath . DIRECTORY_SEPARATOR . $newName;
 
-            /*
-             * Load Excel
-             */
-            $spreadsheet =
-                IOFactory::load($filePath);
-
-
-            /*
-             * Baca seluruh sheet
-             */
+            $spreadsheet = IOFactory::load($filePath);
             $sheetInfo = [];
-
             $bestSheet = null;
+            $bestScore = 0;
 
-            $bestScore = -1;
+            foreach ($spreadsheet->getWorksheetIterator() as $worksheet) {
+                $headerData = $this->ambilHeader($worksheet);
+                $headers = $headerData['headers'];
+                $score = $this->nilaiSheet($headers);
 
+                $sheetInfo[] = [
+                    'name' => $worksheet->getTitle(),
+                    'headers' => $headers,
+                    'score' => $score,
+                ];
 
-           foreach (
-    $spreadsheet->getWorksheetIterator()
-    as $worksheet
-) {
-
-    /*
-     * Ambil informasi header
-     */
-    $headerData =
-        $this->ambilHeader($worksheet);
-
-
-    /*
-     * Yang dikirim ke nilaiSheet()
-     * hanya daftar header
-     */
-    $headers =
-        $headerData['headers'];
-
-
-    /*
-     * Hitung skor sheet
-     */
-    $score =
-        $this->nilaiSheet(
-            $headers
-        );
-
-
-    /*
-     * Simpan informasi sheet
-     */
-    $sheetInfo[] = [
-
-        'name' =>
-            $worksheet->getTitle(),
-
-        'headers' =>
-            $headers,
-
-        'score' =>
-            $score,
-    ];
-
-
-    /*
-     * Tentukan sheet dengan skor
-     * tertinggi sebagai sheet utama
-     */
-    if ($score > $bestScore) {
-
-        $bestScore = $score;
-
-        $bestSheet =
-            $worksheet->getTitle();
-    }
-}
-
-
-            if (!$bestSheet) {
-
-                throw new \Exception(
-                    'Tidak ditemukan sheet yang dapat dibaca.'
-                );
+                if ($score > $bestScore) {
+                    $bestScore = $score;
+                    $bestSheet = $worksheet->getTitle();
+                }
             }
 
+            if ($bestSheet === null || $bestScore <= 0) {
+                throw new RuntimeException('Tidak ditemukan sheet yang memiliki header data SKM.');
+            }
 
-            /*
-             * Ambil sheet utama
-             */
-            $worksheet =
-                $spreadsheet
-                    ->getSheetByName($bestSheet);
+            $worksheet = $spreadsheet->getSheetByName($bestSheet);
+            $headerData = $this->ambilHeader($worksheet);
+            $headers = $headerData['headers'];
+            $headerRow = $headerData['row'];
 
+            if (empty($headers)) {
+                throw new RuntimeException('Header pada sheet terpilih tidak dapat dibaca.');
+            }
 
-            /*
-             * Header
-             */
-            $headerData =
-                $this->ambilHeader($worksheet);
+            $autoMapping = $this->deteksiMapping($headers);
+            $preview = $this->ambilPreview($worksheet, $headerRow, 5);
 
+            // Bersihkan file upload sebelumnya dari sesi agar tidak tertukar.
+            $oldTempFile = session()->get('skm_import_temp_file');
+            if ($oldTempFile && $oldTempFile !== $filePath && is_file($oldTempFile)) {
+                @unlink($oldTempFile);
+            }
 
-            $headers =
-                $headerData['headers'];
-
-            $headerRow =
-                $headerData['row'];
-
-
-            /*
-             * Deteksi mapping otomatis
-             */
-            $autoMapping =
-                $this->deteksiMapping(
-                    $headers
-                );
-
-
-            /*
-             * Preview data
-             */
-            $preview =
-                $this->ambilPreview(
-                    $worksheet,
-                    $headerRow,
-                    5
-                );
-
-
-            /*
-             * Simpan informasi temporary
-             *
-             * HANYA path file yang disimpan
-             * ke session.
-             *
-             * Jangan simpan 321+ row ke session.
-             */
             session()->set([
-
-                'skm_import_temp_file' =>
-                    $filePath,
-
-                'skm_import_file_name' =>
-                    $file->getClientName(),
-
-                'skm_import_extension' =>
-                    $extension,
-
-                'skm_import_sheet' =>
-                    $bestSheet,
-
-                'skm_import_header_row' =>
-                    $headerRow,
-
+                'skm_import_temp_file' => $filePath,
+                'skm_import_file_name' => $file->getClientName(),
+                'skm_import_extension' => $extension,
+                'skm_import_sheet' => $bestSheet,
+                'skm_import_header_row' => $headerRow,
             ]);
 
-
-            /*
-             * Tampilkan mapping
-             */
-            return view(
-                'admin/HasilSKM/mapping',
-                [
-
-                    'title' =>
-                        'Mapping Kolom Data SKM',
-
-                    'fileName' =>
-                        $file->getClientName(),
-
-                    'headers' =>
-                        $headers,
-
-                    'autoMapping' =>
-                        $autoMapping,
-
-                    'preview' =>
-                        $preview,
-
-                    'sheetInfo' =>
-                        $sheetInfo,
-
-                    'selectedSheet' =>
-                        $bestSheet,
-                ]
-            );
-
-
+            return view('admin/HasilSKM/mapping', [
+                'title' => 'Mapping Kolom Data SKM',
+                'fileName' => $file->getClientName(),
+                'headers' => $headers,
+                'autoMapping' => $autoMapping,
+                'preview' => $preview,
+                'sheetInfo' => $sheetInfo,
+                'selectedSheet' => $bestSheet,
+            ]);
         } catch (\Throwable $e) {
-
-            if (is_file($filePath)) {
-
+            if ($filePath && is_file($filePath)) {
                 @unlink($filePath);
             }
+            log_message('error', 'Import SKM - importProcess: ' . $e->getMessage());
 
-
-            return redirect()
-                ->to(
-                    base_url(
-                        'admin/hasil-skm/import'
-                    )
-                )
-                ->with(
-                    'error',
-                    'File Excel gagal dibaca: ' .
-                    $e->getMessage()
-                );
+            return redirect()->to(base_url('admin/hasil-skm/import'))
+                ->with('error', 'File Excel gagal diproses. Periksa format file dan coba unggah kembali.');
+        } finally {
+            if ($spreadsheet instanceof Spreadsheet) {
+                $spreadsheet->disconnectWorksheets();
+            }
         }
     }
+
 
 
     /* =========================================================
@@ -391,400 +345,275 @@ class HasilSKM extends BaseController
 
     public function importSave()
     {
-        $tempFile =
-            session()->get(
-                'skm_import_temp_file'
-            );
+        $redirectImport = base_url('admin/hasil-skm/import');
+        $tempFile = session()->get('skm_import_temp_file');
 
-
-        if (!$tempFile || !is_file($tempFile)) {
-
-            return redirect()
-                ->to(
-                    base_url(
-                        'admin/hasil-skm/import'
-                    )
-                )
-                ->with(
-                    'error',
-                    'File import sudah tidak tersedia. Silakan upload ulang.'
-                );
+        if (! $tempFile || ! is_file($tempFile)) {
+            return redirect()->to($redirectImport)
+                ->with('error', 'File import tidak tersedia atau sesi upload telah berakhir. Silakan upload ulang.');
         }
 
-
-        $mapping =
-            $this->request->getPost('mapping');
-
-
-        if (!is_array($mapping)) {
-
-            return redirect()
-                ->back()
-                ->with(
-                    'error',
-                    'Mapping kolom tidak valid.'
-                );
+        $mapping = $this->request->getPost('mapping');
+        if (! is_array($mapping) || $mapping === []) {
+            return redirect()->to($redirectImport)
+                ->with('error', 'Mapping kolom tidak valid. Silakan upload ulang file.');
         }
 
+        // Daftar role yang memang dikenali controller.
+        $roleDiizinkan = [
+            'id_responden', 'tanggal', 'periode_bulan', 'periode_tahun', 'periode',
+            'nama_layanan', 'bidang', 'kecamatan', 'demografi_jenis_kelamin',
+            'demografi_pendidikan', 'nilai_ikm', 'jumlah_responden',
+            'u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8', 'u9',
+        ];
 
-        /*
-         * Bersihkan mapping kosong
-         */
         $mappingClean = [];
-
-
         foreach ($mapping as $column => $role) {
+            $column = strtoupper(trim((string) $column));
+            $role = trim((string) $role);
 
-            if (
-                $role !== null &&
-                $role !== ''
-            ) {
+            if ($role === '') {
+                continue;
+            }
 
-                $mappingClean[$column] =
-                    $role;
+            if (! preg_match('/^(?:[0-9]{1,4}|[A-Z]{1,3})$/', $column)) {
+                return redirect()->to($redirectImport)
+                    ->with('error', 'Identitas kolom Excel pada mapping tidak valid.');
+            }
+
+            if (! in_array($role, $roleDiizinkan, true)) {
+                return redirect()->to($redirectImport)
+                    ->with('error', 'Terdapat jenis mapping yang tidak dikenali: ' . $role);
+            }
+
+            $mappingClean[$column] = $role;
+        }
+
+        $roleTerpetakan = array_values($mappingClean);
+        if (count($roleTerpetakan) !== count(array_unique($roleTerpetakan))) {
+            return redirect()->to($redirectImport)
+                ->with('error', 'Satu jenis data hanya boleh dipetakan ke satu kolom Excel.');
+        }
+
+        // Tanggal tetap wajib karena pipeline Python dan tabel responden
+        // menggunakan tanggal survei sebagai sumber pembentukan periode.
+        $roleWajib = [
+            'tanggal', 'nama_layanan', 'bidang',
+            'u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8', 'u9',
+        ];
+        foreach ($roleWajib as $role) {
+            if (! in_array($role, $roleTerpetakan, true)) {
+                return redirect()->to($redirectImport)
+                    ->with('error', "Kolom wajib belum dipetakan: {$role}. Silakan periksa mapping.");
             }
         }
 
-
-        /*
-         * Ambil informasi session
-         */
-        $sheetName =
-            session()->get(
-                'skm_import_sheet'
-            );
-
-
-        $fileName =
-            session()->get(
-                'skm_import_file_name'
-            );
-
+        $sheetName = session()->get('skm_import_sheet');
+        $fileName = session()->get('skm_import_file_name') ?: basename($tempFile);
+        $extension = session()->get('skm_import_extension') ?: strtolower(pathinfo($tempFile, PATHINFO_EXTENSION));
+        $pythonInputPath = null;
+        $spreadsheet = null;
+        $db = null;
+        $aggregateTransactionStarted = false;
 
         try {
-
-            $spreadsheet =
-                IOFactory::load($tempFile);
-
-
-            $worksheet =
-                $spreadsheet
-                    ->getSheetByName($sheetName);
-
-
-            if (!$worksheet) {
-
-                throw new \Exception(
-                    'Sheet data tidak ditemukan.'
-                );
+            $spreadsheet = IOFactory::load($tempFile);
+            $worksheet = $spreadsheet->getSheetByName($sheetName);
+            if (! $worksheet) {
+                throw new RuntimeException('Sheet data tidak ditemukan. Silakan upload ulang file.');
             }
 
+            $headerData = $this->ambilHeader($worksheet);
+            $headerRow = $headerData['row'];
+            $headers = $headerData['headers'];
 
-            /*
-             * Cari header
-             */
-            $headerData =
-                $this->ambilHeader(
-                    $worksheet
-                );
+            // Pastikan seluruh kolom mapping benar-benar ada pada header sheet.
+            foreach (array_keys($mappingClean) as $column) {
+                if (! array_key_exists($column, $headers)) {
+                    throw new RuntimeException("Kolom {$column} tidak ditemukan pada header sheet terpilih.");
+                }
+            }
 
-
-            $headers =
-                $headerData['headers'];
-
-            $headerRow =
-                $headerData['row'];
-
-
-            /*
-             * Ambil semua data
-             */
-            $rows =
-                $this->ambilData(
-                    $worksheet,
-                    $headerRow
-                );
-
-
+            $rows = $this->ambilData($worksheet, $headerRow);
             if (empty($rows)) {
-
-                throw new \Exception(
-                    'Tidak ada data yang dapat diimport.'
-                );
+                throw new RuntimeException('Sheet tidak memiliki baris data untuk diimport.');
             }
 
-
-            /*
-             * Proses data
-             */
-            $hasil =
-                $this->prosesData(
-                    $rows,
-                    $mappingClean
-                );
-
-
+            // Proses agregasi untuk tabel hasil_skm, layanan, dan demografi.
+            $hasil = $this->prosesData($rows, $mappingClean);
             if (empty($hasil)) {
-
-                throw new \Exception(
-                    'Data tidak dapat diproses. Pastikan mapping periode dan data SKM sudah benar.'
-                );
+                throw new RuntimeException('Tidak ada baris valid yang dapat dihitung. Periksa tanggal dan nilai U1-U9.');
             }
 
+            $pythonDirectory = WRITEPATH . 'python/uploads';
+            if (! is_dir($pythonDirectory) && ! mkdir($pythonDirectory, 0775, true) && ! is_dir($pythonDirectory)) {
+                throw new RuntimeException('Folder writable/python/uploads tidak dapat dibuat.');
+            }
 
-            /*
-             * Transaction
-             */
-            $db =
-                \Config\Database::connect();
+            $pythonInputPath = $pythonDirectory . DIRECTORY_SEPARATOR . 'skm_' . bin2hex(random_bytes(8)) . '.xlsx';
+            $this->buatWorkbookSKMStandar($rows, $mappingClean, $pythonInputPath);
 
-            $db->transStart();
+            // Jalankan notebook hanya untuk modul SKM.
+            $pythonService = new PythonProcessingService();
+            $hasilPython = $pythonService->processWorkbook($pythonInputPath, 'skm');
 
+            if (! is_array($hasilPython) || empty($hasilPython['success'])) {
+                throw new RuntimeException('Pengolahan data SKM oleh Python tidak berhasil. Periksa log Python.');
+            }
 
-            /*
-             * Simpan setiap periode
-             */
+            $datasets = $hasilPython['datasets'] ?? [];
+            $rowsSKM = $datasets['SKM'] ?? $datasets['skm'] ?? null;
+            if (! is_array($rowsSKM) || $rowsSKM === []) {
+                throw new RuntimeException('Notebook Python tidak menghasilkan dataset SKM. Periksa nama sheet Raw_SKM dan hasil notebook.');
+            }
+
+            $db = \Config\Database::connect();
+
+            // Transaksi induk mencakup batch, responden/jawaban Python,
+            // rekap agregat, layanan, demografi, dan riwayat import.
+            // ImportPersistenceService menggunakan koneksi default bersama.
+            $db->transBegin();
+            $aggregateTransactionStarted = true;
+
+            $fileHash = hash_file('sha256', $tempFile);
+            if ($fileHash === false) {
+                throw new RuntimeException('File Excel gagal dihitung checksum-nya.');
+            }
+
+            // Satu file yang sama menggunakan batch yang sama agar source_row_key
+            // tetap mencegah responden tersimpan dua kali.
+            $batch = $db->table('skm_import_batches')
+                ->where('file_hash', $fileHash)
+                ->get()
+                ->getRowArray();
+
+            if ($batch) {
+                $batchId = (int) $batch['id'];
+            } else {
+                $db->table('skm_import_batches')->insert([
+                    'nama_file' => $fileName,
+                    'file_hash' => $fileHash,
+                    'format_file' => $extension,
+                    'status' => 'processing',
+                    'jumlah_baris' => count($rowsSKM),
+                    'jumlah_diterima' => 0,
+                    'jumlah_review' => 0,
+                    'jumlah_duplikat' => 0,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
+                $batchId = (int) $db->insertID();
+            }
+
+            if ($batchId <= 0) {
+                throw new RuntimeException('Gagal membuat atau mengambil batch import SKM.');
+            }
+
+            // Service ini menjalankan transaksinya sendiri untuk responden,
+            // jawaban, quality issue, dan ringkasan batch.
+            $persistenceService = new ImportPersistenceService();
+            $ringkasanPython = $persistenceService->persist($batchId, $hasilPython);
+
+            // Simpan rekap agregat pada transaksi induk yang sama.
             foreach ($hasil as $group) {
+                $periodeBulan = (int) $group['periode_bulan'];
+                $periodeTahun = (int) $group['periode_tahun'];
+                $kecamatan = trim((string) ($group['kecamatan'] ?? '')) ?: 'Kabupaten Banyuwangi';
 
-                $periodeBulan =
-                    $group['periode_bulan'];
-
-                $periodeTahun =
-                    $group['periode_tahun'];
-
-                /*
-                 * Kalau tidak ada kecamatan
-                 * pada file mentah, gunakan
-                 * scope Kabupaten.
-                 */
-                $kecamatan =
-                    $group['kecamatan']
-                    ?: 'Kabupaten Banyuwangi';
-
-
-                /*
-                 * Cek apakah periode
-                 * sudah ada.
-                 */
-                $existing =
-                    $this->hasilSKMModel
-                        ->where(
-                            'periode_bulan',
-                            $periodeBulan
-                        )
-                        ->where(
-                            'periode_tahun',
-                            $periodeTahun
-                        )
-                        ->where(
-                            'kecamatan',
-                            $kecamatan
-                        )
-                        ->first();
-
+                $existing = $this->hasilSKMModel
+                    ->where('periode_bulan', $periodeBulan)
+                    ->where('periode_tahun', $periodeTahun)
+                    ->where('kecamatan', $kecamatan)
+                    ->first();
 
                 $parentData = [
-
-                    'periode_bulan' =>
-                        $periodeBulan,
-
-                    'periode_tahun' =>
-                        $periodeTahun,
-
-                    'kecamatan' =>
-                        $kecamatan,
-
-                    'jumlah_responden' =>
-                        $group['jumlah_responden'],
-
-                    'nilai_ikm' =>
-                        round(
-                            $group['nilai_ikm'],
-                            2
-                        ),
-
-                    'dokumen' =>
-                        $fileName,
+                    'periode_bulan' => $periodeBulan,
+                    'periode_tahun' => $periodeTahun,
+                    'kecamatan' => $kecamatan,
+                    'jumlah_responden' => (int) $group['jumlah_responden'],
+                    'nilai_ikm' => round((float) $group['nilai_ikm'], 2),
+                    'dokumen' => $fileName,
                 ];
 
-
-                /*
-                 * Jika sudah ada,
-                 * update.
-                 *
-                 * Jika belum,
-                 * insert.
-                 */
                 if ($existing) {
-
-                    $hasilSKMId =
-                        $existing['id'];
-
-
-                    $this->hasilSKMModel
-                        ->update(
-                            $hasilSKMId,
-                            $parentData
-                        );
-
-
-                    /*
-                     * Hapus detail lama
-                     */
-                    $this->hasilSKMLayananModel
-                        ->where(
-                            'hasil_skm_id',
-                            $hasilSKMId
-                        )
-                        ->delete();
-
-
-                    $this->hasilSKMDemografiModel
-                        ->where(
-                            'hasil_skm_id',
-                            $hasilSKMId
-                        )
-                        ->delete();
-
-
+                    $hasilSKMId = (int) $existing['id'];
+                    if (! $this->hasilSKMModel->update($hasilSKMId, $parentData)) {
+                        throw new RuntimeException('Gagal memperbarui rekap SKM periode ' . $periodeBulan . '/' . $periodeTahun . '.');
+                    }
                 } else {
-
-                    $hasilSKMId =
-                        $this->hasilSKMModel
-                            ->insert(
-                                $parentData,
-                                true
-                            );
+                    $hasilSKMId = (int) $this->hasilSKMModel->insert($parentData, true);
                 }
 
-
-                /*
-                 * ================================
-                 * LAYANAN
-                 * ================================
-                 */
-                foreach (
-                    $group['layanan']
-                    as $layanan
-                ) {
-
-                    $this->hasilSKMLayananModel
-                        ->insert([
-
-                            'hasil_skm_id' =>
-                                $hasilSKMId,
-
-                            'nama_layanan' =>
-                                $layanan['nama_layanan'],
-
-                            'jumlah_responden' =>
-                                $layanan['jumlah_responden'],
-
-                            'nilai_ikm' =>
-                                round(
-                                    $layanan['nilai_ikm'],
-                                    2
-                                ),
-                        ]);
+                if ($hasilSKMId <= 0) {
+                    throw new RuntimeException('Gagal menyimpan rekap utama SKM.');
                 }
 
+                foreach (($group['layanan'] ?? []) as $layanan) {
+                    $dataLayanan = [
+                        'hasil_skm_id' => $hasilSKMId,
+                        'nama_layanan' => $layanan['nama_layanan'],
+                        'jumlah_responden' => (int) $layanan['jumlah_responden'],
+                        'nilai_ikm' => round((float) $layanan['nilai_ikm'], 2),
+                    ];
 
-                /*
-                 * ================================
-                 * DEMOGRAFI
-                 * ================================
-                 */
-                foreach (
-                    $group['demografi']
-                    as $demografi
-                ) {
+                    $layananLama = $db->table('hasil_skm_layanan')
+                        ->where('hasil_skm_id', $hasilSKMId)
+                        ->where('nama_layanan', $layanan['nama_layanan'])
+                        ->get()->getRowArray();
 
-                    $this->hasilSKMDemografiModel
-                        ->insert([
-
-                            'hasil_skm_id' =>
-                                $hasilSKMId,
-
-                            'jenis' =>
-                                $demografi['jenis'],
-
-                            'kategori' =>
-                                $demografi['kategori'],
-
-                            'jumlah' =>
-                                $demografi['jumlah'],
-                        ]);
+                    if ($layananLama) {
+                        $db->table('hasil_skm_layanan')->where('id', $layananLama['id'])->update($dataLayanan);
+                    } else {
+                        $this->hasilSKMLayananModel->insert($dataLayanan);
+                    }
                 }
 
+                foreach (($group['demografi'] ?? []) as $demografi) {
+                    $dataDemografi = [
+                        'hasil_skm_id' => $hasilSKMId,
+                        'jenis' => $demografi['jenis'],
+                        'kategori' => $demografi['kategori'],
+                        'jumlah' => (int) $demografi['jumlah'],
+                    ];
 
-                /*
-                 * ================================
-                 * LOG IMPORT
-                 * ================================
-                 */
-                $this->hasilSKMImportModel
-                    ->insert([
+                    $demografiLama = $db->table('hasil_skm_demografi')
+                        ->where('hasil_skm_id', $hasilSKMId)
+                        ->where('jenis', $demografi['jenis'])
+                        ->where('kategori', $demografi['kategori'])
+                        ->get()->getRowArray();
 
-                        'hasil_skm_id' =>
-                            $hasilSKMId,
+                    if ($demografiLama) {
+                        $db->table('hasil_skm_demografi')->where('id', $demografiLama['id'])->update($dataDemografi);
+                    } else {
+                        $this->hasilSKMDemografiModel->insert($dataDemografi);
+                    }
+                }
 
-                        'nama_file' =>
-                            $fileName,
+                $riwayat = $this->hasilSKMImportModel->insert([
+                    'hasil_skm_id' => $hasilSKMId,
+                    'nama_file' => $fileName,
+                    'format_file' => $extension,
+                    'mapping_kolom' => json_encode($mappingClean, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+                    'header_asli' => json_encode($headers, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+                    'data_asli' => json_encode($group['raw'] ?? [], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+                    'created_at' => date('Y-m-d H:i:s'),
+                ], true);
 
-                        'format_file' =>
-                            session()->get(
-                                'skm_import_extension'
-                            ),
-
-                        'mapping_kolom' =>
-                            json_encode(
-                                $mappingClean,
-                                JSON_UNESCAPED_UNICODE
-                            ),
-
-                        'header_asli' =>
-                            json_encode(
-                                $headers,
-                                JSON_UNESCAPED_UNICODE
-                            ),
-
-                        'data_asli' =>
-                            json_encode(
-                                $group['raw'],
-                                JSON_UNESCAPED_UNICODE
-                            ),
-
-                        'created_at' =>
-                            date(
-                                'Y-m-d H:i:s'
-                            ),
-                    ]);
+                if (! $riwayat) {
+                    throw new RuntimeException('Gagal menyimpan riwayat import SKM.');
+                }
             }
-
-
-            $db->transComplete();
-
 
             if ($db->transStatus() === false) {
-
-                throw new \Exception(
-                    'Database gagal menyimpan data.'
-                );
+                throw new RuntimeException('Database melaporkan kegagalan saat menyimpan rekap agregat SKM.');
             }
+            $db->transCommit();
+            $aggregateTransactionStarted = false;
 
-
-            /*
-             * Hapus temporary file
-             */
+            // File sumber hanya dihapus setelah kedua tahap penyimpanan selesai.
             if (is_file($tempFile)) {
-
                 @unlink($tempFile);
             }
-
-
-            /*
-             * Hapus session temporary
-             */
             session()->remove([
                 'skm_import_temp_file',
                 'skm_import_file_name',
@@ -793,30 +622,33 @@ class HasilSKM extends BaseController
                 'skm_import_header_row',
             ]);
 
+            $pesan = sprintf(
+                'Import SKM berhasil. Diterima: %d, perlu review: %d, duplikat: %d.',
+                (int) ($ringkasanPython['jumlah_diterima'] ?? 0),
+                (int) ($ringkasanPython['jumlah_review'] ?? 0),
+                (int) ($ringkasanPython['jumlah_duplikat'] ?? 0)
+            );
 
-            return redirect()
-                ->to(
-                    base_url(
-                        'admin/hasil-skm'
-                    )
-                )
-                ->with(
-                    'success',
-                    'Data SKM berhasil diimport.'
-                );
-
-
+            return redirect()->to(base_url('admin/hasil-skm'))->with('success', $pesan);
         } catch (\Throwable $e) {
+            if ($aggregateTransactionStarted && $db) {
+                $db->transRollback();
+            }
 
-            return redirect()
-                ->back()
-                ->with(
-                    'error',
-                    'Import gagal: ' .
-                    $e->getMessage()
-                );
+            log_message('error', 'Import SKM gagal: ' . $e->getMessage());
+
+            return redirect()->to($redirectImport)
+                ->with('error', 'Import SKM belum berhasil. Periksa kembali data dan pemetaan kolom, lalu coba lagi. Detail teknis tersimpan di log sistem.');
+        } finally {
+            if ($spreadsheet instanceof Spreadsheet) {
+                $spreadsheet->disconnectWorksheets();
+            }
+            if ($pythonInputPath && is_file($pythonInputPath)) {
+                @unlink($pythonInputPath);
+            }
         }
     }
+
 
 
     /* =========================================================
@@ -1150,43 +982,20 @@ class HasilSKM extends BaseController
             ) {
 
                 $nilai = [];
+                $semuaUnsurValid = count($unsur) === 9;
 
-                foreach (
-                    $unsur as $u => $column
-                ) {
-
-                    $value =
-                        $this->parseNumber(
-                            $row[$column]
-                            ?? null
-                        );
-
-
-                    if (
-                        $value !== null &&
-                        $value >= 1 &&
-                        $value <= 4
-                    ) {
-
-                        $nilai[] =
-                            $value;
+                foreach ($unsur as $u => $column) {
+                    $value = $this->parseNumber($row[$column] ?? null);
+                    if ($value === null || $value < 1 || $value > 4 || floor($value) != $value) {
+                        $semuaUnsurValid = false;
+                        break;
                     }
+                    $nilai[] = $value;
                 }
 
-
-                if (!empty($nilai)) {
-
-                    /*
-                     * Rata-rata nilai unsur
-                     * dikonversi ke 25
-                     */
-                    $rata =
-                        array_sum($nilai)
-                        / count($nilai);
-
-
-                    $nilaiIKM =
-                        $rata * 25;
+                // Jangan menghitung IKM dari sebagian unsur karena hasilnya bias.
+                if ($semuaUnsurValid && count($nilai) === 9) {
+                    $nilaiIKM = (array_sum($nilai) / 9) * 25;
                 }
             }
 
@@ -2189,18 +1998,18 @@ class HasilSKM extends BaseController
 
         $bulan = [
 
-            'januari' => 1,
-            'februari' => 2,
-            'maret' => 3,
-            'april' => 4,
+            'januari' => 1, 'jan' => 1,
+            'februari' => 2, 'feb' => 2,
+            'maret' => 3, 'mar' => 3,
+            'april' => 4, 'apr' => 4,
             'mei' => 5,
-            'juni' => 6,
-            'juli' => 7,
-            'agustus' => 8,
-            'september' => 9,
-            'oktober' => 10,
-            'november' => 11,
-            'desember' => 12,
+            'juni' => 6, 'jun' => 6,
+            'juli' => 7, 'jul' => 7,
+            'agustus' => 8, 'agu' => 8, 'ags' => 8,
+            'september' => 9, 'sep' => 9,
+            'oktober' => 10, 'okt' => 10,
+            'november' => 11, 'nov' => 11,
+            'desember' => 12, 'des' => 12,
 
         ];
 
@@ -2211,17 +2020,8 @@ class HasilSKM extends BaseController
             );
 
 
-        foreach (
-            $bulan as $nama => $nomor
-        ) {
-
-            if (
-                str_contains(
-                    $text,
-                    $nama
-                )
-            ) {
-
+        foreach ($bulan as $nama => $nomor) {
+            if ($text === $nama || preg_match('/\b' . preg_quote($nama, '/') . '\b/u', $text)) {
                 return $nomor;
             }
         }
@@ -2286,41 +2086,37 @@ class HasilSKM extends BaseController
     private function parseDate($value)
     {
         if ($value instanceof \DateTimeInterface) {
-
-            return new \DateTime(
-                $value->format('Y-m-d')
-            );
+            return new \DateTime($value->format('Y-m-d'));
         }
 
-
-        if (
-            $value === null ||
-            trim((string) $value) === ''
-        ) {
-
+        if ($value === null || trim((string) $value) === '') {
             return null;
         }
 
+        $text = trim((string) $value);
+        $formats = [
+            'Y-m-d', 'Y/m/d',
+            'd-m-Y', 'd/m/Y', 'd.m.Y',
+            'm/d/Y', 'm-d-Y',
+            'd-m-y', 'd/m/y',
+        ];
 
-        $timestamp =
-            strtotime(
-                (string) $value
-            );
+        foreach ($formats as $format) {
+            $date = \DateTime::createFromFormat('!' . $format, $text);
+            $errors = \DateTime::getLastErrors();
+            if ($date && ($errors === false || ($errors['warning_count'] === 0 && $errors['error_count'] === 0))) {
+                return $date;
+            }
+        }
 
-
+        $timestamp = strtotime($text);
         if ($timestamp === false) {
-
             return null;
         }
 
-
-        return new \DateTime(
-            date(
-                'Y-m-d',
-                $timestamp
-            )
-        );
+        return (new \DateTime())->setTimestamp($timestamp)->setTime(0, 0, 0);
     }
+
 
 
     /* =========================================================

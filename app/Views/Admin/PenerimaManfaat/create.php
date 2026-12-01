@@ -29,6 +29,14 @@
 
             </div>
 
+            <a
+                href="<?= base_url('admin/penerima-manfaat') ?>"
+                class="penerima-back-button"
+            >
+                <i class="bi bi-arrow-left"></i>
+                Kembali
+            </a>
+
         </div>
 
 
@@ -64,7 +72,7 @@
                     class="btn-import-outline"
                 >
 
-                    <i class="bi bi-box-arrow-in-down"></i>
+                    <i class="bi bi-file-earmark-arrow-up-fill"></i>
 
                     Import Data
 
@@ -168,8 +176,8 @@
                     </div>
 
 
-                    <!-- ==========================
-                         KATEGORI
+                   <!-- ==========================
+                        KATEGORI
                     =========================== -->
 
                     <div class="penerima-form-group kategori-group">
@@ -183,38 +191,20 @@
                             id="kategori"
                             required
                         >
-
                             <option value="">
                                 Pilih Kategori
                             </option>
 
-                            <option
-                                value="Penyandang Disabilitas"
-                                <?= old('kategori') === 'Penyandang Disabilitas' ? 'selected' : '' ?>
-                            >
-                                Penyandang Disabilitas
-                            </option>
+                            <?php foreach ($kategori as $item): ?>
 
-                            <option
-                                value="Lansia"
-                                <?= old('kategori') === 'Lansia' ? 'selected' : '' ?>
-                            >
-                                Lansia
-                            </option>
+                                <option
+                                    value="<?= esc($item['nama_kategori']) ?>"
+                                    <?= old('kategori') === $item['nama_kategori'] ? 'selected' : '' ?>
+                                >
+                                    <?= esc($item['nama_kategori']) ?>
+                                </option>
 
-                            <option
-                                value="Anak"
-                                <?= old('kategori') === 'Anak' ? 'selected' : '' ?>
-                            >
-                                Anak
-                            </option>
-
-                            <option
-                                value="Keluarga Penerima Manfaat"
-                                <?= old('kategori') === 'Keluarga Penerima Manfaat' ? 'selected' : '' ?>
-                            >
-                                Keluarga Penerima Manfaat
-                            </option>
+                            <?php endforeach; ?>
 
                         </select>
 

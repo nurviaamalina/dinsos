@@ -8,24 +8,11 @@ class InstagramModel extends Model
 {
     protected $table            = 'instagram_posts';
     protected $primaryKey       = 'id';
-
     protected $returnType       = 'array';
-
     protected $useAutoIncrement = true;
-
     protected $useSoftDeletes   = false;
-
     protected $protectFields    = true;
-
     protected $allowedFields = [
-
-        // CRUD Manual
-        'judul',
-        'caption',
-        'thumbnail',
-        'instagram_url',
-        'tanggal_post',
-
         // Persiapan API Instagram
         'instagram_id',
         'media_url',
@@ -35,19 +22,12 @@ class InstagramModel extends Model
         'posted_at'
 
     ];
-
     protected bool $allowEmptyInserts = false;
-
     protected bool $updateOnlyChanged = true;
-
     protected $useTimestamps = true;
-
     protected $dateFormat = 'datetime';
-
     protected $createdField = 'created_at';
-
     protected $updatedField = 'updated_at';
-
     protected $deletedField = '';
 
     protected $validationRules = [];

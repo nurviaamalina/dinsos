@@ -124,3 +124,19 @@ _modules/*
 
 /results/
 /phpunit.xml
+
+
+# Python Virtual Environment
+python/.venv/
+python/venv/
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Environment
+.env
+.env.*
+!.env.example
