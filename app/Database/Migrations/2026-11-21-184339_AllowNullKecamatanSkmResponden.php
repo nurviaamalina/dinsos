@@ -8,6 +8,10 @@ class AllowNullKecamatanSkmResponden extends Migration
 {
     public function up()
     {
+        if (!$this->db->tableExists('skm_responden')) {
+            return;
+        }
+
         $this->forge->modifyColumn('skm_responden', [
             'kecamatan' => [
                 'type'       => 'VARCHAR',
@@ -19,6 +23,6 @@ class AllowNullKecamatanSkmResponden extends Migration
 
     public function down()
     {
-
+        // Tidak ada perubahan rollback.
     }
 }
