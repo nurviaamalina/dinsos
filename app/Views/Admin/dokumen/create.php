@@ -38,19 +38,26 @@
             </div>
 
 
-            <!-- ERROR -->
-            <?php if (session()->getFlashdata('error')): ?>
-
+            <!-- ALERT VALIDATION -->
+            <?php if (session()->getFlashdata('errors')): ?>
                 <div class="alert alert-danger">
-
                     <i class="bi bi-exclamation-circle"></i>
-
-                    <?= esc(
-                        session()->getFlashdata('error')
-                    ); ?>
-
+                    <div>
+                        <?php foreach (session()->getFlashdata('errors') as $error): ?>
+                            <div><?= esc($error); ?></div>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
+            <?php endif; ?>
 
+            <!-- ALERT ERROR -->
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <div>
+                        <?= esc(session()->getFlashdata('error')); ?>
+                    </div>
+                </div>
             <?php endif; ?>
 
 

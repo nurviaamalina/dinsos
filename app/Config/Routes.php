@@ -379,6 +379,16 @@ $routes->group('admin', ['filter' => 'admin'], function ($routes) {
     );
 
     $routes->get(
+        'kategori-dokumen/edit/(:num)',
+        'Admin\KategoriDokumen::edit/$1'
+    );
+
+    $routes->post(
+        'kategori-dokumen/update/(:num)',
+        'Admin\KategoriDokumen::update/$1'
+    );
+
+    $routes->get(
         'kategori-dokumen/delete/(:num)',
         'Admin\KategoriDokumen::delete/$1'
     );
